@@ -2,6 +2,8 @@
 const express = require('express');
 const config = require('../config');
 const content = require('../content');
+const { getSettings } = require('../settings/store');
+const { CITY_CURRENCY, cityFromCookie, formatMoney } = require('../settings/money');
 
 const router = express.Router();
 const { site } = config;
@@ -16,10 +18,23 @@ const localBusiness = () => ({
   sameAs: site.socials.map((s) => s.href).filter((h) => /^https?:/.test(h)),
 });
 
-router.get('/', (req, res) => res.render('home', {
-  jsonLd: localBusiness(),
-  meta: { title: 'Click & Grow | Web design, branding and growth agency in Dhaka', description: 'Click & Grow designs websites, brands, apps and campaigns for ambitious businesses in Bangladesh. Talk to a senior team in Dhaka today.' },
-}));
+router.get('/', async (req, res, next) => {
+  try {
+    const s = await getSettings();
+    const city = cityFromCookie(req.headers.cookie);
+    const currency = CITY_CURRENCY[city];
+    const wa = s.whatsapp.replace(/\D/g, '');
+    res.render('home-night', {
+      settings: s, city, currency,
+      proof: [], // Task 6 fills this from the published proof items.
+      money: (amount) => formatMoney(amount, currency),
+      waHref: 'https://wa.me/' + wa,
+      seatsLeft: Math.max(0, s.seats.total - s.seats.taken),
+      jsonLd: localBusiness(),
+      meta: { title: 'Click & Grow | Websites that take orders after closing', description: 'Websites, online shops and ads for shops in Dhaka, London, Dubai and New York. Your shop closes at 9; your website keeps selling.' },
+    });
+  } catch (e) { next(e); }
+});
 
 router.get('/services', (req, res) => res.render('services', {
   meta: { title: 'Services | Click & Grow, Dhaka', description: 'Web design, branding, video, apps and digital marketing from one senior team in Dhaka. See what we do and start a project.' },

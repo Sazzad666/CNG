@@ -24,7 +24,7 @@ const isOpen = (page) => page.evaluate(() => { const d = document.getElementById
 test('leaving through the top opens the offer once; Esc closes; it stays closed after a reload', async () => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
-  await page.goto(base + '/');
+  await page.goto(base + '/work');
   await page.waitForTimeout(2200);
   await leaveThroughTop(page);
   await page.waitForTimeout(300);
