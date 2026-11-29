@@ -913,7 +913,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
 .till{right:3%;top:3%;padding:5px 9px;border-width:2.5px;border-radius:10px;box-shadow:3px 3px 0 var(--ink);transform:rotate(3deg)}
 .till small{font-size:9px}.till b{font-size:clamp(16px,1.7vw,20px)}
 .honk{font:800 clamp(12px,1.4vw,16px)/1 "Baloo Da 2","Baloo 2",sans-serif;padding:4px 8px;border-width:2px;border-radius:10px;box-shadow:2px 2px 0 var(--ink)}
-.honk.h1{left:30%;top:41%;transform:rotate(-7deg)}.honk.h2{left:2%;top:66%;transform:rotate(-4deg)}.honk.h3{right:3%;top:62%;transform:rotate(6deg)}
+.honk.h1{left:30%;right:auto;top:41%;transform:rotate(-7deg)}.honk.h2{left:2%;right:auto;top:66%;transform:rotate(-4deg)}.honk.h3{left:auto;right:3%;top:62%;transform:rotate(6deg)}
 .jam-svg .wheel,.jam-svg .parm,.jam-svg .crow,.jam-svg .laundry,.jam-svg .shut-tag{transform-box:fill-box}
 .jam-svg .wheel{transform-origin:center}.jam-svg .parm{transform-origin:0% 100%}.jam-svg .laundry{transform-origin:50% 0}
 @media (max-width:860px){.notes{width:52%}}
@@ -1007,16 +1007,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
 .done-card .btn.wa{margin-top:14px}
 @media (max-width:420px){.jnote em{font-size:10px}.jnote b,.jnote strong{font-size:11px}.till small{font-size:9.5px}}
 
-/* phones: the comic, the comparison and the packs swipe sideways instead of stacking */
-@media (max-width:760px){
-  .saga,.vs-grid,.pack-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding:22px 16px 16px;scrollbar-width:none;overscroll-behavior-x:contain}
-  .saga::-webkit-scrollbar,.vs-grid::-webkit-scrollbar,.pack-grid::-webkit-scrollbar{display:none}
-  .saga > *,.vs-grid > *,.pack-grid > *{flex:0 0 84%;scroll-snap-align:center}
-  .vs-col.us{order:-1}
-  .swipe{display:flex!important}
-}
-.swipe{display:none;align-items:center;gap:8px;font:700 13px/1 var(--body);color:var(--ink-2);margin-top:-4px}
-.swipe svg{width:18px;height:18px}
+
 
 /* ---------- story scenes: transforms act on each part's own box ---------- */
 .scene svg g,.scene svg rect,.scene svg path{transform-box:fill-box;transform-origin:50% 50%}
@@ -1058,6 +1049,120 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
 .kid-in.react-now .r-mouth{animation:flap .5s ease-in-out 1}
 .kid-in.react-now .r-steam{animation:rise .6s ease-out 1}
 :root{interpolate-size:allow-keywords}
+
+/* =====================================================================
+   NO SWIPING: wall calendar, cricket scoreboard, menu card. Plus stats, Billi, horn, rickshaw.
+   ===================================================================== */
+.cal-row{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:36px;align-items:start;margin-top:8px}
+.cal{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:0 14px 14px}
+.cal-top{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--red-d);margin:0 -14px 14px;padding:22px 14px 12px;border-radius:15px 15px 0 0;border-bottom:3px solid var(--ink);color:#FFF4CC;text-align:center}
+.cal-top b{font:400 13px/1.2 var(--sign);letter-spacing:.02em}
+.cal-nail{position:absolute;top:-12px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#8E959C;border:3px solid var(--ink)}
+.cal-rings{display:flex;gap:26px}
+.cal-rings i{width:10px;height:18px;border:3px solid var(--ink);border-radius:6px;background:#E4E8EC;margin-top:-30px}
+.cal .saga{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0}
+.cal .saga > .panel{grid-area:1 / 1;margin:0;transform-origin:50% 0}
+.cal .saga > .panel.torn{visibility:hidden}
+.cal-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.cal-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.cal-tabs button{min-height:40px;padding:0 12px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:800 14px/1 var(--display);cursor:pointer;transition:transform 140ms var(--ease-out)}
+.cal-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+.cal-tabs button:active,.cal-tear:active{transform:scale(.96)}
+.cal-tear{min-height:44px;padding:0 16px;border-radius:12px;border:2.5px solid var(--ink);background:var(--yellow);font:800 15px/1 var(--display);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform 140ms var(--ease-out)}
+
+.score{background:#123B2C;color:#F3F0E8;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px 16px 16px;position:relative;overflow:hidden}
+.score::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.5px);background-size:8px 8px;pointer-events:none}
+.sb-head{position:relative;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sb-head b{font:400 clamp(15px,1.6vw,20px)/1.15 var(--sign);color:var(--yellow)}
+.sb-live{display:inline-flex;align-items:center;gap:6px;font:800 12px/1 var(--body);letter-spacing:.1em;background:var(--red-d);color:#fff;padding:5px 8px;border-radius:6px;flex:none}
+.sb-live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:livePulse 1.4s ease-in-out 4}
+@keyframes livePulse{50%{opacity:.25}}
+.sb{position:relative;width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.sb th,.sb td{background:#0B2A1F;border-radius:6px;padding:9px 8px;text-align:left;vertical-align:top;font:700 14px/1.3 var(--body)}
+.sb thead th{font:400 13px/1.15 var(--sign);color:#CFE8DC;background:none;padding:6px 8px 8px;position:relative}
+.sb thead th i{font-style:normal;color:var(--yellow)}
+.sb tbody th{font:400 12px/1.2 var(--sign);color:#9FC7B4;width:23%}
+.sb thead th:first-child{width:23%}
+.sb td{color:#E6E1D6}
+.sb td.us{background:#3A2F07;color:var(--yellow);box-shadow:inset 0 0 0 2px #FFD23F}
+.sb thead th.us{color:var(--yellow)}
+.sb-short{display:none}
+.bulbs{position:absolute;left:8px;right:8px;top:-8px;display:flex;justify-content:space-between}
+.bulbs i{width:9px;height:9px;border-radius:50%;background:#4A5A50;border:1.5px solid #0B2A1F}
+.bulbs i.on{background:#FFE14D;box-shadow:0 0 8px 2px rgba(255,225,77,.7)}
+.sb-result{position:relative;margin-top:12px;background:#000;border-radius:10px;padding:12px;text-align:center}
+.sb-flap{font:400 clamp(15px,1.7vw,22px)/1.2 var(--sign);color:var(--yellow);letter-spacing:.06em;white-space:pre-wrap}
+.sb-flap span{display:inline-block;min-width:.62em}
+.sb-motm{position:relative;margin-top:10px;font:600 14px/1.4 var(--body);color:#CFE8DC;text-align:center}
+@media (max-width:980px){.cal-row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.sb th,.sb td{padding:7px 5px;font-size:12.5px}.sb thead th{font-size:11px;padding:6px 4px 8px}.sb tbody th{font-size:10px}.sb-long{display:none}.sb-short{display:inline}.sb-head b{font-size:14px}}
+
+.menu-card{position:relative;max-width:920px;margin:0 auto;background:#FFFDF6;border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:26px clamp(16px,3vw,40px) 22px;background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(238,66,102,.08) 31px 32px)}
+.mc-head{display:grid;justify-items:center;text-align:center;gap:4px;padding-bottom:16px;border-bottom:3px double var(--ink);margin-bottom:8px}
+.mc-est{font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--red-d)}
+.mc-name{font:400 clamp(26px,3.4vw,40px)/1 var(--sign)}
+.mc-sub{font-size:15px;color:var(--ink-2);max-width:36em}
+.dish{border-bottom:2px dashed #D9C79A}
+.dish:last-child{border-bottom:0}
+.dish summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:62px auto minmax(20px,1fr) auto 30px;align-items:center;gap:12px;padding:14px 4px;min-height:72px}
+.dish summary::-webkit-details-marker{display:none}
+.dish-icon svg{width:62px;height:auto;display:block}
+.dish-name{font:800 clamp(22px,2.4vw,30px)/1.05 var(--display);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.dish-name small{font:600 14px/1 var(--body);color:var(--ink-2)}
+.dish-dots{border-bottom:3px dotted var(--ink);height:0;align-self:end;margin-bottom:.55em;opacity:.55}
+.dish-amt{font:800 clamp(20px,2.2vw,28px)/1 var(--display);color:var(--green)}
+.dish-plus{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);position:relative;transition:transform 220ms var(--ease-out),background 160ms}
+.dish-plus::before,.dish-plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.dish-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.dish[open] .dish-plus{transform:rotate(45deg);background:var(--yellow)}
+.mc-stamp{font:400 12px/1 var(--sign);color:#fff;background:var(--red-d);border:2px solid var(--ink);border-radius:7px;padding:5px 8px;transform:rotate(-5deg);align-self:center}
+.dish::details-content{block-size:0;overflow:hidden;transition:block-size .32s var(--ease-out),content-visibility .32s allow-discrete}
+.dish[open]::details-content{block-size:auto}
+.dish-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:4px 4px 20px}
+.dish-art svg{width:100%;height:auto;display:block;overflow:visible}
+.dish-info .tag{font:700 17px/1.35 var(--display);margin-bottom:10px}
+.dish-info ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px}
+.dish-info li{display:flex;gap:8px;align-items:center;font-size:15px}
+.dish-info li svg{width:18px;height:18px;flex:none}
+.mc-foot{margin-top:10px;text-align:center;font-size:13.5px;color:var(--ink-2)}
+@media (max-width:640px){.dish summary{grid-template-columns:44px auto minmax(12px,1fr) auto 26px;gap:8px}.dish-icon svg{width:44px}.dish-name small{display:none}.dish-body{grid-template-columns:minmax(0,1fr);gap:8px}.dish-art{max-width:200px}.mc-stamp{font-size:10px;padding:4px 6px}}
+.order-chip{position:fixed;z-index:80;left:0;top:0;display:inline-flex;align-items:center;gap:8px;background:var(--yellow);border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px;font:800 15px/1 var(--display);box-shadow:3px 3px 0 var(--ink);pointer-events:none}
+
+.stats{background:var(--ink);color:var(--paper);padding-block:56px}
+.stats-h{font-size:clamp(28px,3.4vw,44px);color:var(--yellow);margin-bottom:26px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.stat{border:2.5px solid #5C4632;border-radius:16px;padding:16px 16px 14px;display:grid;gap:6px}
+.stat > span{font:600 15px/1.35 var(--body);color:#F3E3B8}
+.odo span{font:inherit;color:inherit}
+.odo{font:800 clamp(40px,4.6vw,68px)/1 var(--display);color:var(--yellow);display:inline-flex;justify-self:start;font-variant-numeric:tabular-nums;height:1.15em;line-height:1.15em}
+@media (max-width:860px){.odo{font-size:clamp(32px,9vw,52px)}}
+.odo .reel{flex:none;display:inline-block;height:1.15em;overflow:hidden}
+.odo .ostrip{display:flex;flex-direction:column}
+.odo .ostrip span{height:1.15em;line-height:1.15em;display:block;text-align:center}
+@media (max-width:860px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{padding-block:40px}}
+
+.kids-wrap{position:relative;padding-bottom:96px}
+.billi{position:absolute;left:0;bottom:4px;width:120px;z-index:6;pointer-events:none;opacity:0}
+.billi svg{width:120px;height:72px;display:block;overflow:visible}
+.billi .legs-a,.billi .legs-b,.billi .billi-tail{transform-box:fill-box;transform-origin:50% 0}
+.billi .billi-tail{transform-origin:100% 100%}
+.billi.walking .legs-a{animation:legA .36s ease-in-out infinite}
+.billi.walking .legs-b{animation:legB .36s ease-in-out infinite}
+.billi.sitting .billi-tail{animation:tail .7s ease-in-out 3}
+@keyframes legA{50%{transform:rotate(22deg)}}
+@keyframes legB{50%{transform:rotate(-22deg)}}
+@keyframes tail{50%{transform:rotate(18deg)}}
+.billi-tag{position:absolute;left:60px;top:-22px;white-space:nowrap;font:800 12px/1 var(--display);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:5px 8px;opacity:0;transform:rotate(-4deg)}
+.billi.sitting .billi-tag{opacity:1;transition:opacity .2s}
+
+.honk-hint{position:absolute;left:3%;bottom:3%;display:inline-flex;align-items:center;gap:6px;background:var(--pink);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:5px 9px;box-shadow:2px 2px 0 var(--ink);font:800 12.5px/1 var(--display);transform:rotate(-3deg)}
+.honk-hint svg{width:16px;height:16px}
+
+.rick{position:fixed;z-index:90;left:0;top:0;width:200px;pointer-events:none}
+.rick svg{width:200px;height:120px;display:block;overflow:visible}
+.rick .ped{transform-box:fill-box;transform-origin:50% 50%}
+.envl{position:fixed;z-index:91;left:0;top:0;width:40px;height:28px;pointer-events:none}
+.bell{position:fixed;z-index:92;left:0;top:0;font:800 15px/1 "Baloo Da 2","Baloo 2",sans-serif;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:5px 9px;box-shadow:2px 2px 0 var(--ink);pointer-events:none;white-space:nowrap}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1148,14 +1253,14 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
     <div class="wrap hz-grid">
       <div class="hz-copy">
         <h1 id="t-hero" class="slam hz-head"><span class="sl">Your</span> <span class="sl">shop</span> <span class="sl sl-cut">sells</span> <span class="sl">while</span> <span class="sl">you</span><span class="hz-slot"><span class="hx-swap hz-hl" aria-hidden="true">sit in traffic</span>.</span><span class="sr">sit in traffic, nap, sip cha, eat jhalmuri, watch the cricket or chat with the driver</span></h1>
-        <p class="lede">Click &amp; Grow makes loud ads and razor-sharp websites for small shops. We’re a Dhaka gang of designers, developers and ad nerds.</p>
+        <p class="lede">We build websites, online shops and Facebook ads that make small shops hard to ignore. In our free time, we argue about biryani.</p>
         <div class="hero-cta">
           <a class="btn btn--green" href="#order">Get my free quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn wa" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20I%20run%20a%20shop%20and%20want%20a%20free%20quote." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa-ico"/></svg>Chat on WhatsApp</a>
         </div>
 
       </div>
-      <button type="button" class="jam" id="jam" aria-label="Stuck in Dhaka traffic in a CNG while Rahman Traders, shutter down, keeps selling online. Tap for another order.">
+      <button type="button" class="jam" id="jam" aria-label="Stuck in Dhaka traffic in a CNG while Rahman Traders, shutter down, keeps selling online. Tap to honk.">
         <svg class="jam-svg" viewBox="0 0 520 520" aria-hidden="true">
           <rect width="520" height="520" fill="#A8EBDC"/>
           <!-- tangled power lines and a crow -->
@@ -1218,6 +1323,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
         </svg>
         <span class="notes" aria-hidden="true"></span>
         <span class="honk h1" aria-hidden="true">ভোঁওও!</span><span class="honk h2" aria-hidden="true">ট্রিং ট্রিং!</span><span class="honk h3" aria-hidden="true">ফুররর!</span>
+        <span class="honk-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h4l8-5v14l-8-5H3z" fill="currentColor"/><path d="M18 9q2 3 0 6M20 6q4 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Tap to honk</b></span>
         <span class="till" aria-hidden="true"><small>Sold while stuck</small><b>৳<span id="tillAmt">0</span></b></span>
       </button>
     </div>
@@ -1370,8 +1476,10 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
     </defs></svg>
     <div class="wrap">
       <div class="sec-head"><div><h2 id="t-cousin">Rahman’s cousin tried his best.</h2></div><p>We love him. He’s family. He’s also very busy. Here’s how “I’ll make your website for free” usually goes.</p></div>
-      <p class="swipe" aria-hidden="true">Swipe for more <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-      <div class="saga">
+      <div class="cal-row">
+        <div class="cal" id="cal">
+          <div class="cal-top" aria-hidden="true"><span class="cal-nail"></span><span class="cal-rings"><i></i><i></i><i></i><i></i><i></i></span><b>Rahman’s website, a project by his cousin</b></div>
+          <div class="saga">
         <figure class="panel" style="--bg:#FFF1C2">
           <span class="when">Day 1</span>
           <svg viewBox="0 0 320 230" aria-hidden="true">
@@ -1434,14 +1542,26 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
           </svg>
           <figcaption class="bub">Moved to Toronto! Your password? No idea, sorry.</figcaption>
         </figure>
-      </div>
-      <div class="vs" id="vs">
-        <h3 class="vs-title">Three ways to get a website. All of them have a heart.</h3>
-        <p class="swipe" aria-hidden="true">Swipe for more <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-      <div class="vs-grid" role="table" aria-label="Your cousin, doing it yourself, and Click and Grow compared">
-          <div class="vs-col" role="rowgroup"><div class="vs-h" role="columnheader">Your cousin<small>bless him</small></div><div class="vs-c meh" role="cell"><b>Price</b>Free, plus biryani every Friday.</div><div class="vs-c meh" role="cell"><b>Speed</b>Right after his exams. And the next ones.</div><div class="vs-c meh" role="cell"><b>Phone</b>At a wedding. Sends a voice note.</div><div class="vs-c meh" role="cell"><b>Password</b>Saved in his old phone.</div></div>
-          <div class="vs-col" role="rowgroup"><div class="vs-h" role="columnheader">Doing it yourself<small>at 2 AM, with YouTube</small></div><div class="vs-c meh" role="cell"><b>Price</b>Free, if your nights are free.</div><div class="vs-c meh" role="cell"><b>Speed</b>Three tutorials in, still on the logo.</div><div class="vs-c meh" role="cell"><b>Phone</b>You are the support team.</div><div class="vs-c meh" role="cell"><b>Password</b>On a sticky note. Somewhere.</div></div>
-          <div class="vs-col us" role="rowgroup"><div class="vs-h" role="columnheader">Click &amp; Grow<span class="obv">just saying</span></div><div class="vs-c yes" role="cell"><b>Price</b>Fixed, written down before we start.</div><div class="vs-c yes" role="cell"><b>Speed</b>Live in 7 to 21 days.</div><div class="vs-c yes" role="cell"><b>Phone</b>We pick up. Even in wedding season.</div><div class="vs-c yes" role="cell"><b>Password</b>Yours, from day one.</div></div>
+          </div>
+          <div class="cal-ctrl">
+            <div class="cal-tabs" role="group" aria-label="Jump to a page"><button type="button" data-pg="0" aria-pressed="true">Day 1</button><button type="button" data-pg="1" aria-pressed="false">Week 3</button><button type="button" data-pg="2" aria-pressed="false">Month 4</button><button type="button" data-pg="3" aria-pressed="false">Month 9</button></div>
+            <button type="button" class="cal-tear">Tear a page</button>
+          </div>
+        </div>
+        <div class="score" id="score">
+          <div class="sb-head"><span class="sb-live"><i></i>LIVE</span><b>Who builds Rahman’s website?</b></div>
+          <table class="sb">
+            <caption class="sr">Your cousin, doing it yourself on YouTube at 2 AM, and Click and Grow compared</caption>
+            <thead><tr><th scope="col"><span class="sr">Category</span></th><th scope="col">Cousin <i>XI</i></th><th scope="col">YouTube <i>XI</i></th><th scope="col" class="us"><span class="sb-long">Click &amp; Grow</span><span class="sb-short">Us</span> <i>XI</i><span class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Price</th><td>Free, plus biryani</td><td>Free, if your nights are</td><td class="us">Fixed, in writing</td></tr>
+              <tr><th scope="row">Speed</th><td>After his exams</td><td>3 tutorials in, still on the logo</td><td class="us">7 to 21 days</td></tr>
+              <tr><th scope="row">Phone</th><td>At a wedding</td><td>You are the support</td><td class="us">We pick up</td></tr>
+              <tr><th scope="row">Password</th><td>In his old phone</td><td>On a sticky note</td><td class="us">Yours, from day one</td></tr>
+            </tbody>
+          </table>
+          <p class="sb-result" aria-label="Result: Click and Grow won by 9 wickets"><span class="sb-flap" aria-hidden="true">CLICK &amp; GROW WON BY 9 WICKETS</span></p>
+          <p class="sb-motm">Player of the match: Rahman. He slept through it.</p>
         </div>
       </div>
       <div class="sec-cta"><a class="btn btn--green" href="#order">Get my free quote</a><p>Already have a site, from him or from YouTube? We’ll check it for free and tell you what to keep.</p></div>
@@ -1451,30 +1571,33 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
   <!-- ================= PACKS ================= -->
   <section class="sec" id="packs" aria-labelledby="t-packs" data-stop="Shahbag">
     <div class="wrap">
-      <div class="sec-head"><div><h2 id="t-packs">Three packs, priced like a menu.</h2></div><p>Named after our favourite food. Every pack comes with mobile design, hosting set-up and a WhatsApp button that works.</p></div>
-      <p class="swipe" aria-hidden="true">Swipe for more <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-      <div class="pack-grid">
-        <article class="pack"><div class="food"><svg class="pk-art" viewBox="0 0 160 120" aria-hidden="true"><path d="M8 112h144" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/>
+      <div class="sec-head"><div><h2 id="t-packs">Three packs, priced like a menu.</h2></div><p>Named after our favourite food, because we think about food a lot. Tap a dish to see what’s inside.</p></div>
+      <div class="menu-card">
+        <div class="mc-head"><span class="mc-est">Est. Dhaka · Open 24/7 online</span><b class="mc-name">Click &amp; Grow</b><span class="mc-sub">Website restaurant. Every dish comes with mobile design, hosting set-up and a WhatsApp button that works.</span></div>
+        <div class="mc-items">
+          <details class="dish" name="menu">
+            <summary><span class="dish-icon"><svg class="dish-food" viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="96" rx="70" ry="10" fill="#E9DCC0"/><path d="M40 92L80 20l40 72z" fill="#E7A94A" stroke="#1C1A17" stroke-width="4" stroke-linejoin="round"/><path d="M60 70l20-34 20 34" fill="none" stroke="#B9782A" stroke-width="3"/></svg></span><span class="dish-name">Singara <small>the starter</small></span><span class="dish-dots" aria-hidden="true"></span><span class="dish-amt" data-price="singara">৳18,000</span><span class="dish-plus" aria-hidden="true"></span></summary>
+            <div class="dish-body"><div class="dish-art"><svg class="pk-art" viewBox="0 0 160 120" aria-hidden="true"><path d="M8 112h144" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/>
   <g class="pk-b"><rect x="52" y="58" width="56" height="54" fill="#FFF4CC" stroke="#2B1D0E" stroke-width="3.5"/><rect x="48" y="48" width="12" height="10" fill="#EE4266" stroke="#2B1D0E" stroke-width="2"/><rect x="60" y="48" width="12" height="10" fill="#fff" stroke="#2B1D0E" stroke-width="2"/><rect x="72" y="48" width="12" height="10" fill="#EE4266" stroke="#2B1D0E" stroke-width="2"/><rect x="84" y="48" width="12" height="10" fill="#fff" stroke="#2B1D0E" stroke-width="2"/><rect x="96" y="48" width="12" height="10" fill="#EE4266" stroke="#2B1D0E" stroke-width="2"/><rect x="56" y="84" width="48" height="10" fill="#8C5A3C" stroke="#2B1D0E" stroke-width="2.5"/><path d="M70 82v-8h12v8" fill="#C1683C" stroke="#2B1D0E" stroke-width="2"/></g>
-  <g class="pk-x"><rect x="58" y="22" width="44" height="20" rx="5" fill="#FFD23F" stroke="#2B1D0E" stroke-width="3"/><text x="80" y="36" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="10" fill="#2B1D0E">1 PAGE</text><path d="M80 42v6" stroke="#2B1D0E" stroke-width="3"/></g></svg><svg class="food-badge" viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="96" rx="70" ry="10" fill="#E9DCC0"/><path d="M40 92L80 20l40 72z" fill="#E7A94A" stroke="#1C1A17" stroke-width="4" stroke-linejoin="round"/><path d="M60 70l20-34 20 34" fill="none" stroke="#B9782A" stroke-width="3"/></svg></div>
-          <h3>Singara <small>the starter</small></h3><p class="tag">A tea-stall-sized website. Quick, cheap, gets you found.</p><p class="amt" data-price="singara">৳18,000</p>
-          <ul><li><svg style="color:#006A4E"><use href="#tick"/></svg>One-page website</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>WhatsApp and call buttons</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>Google Maps listing</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>Live in about 7 days</li></ul>
-          <a class="btn" href="#order" data-pack="singara">Order Singara</a></article>
-        <article class="pack hot"><span class="badge">Mom’s pick</span><div class="food"><svg class="pk-art" viewBox="0 0 160 120" aria-hidden="true"><path d="M8 112h144" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/>
+  <g class="pk-x"><rect x="58" y="22" width="44" height="20" rx="5" fill="#FFD23F" stroke="#2B1D0E" stroke-width="3"/><text x="80" y="36" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="10" fill="#2B1D0E">1 PAGE</text><path d="M80 42v6" stroke="#2B1D0E" stroke-width="3"/></g></svg></div><div class="dish-info"><p class="tag">A tea-stall-sized website. Quick, cheap, gets you found.</p><ul><li><svg style="color:#0F7A63"><use href="#tick"/></svg>One-page website</li><li><svg style="color:#0F7A63"><use href="#tick"/></svg>WhatsApp and call buttons</li><li><svg style="color:#0F7A63"><use href="#tick"/></svg>Google Maps listing</li><li><svg style="color:#0F7A63"><use href="#tick"/></svg>Live in about 7 days</li></ul><a class="btn btn--green" href="#order" data-pack="singara">Order Singara</a></div></div>
+          </details>
+          <details class="dish hot" name="menu" open>
+            <summary><span class="dish-icon"><svg class="dish-food" viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="84" rx="72" ry="20" fill="#fff" stroke="#1C1A17" stroke-width="4"/><path d="M24 80c4-28 26-44 56-44s52 16 56 44z" fill="#F6D98B" stroke="#1C1A17" stroke-width="4"/><g fill="#fff"><circle cx="60" cy="56" r="3"/><circle cx="80" cy="50" r="3"/><circle cx="100" cy="58" r="3"/></g><ellipse cx="96" cy="60" rx="14" ry="11" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle cx="96" cy="60" r="6" fill="#FFC72C"/><circle cx="62" cy="66" r="10" fill="#D9A25A" stroke="#1C1A17" stroke-width="3"/><path class="steam" d="M60 30c-6-10 6-14 0-24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path class="steam" d="M96 30c-6-10 6-14 0-24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span><span class="dish-name">Biryani <small>the main</small><em class="mc-stamp">Mom’s pick</em></span><span class="dish-dots" aria-hidden="true"></span><span class="dish-amt" data-price="biryani">৳35,000</span><span class="dish-plus" aria-hidden="true"></span></summary>
+            <div class="dish-body"><div class="dish-art"><svg class="pk-art" viewBox="0 0 160 120" aria-hidden="true"><path d="M8 112h144" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/>
   <g class="pk-b"><rect x="28" y="40" width="104" height="72" fill="#EE8AA0" stroke="#2B1D0E" stroke-width="3.5"/><rect x="34" y="46" width="92" height="18" rx="3" fill="#0F7A63" stroke="#2B1D0E" stroke-width="2.5"/><text x="80" y="59" text-anchor="middle" font-family="Baloo Da 2,Baloo 2,sans-serif" font-weight="800" font-size="11" fill="#FFD23F">রহমান ট্রেডার্স</text><rect x="28.0" y="66" width="11.555555555555555" height="10" fill="#EE4266" stroke="#2B1D0E" stroke-width="2"/><rect x="39.55555555555556" y="66" width="11.555555555555555" height="10" fill="#fff" stroke="#2B1D0E" stroke-width="2"/><rect x="51.111111111111114" y="66" width="11.555555555555555" height="10" fill="#EE4266" stroke="#2B1D0E" stroke-width="2"/><rect x="62.666666666666664" y="66" width="11.555555555555555" height="10" fill="#fff" stroke="#2B1D0E" stroke-width="2"/><rect x="74.22222222222223" y="66" width="11.555555555555555" height="10" fill="#EE4266" stroke="#2B1D0E" stroke-width="2"/><rect x="85.77777777777777" y="66" width="11.555555555555555" height="10" fill="#fff" stroke="#2B1D0E" stroke-width="2"/><rect x="97.33333333333333" y="66" width="11.555555555555555" height="10" fill="#EE4266" stroke="#2B1D0E" stroke-width="2"/><rect x="108.88888888888889" y="66" width="11.555555555555555" height="10" fill="#fff" stroke="#2B1D0E" stroke-width="2"/><rect x="120.44444444444444" y="66" width="11.555555555555555" height="10" fill="#EE4266" stroke="#2B1D0E" stroke-width="2"/>
     <rect x="40" y="82" width="30" height="30" fill="#BFE6F0" stroke="#2B1D0E" stroke-width="2.5"/><rect x="86" y="80" width="30" height="32" fill="#8C5A3C" stroke="#2B1D0E" stroke-width="2.5"/></g>
-  <g class="pk-x"><path d="M136 34c-9 0-14-7-14-14a14 14 0 0 1 28 0c0 7-5 14-14 28z" fill="#EE4266" stroke="#2B1D0E" stroke-width="3"/><circle cx="136" cy="20" r="5" fill="#fff"/></g></svg><svg class="food-badge" viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="84" rx="72" ry="20" fill="#fff" stroke="#1C1A17" stroke-width="4"/><path d="M24 80c4-28 26-44 56-44s52 16 56 44z" fill="#F6D98B" stroke="#1C1A17" stroke-width="4"/><g fill="#fff"><circle cx="60" cy="56" r="3"/><circle cx="80" cy="50" r="3"/><circle cx="100" cy="58" r="3"/></g><ellipse cx="96" cy="60" rx="14" ry="11" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle cx="96" cy="60" r="6" fill="#FFC72C"/><circle cx="62" cy="66" r="10" fill="#D9A25A" stroke="#1C1A17" stroke-width="3"/><path class="steam" d="M60 30c-6-10 6-14 0-24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path class="steam" d="M96 30c-6-10 6-14 0-24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
-          <h3>Biryani <small>the main</small></h3><p class="tag">A proper shopfront online, with Google pointing at your door.</p><p class="amt" data-price="biryani">৳35,000</p>
-          <ul><li><svg style="color:#FFC72C"><use href="#tick"/></svg>Up to 6 pages</li><li><svg style="color:#FFC72C"><use href="#tick"/></svg>Google set-up and basic SEO</li><li><svg style="color:#FFC72C"><use href="#tick"/></svg>Analytics and ad pixels</li><li><svg style="color:#FFC72C"><use href="#tick"/></svg>30 days of free fixes</li><li><svg style="color:#FFC72C"><use href="#tick"/></svg>Live in about 14 days</li></ul>
-          <a class="btn" href="#order" data-pack="biryani">Order Biryani</a></article>
-        <article class="pack"><div class="food"><svg class="pk-art" viewBox="0 0 160 120" aria-hidden="true"><path d="M4 112h152" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/>
+  <g class="pk-x"><path d="M136 34c-9 0-14-7-14-14a14 14 0 0 1 28 0c0 7-5 14-14 28z" fill="#EE4266" stroke="#2B1D0E" stroke-width="3"/><circle cx="136" cy="20" r="5" fill="#fff"/></g></svg></div><div class="dish-info"><p class="tag">A proper shopfront online, with Google pointing at your door.</p><ul><li><svg style="color:#0F7A63"><use href="#tick"/></svg>Up to 6 pages</li><li><svg style="color:#0F7A63"><use href="#tick"/></svg>Google set-up and basic SEO</li><li><svg style="color:#0F7A63"><use href="#tick"/></svg>Analytics and ad pixels</li><li><svg style="color:#0F7A63"><use href="#tick"/></svg>30 days of free fixes</li><li><svg style="color:#0F7A63"><use href="#tick"/></svg>Live in about 14 days</li></ul><a class="btn btn--green" href="#order" data-pack="biryani">Order Biryani</a></div></div>
+          </details>
+          <details class="dish" name="menu">
+            <summary><span class="dish-icon"><svg class="dish-food" viewBox="0 0 160 110" aria-hidden="true"><path d="M30 46h100l-8 52H38z" fill="#9A9FA6" stroke="#1C1A17" stroke-width="4" stroke-linejoin="round"/><path d="M24 46h112" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/><path d="M40 46c4-18 20-28 40-28s36 10 40 28" fill="#F6D98B" stroke="#1C1A17" stroke-width="4"/><rect x="72" y="60" width="16" height="12" rx="3" fill="#E8283F"/></svg></span><span class="dish-name">Kacchi <small>the feast</small></span><span class="dish-dots" aria-hidden="true"></span><span class="dish-amt" data-price="kacchi">৳65,000</span><span class="dish-plus" aria-hidden="true"></span></summary>
+            <div class="dish-body"><div class="dish-art"><svg class="pk-art" viewBox="0 0 160 120" aria-hidden="true"><path d="M4 112h152" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/>
   <g class="pk-b"><rect x="14" y="18" width="92" height="94" fill="#FFD23F" stroke="#2B1D0E" stroke-width="3.5"/><rect x="20" y="24" width="80" height="16" rx="3" fill="#2B1D0E"/><text x="60" y="36" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="10" fill="#FFD23F">ONLINE STORE</text>
     <path d="M14 64h92" stroke="#2B1D0E" stroke-width="3"/><g fill="#BFE6F0" stroke="#2B1D0E" stroke-width="2.5"><rect x="22" y="44" width="20" height="14"/><rect x="50" y="44" width="20" height="14"/><rect x="78" y="44" width="20" height="14"/></g><rect x="14.0" y="66" width="11.5" height="10" fill="#EE4266" stroke="#2B1D0E" stroke-width="2"/><rect x="25.5" y="66" width="11.5" height="10" fill="#fff" stroke="#2B1D0E" stroke-width="2"/><rect x="37.0" y="66" width="11.5" height="10" fill="#EE4266" stroke="#2B1D0E" stroke-width="2"/><rect x="48.5" y="66" width="11.5" height="10" fill="#fff" stroke="#2B1D0E" stroke-width="2"/><rect x="60.0" y="66" width="11.5" height="10" fill="#EE4266" stroke="#2B1D0E" stroke-width="2"/><rect x="71.5" y="66" width="11.5" height="10" fill="#fff" stroke="#2B1D0E" stroke-width="2"/><rect x="83.0" y="66" width="11.5" height="10" fill="#EE4266" stroke="#2B1D0E" stroke-width="2"/><rect x="94.5" y="66" width="11.5" height="10" fill="#fff" stroke="#2B1D0E" stroke-width="2"/><rect x="22" y="80" width="28" height="32" fill="#BFE6F0" stroke="#2B1D0E" stroke-width="2.5"/><rect x="62" y="80" width="30" height="32" fill="#8C5A3C" stroke="#2B1D0E" stroke-width="2.5"/></g>
   <g class="pk-x"><rect x="64" y="2" width="40" height="14" rx="4" fill="#EE4266" stroke="#2B1D0E" stroke-width="2.5"/><text x="84" y="12" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="8" fill="#fff">bKash</text></g>
-  <g class="pk-van"><rect x="108" y="78" width="38" height="26" rx="4" fill="#3BCEAC" stroke="#2B1D0E" stroke-width="3"/><path d="M146 86h8l4 8v10h-12z" fill="#3BCEAC" stroke="#2B1D0E" stroke-width="3" stroke-linejoin="round"/><rect x="116" y="84" width="14" height="12" fill="#E7A94A" stroke="#2B1D0E" stroke-width="2"/><circle cx="118" cy="106" r="5" fill="#2B1D0E"/><circle cx="148" cy="106" r="5" fill="#2B1D0E"/></g></svg><svg class="food-badge" viewBox="0 0 160 110" aria-hidden="true"><path d="M30 46h100l-8 52H38z" fill="#9A9FA6" stroke="#1C1A17" stroke-width="4" stroke-linejoin="round"/><path d="M24 46h112" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/><path d="M40 46c4-18 20-28 40-28s36 10 40 28" fill="#F6D98B" stroke="#1C1A17" stroke-width="4"/><rect x="72" y="60" width="16" height="12" rx="3" fill="#E8283F"/></svg></div>
-          <h3>Kacchi <small>the feast</small></h3><p class="tag">A full online store with payments and delivery. For serious sellers.</p><p class="amt" data-price="kacchi">৳65,000</p>
-          <ul><li><svg style="color:#006A4E"><use href="#tick"/></svg>Online shop, up to 50 products</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>Local and card payments</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>Order dashboard and alerts</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>SEO and first ad campaign</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>Live in about 21 days</li></ul>
-          <a class="btn" href="#order" data-pack="kacchi">Order Kacchi</a></article>
+  <g class="pk-van"><rect x="108" y="78" width="38" height="26" rx="4" fill="#3BCEAC" stroke="#2B1D0E" stroke-width="3"/><path d="M146 86h8l4 8v10h-12z" fill="#3BCEAC" stroke="#2B1D0E" stroke-width="3" stroke-linejoin="round"/><rect x="116" y="84" width="14" height="12" fill="#E7A94A" stroke="#2B1D0E" stroke-width="2"/><circle cx="118" cy="106" r="5" fill="#2B1D0E"/><circle cx="148" cy="106" r="5" fill="#2B1D0E"/></g></svg></div><div class="dish-info"><p class="tag">A full online store with payments and delivery. For serious sellers.</p><ul><li><svg style="color:#0F7A63"><use href="#tick"/></svg>Online shop, up to 50 products</li><li><svg style="color:#0F7A63"><use href="#tick"/></svg>Local and card payments</li><li><svg style="color:#0F7A63"><use href="#tick"/></svg>Order dashboard and alerts</li><li><svg style="color:#0F7A63"><use href="#tick"/></svg>SEO and first ad campaign</li><li><svg style="color:#0F7A63"><use href="#tick"/></svg>Live in about 21 days</li></ul><a class="btn btn--green" href="#order" data-pack="kacchi">Order Kacchi</a></div></div>
+          </details>
+        </div>
+        <p class="mc-foot">Prices are per project, not per plate. Biryani for the team is not included, but appreciated.</p>
       </div>
       <div class="freebies" aria-label="Free with every pack">
         <svg class="gift" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="28" width="44" height="30" rx="3" fill="#EE4266" stroke="#2B1D0E" stroke-width="3"/><path d="M32 28v30" stroke="#FFD23F" stroke-width="6"/><g class="gift-lid"><rect x="6" y="18" width="52" height="12" rx="3" fill="#EE4266" stroke="#2B1D0E" stroke-width="3"/><path d="M32 18v12" stroke="#FFD23F" stroke-width="6"/><path d="M32 18c-6-10-16-8-14-2s14 2 14 2c6-10 16-8 14-2s-14 2-14 2z" fill="#FFD23F" stroke="#2B1D0E" stroke-width="2.5"/></g></svg><b class="fb-title">Free with every pack</b>
@@ -1492,6 +1615,20 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
 
 
 
+
+  <!-- ================= HONEST NUMBERS: proof we can stand behind ================= -->
+  <section class="stats" aria-labelledby="t-stats">
+    <div class="wrap">
+      <h2 id="t-stats" class="stats-h">Numbers we can prove.</h2>
+      <div class="stats-grid">
+        <div class="stat"><b class="odo" data-n="1,284">1,284</b><span>cups of cha this month</span></div>
+        <div class="stat"><b class="odo" data-n="3">3</b><span>cousins offended (sorry, bhai)</span></div>
+        <div class="stat"><b class="odo" data-n="6">6</b><span>new shops a month, on purpose</span></div>
+        <div class="stat"><b class="odo" data-n="0">0</b><span>times we said “synergy”</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= WHO WE ARE ================= -->
   <section class="sec who" id="who" data-stop="Press Club" aria-labelledby="t-who">
     <div class="wrap">
@@ -1502,25 +1639,30 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
           <blockquote class="mom-quote"><p>“Very talented. Still don’t call home enough.”</p><footer>Our mom, Mirpur. <small>Not a client. She wouldn’t sign the release form.</small></footer></blockquote>
         </div>
       </div>
-      <p class="who-hint">Tap a card to meet the gang. Real selfies coming once we find a good angle.</p>
-      <ul class="kids">
+      <p class="who-hint">Tap a card to meet the gang. Billi the cat is also on the team. She shows up when she feels like it.</p>
+      <div class="kids-wrap"><ul class="kids">
         <li class="kid" style="--r:-3deg"><button type="button" class="kid-in" aria-pressed="false">
-            <span class="kid-face kid-front"><svg class="kid-pic" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#FFE899"/><path d="M52 104q-2-62 48-64q50 2 48 64q2 40-18 58l-8-36q-4-42-22-44q-18 2-22 44l-8 36q-20-18-18-58z" fill="#EE4266" stroke="#2B1D0E" stroke-width="4" stroke-linejoin="round"/><path d="M28 204c4-50 34-72 72-72s68 22 72 72z" fill="#3BCEAC" stroke="#2B1D0E" stroke-width="4"/><path d="M88 124h24v16q-12 8-24 0z" fill="#C98B5E" stroke="#2B1D0E" stroke-width="4"/><circle cx="100" cy="94" r="42" fill="#C98B5E" stroke="#2B1D0E" stroke-width="4"/><g class="eyes"><circle cx="86" cy="92" r="4.5" fill="#2B1D0E"/><circle cx="114" cy="92" r="4.5" fill="#2B1D0E"/></g><path d="M86 112q14 12 28 0" fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/><path d="M66 70q34-26 68 0" fill="none" stroke="#2B1D0E" stroke-width="4"/><g fill="none" stroke="#2B1D0E" stroke-width="3.5"><circle cx="86" cy="92" r="11"/><circle cx="114" cy="92" r="11"/><path d="M97 92h6"/></g><g class="react r-stylus"><path d="M140 150l26-40" stroke="#2B1D0E" stroke-width="6" stroke-linecap="round"/><circle cx="168" cy="106" r="5" fill="#FFD23F" stroke="#2B1D0E" stroke-width="3"/></g></svg><b>Pixel Pushers</b><small>Web design</small></span>
-            <span class="kid-face kid-back"><b>Pixel Pushers</b><span>Moves a button 2px left, then back, then left again, until Rahman’s website looks razor sharp.</span><em>Job: your website and shop design.</em></span>
+            <span class="kid-face kid-front"><svg class="kid-pic" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#FFE899"/><path d="M52 104q-2-62 48-64q50 2 48 64q2 40-18 58l-8-36q-4-42-22-44q-18 2-22 44l-8 36q-20-18-18-58z" fill="#EE4266" stroke="#2B1D0E" stroke-width="4" stroke-linejoin="round"/><path d="M28 204c4-50 34-72 72-72s68 22 72 72z" fill="#3BCEAC" stroke="#2B1D0E" stroke-width="4"/><path d="M88 124h24v16q-12 8-24 0z" fill="#C98B5E" stroke="#2B1D0E" stroke-width="4"/><circle cx="100" cy="94" r="42" fill="#C98B5E" stroke="#2B1D0E" stroke-width="4"/><g class="eyes"><circle cx="86" cy="92" r="4.5" fill="#2B1D0E"/><circle cx="114" cy="92" r="4.5" fill="#2B1D0E"/></g><path d="M86 112q14 12 28 0" fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/><path d="M66 70q34-26 68 0" fill="none" stroke="#2B1D0E" stroke-width="4"/><g fill="none" stroke="#2B1D0E" stroke-width="3.5"><circle cx="86" cy="92" r="11"/><circle cx="114" cy="92" r="11"/><path d="M97 92h6"/></g><g class="react r-stylus"><path d="M140 150l26-40" stroke="#2B1D0E" stroke-width="6" stroke-linecap="round"/><circle cx="168" cy="106" r="5" fill="#FFD23F" stroke="#2B1D0E" stroke-width="3"/></g></svg><b>Design Apa</b><small>Web design</small></span>
+            <span class="kid-face kid-back"><b>Design Apa</b><span>Moves a button 2px left, then back, then left again, until Rahman’s website looks razor sharp.</span><em>Job: your website and shop design.</em></span>
           </button></li>
         <li class="kid" style="--r:2.5deg"><button type="button" class="kid-in" aria-pressed="false">
-            <span class="kid-face kid-front"><svg class="kid-pic" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#D3F5EA"/><path d="M28 204c4-50 34-72 72-72s68 22 72 72z" fill="#FFD23F" stroke="#2B1D0E" stroke-width="4"/><path d="M88 124h24v16q-12 8-24 0z" fill="#8C5A3C" stroke="#2B1D0E" stroke-width="4"/><circle cx="100" cy="94" r="42" fill="#8C5A3C" stroke="#2B1D0E" stroke-width="4"/><g class="eyes"><circle cx="86" cy="92" r="4.5" fill="#2B1D0E"/><circle cx="114" cy="92" r="4.5" fill="#2B1D0E"/></g><path d="M86 112q14 12 28 0" fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/><path d="M58 80q4-40 42-40t42 40z" fill="#2B1D0E"/><path d="M56 78q44-22 88 0v-8q-44-20-88 0z" fill="#EE4266" stroke="#2B1D0E" stroke-width="3.5"/><path d="M140 74h26" stroke="#EE4266" stroke-width="8" stroke-linecap="round"/><g class="react r-phone"><g transform="rotate(-12 150 150)"><rect x="136" y="122" width="30" height="50" rx="6" fill="#2B1D0E"/><rect x="141" y="128" width="20" height="34" rx="3" fill="#3BCEAC"/><path d="M146 144l6 6 8-12" fill="none" stroke="#fff" stroke-width="3"/></g></g></svg><b>Ad Nerds</b><small>Digital marketing</small></span>
-            <span class="kid-face kid-back"><b>Ad Nerds</b><span>First thing every morning, before brushing their teeth, they check your Facebook ads.</span><em>Job: your Facebook and Google ads.</em></span>
+            <span class="kid-face kid-front"><svg class="kid-pic" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#D3F5EA"/><path d="M28 204c4-50 34-72 72-72s68 22 72 72z" fill="#FFD23F" stroke="#2B1D0E" stroke-width="4"/><path d="M88 124h24v16q-12 8-24 0z" fill="#8C5A3C" stroke="#2B1D0E" stroke-width="4"/><circle cx="100" cy="94" r="42" fill="#8C5A3C" stroke="#2B1D0E" stroke-width="4"/><g class="eyes"><circle cx="86" cy="92" r="4.5" fill="#2B1D0E"/><circle cx="114" cy="92" r="4.5" fill="#2B1D0E"/></g><path d="M86 112q14 12 28 0" fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/><path d="M58 80q4-40 42-40t42 40z" fill="#2B1D0E"/><path d="M56 78q44-22 88 0v-8q-44-20-88 0z" fill="#EE4266" stroke="#2B1D0E" stroke-width="3.5"/><path d="M140 74h26" stroke="#EE4266" stroke-width="8" stroke-linecap="round"/><g class="react r-phone"><g transform="rotate(-12 150 150)"><rect x="136" y="122" width="30" height="50" rx="6" fill="#2B1D0E"/><rect x="141" y="128" width="20" height="34" rx="3" fill="#3BCEAC"/><path d="M146 144l6 6 8-12" fill="none" stroke="#fff" stroke-width="3"/></g></g></svg><b>Ads Bhai</b><small>Digital marketing</small></span>
+            <span class="kid-face kid-back"><b>Ads Bhai</b><span>Checks your Facebook ads before he brushes his teeth. Every morning. We’ve asked him to stop.</span><em>Job: your Facebook and Google ads.</em></span>
           </button></li>
         <li class="kid" style="--r:-2deg"><button type="button" class="kid-in" aria-pressed="false">
-            <span class="kid-face kid-front"><svg class="kid-pic" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#FFE0E7"/><circle cx="100" cy="44" r="20" fill="#2B1D0E"/><path d="M56 100q-4-56 44-58q48 2 44 58l-6 24q-2-50-38-54q-36 4-38 54z" fill="#2B1D0E"/><path d="M28 204c4-50 34-72 72-72s68 22 72 72z" fill="#0F7A63" stroke="#2B1D0E" stroke-width="4"/><path d="M88 124h24v16q-12 8-24 0z" fill="#F1C6A0" stroke="#2B1D0E" stroke-width="4"/><circle cx="100" cy="94" r="42" fill="#F1C6A0" stroke="#2B1D0E" stroke-width="4"/><g class="eyes"><circle cx="86" cy="92" r="4.5" fill="#2B1D0E"/><circle cx="114" cy="92" r="4.5" fill="#2B1D0E"/></g><ellipse class="react r-mouth" cx="100" cy="114" rx="11" ry="9" fill="#2B1D0E"/><path d="M93 118q7 4 14 0" fill="none" stroke="#EE4266" stroke-width="3"/><circle cx="58" cy="104" r="4" fill="#FFD23F" stroke="#2B1D0E" stroke-width="2"/><circle cx="142" cy="104" r="4" fill="#FFD23F" stroke="#2B1D0E" stroke-width="2"/><g fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"><path d="M154 66l14-10M158 84h18M154 100l14 8"/></g></svg><b>Blabbermouths</b><small>Words and branding</small></span>
-            <span class="kid-face kid-back"><b>Blabbermouths</b><span>They write the lines that make people tap “Order”. They also talk a lot, so ask them something and clear your afternoon.</span><em>Job: your words and your brand.</em></span>
+            <span class="kid-face kid-front"><svg class="kid-pic" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#FFE0E7"/><circle cx="100" cy="44" r="20" fill="#2B1D0E"/><path d="M56 100q-4-56 44-58q48 2 44 58l-6 24q-2-50-38-54q-36 4-38 54z" fill="#2B1D0E"/><path d="M28 204c4-50 34-72 72-72s68 22 72 72z" fill="#0F7A63" stroke="#2B1D0E" stroke-width="4"/><path d="M88 124h24v16q-12 8-24 0z" fill="#F1C6A0" stroke="#2B1D0E" stroke-width="4"/><circle cx="100" cy="94" r="42" fill="#F1C6A0" stroke="#2B1D0E" stroke-width="4"/><g class="eyes"><circle cx="86" cy="92" r="4.5" fill="#2B1D0E"/><circle cx="114" cy="92" r="4.5" fill="#2B1D0E"/></g><ellipse class="react r-mouth" cx="100" cy="114" rx="11" ry="9" fill="#2B1D0E"/><path d="M93 118q7 4 14 0" fill="none" stroke="#EE4266" stroke-width="3"/><circle cx="58" cy="104" r="4" fill="#FFD23F" stroke="#2B1D0E" stroke-width="2"/><circle cx="142" cy="104" r="4" fill="#FFD23F" stroke="#2B1D0E" stroke-width="2"/><g fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"><path d="M154 66l14-10M158 84h18M154 100l14 8"/></g></svg><b>Copy Apu</b><small>Words and branding</small></span>
+            <span class="kid-face kid-back"><b>Copy Apu</b><span>Writes the lines that make people tap “Order”. Also talks a lot. Ask her one question and clear your afternoon.</span><em>Job: your words and your brand.</em></span>
           </button></li>
         <li class="kid" style="--r:3deg"><button type="button" class="kid-in" aria-pressed="false">
-            <span class="kid-face kid-front"><svg class="kid-pic" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#FFF4CC"/><path d="M28 204c4-50 34-72 72-72s68 22 72 72z" fill="#FFFDF6" stroke="#2B1D0E" stroke-width="4"/><path d="M88 124h24v16q-12 8-24 0z" fill="#A8714A" stroke="#2B1D0E" stroke-width="4"/><circle cx="100" cy="94" r="42" fill="#A8714A" stroke="#2B1D0E" stroke-width="4"/><g class="eyes"><circle cx="86" cy="92" r="4.5" fill="#2B1D0E"/><circle cx="114" cy="92" r="4.5" fill="#2B1D0E"/></g><path d="M88 116q12 8 24 0" fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/><path d="M62 80q6-34 38-36q32 2 38 36q-6-18-38-20q-32 2-38 20z" fill="#D9D4CB" stroke="#2B1D0E" stroke-width="3"/><path d="M78 106q22-12 44 0q-6 10-22 6q-16 4-22-6z" fill="#D9D4CB" stroke="#2B1D0E" stroke-width="3"/><path d="M130 160l14-28" stroke="#A8714A" stroke-width="12" stroke-linecap="round"/><path d="M134 118h28l-4 24h-20z" fill="#C1683C" stroke="#2B1D0E" stroke-width="3.5" stroke-linejoin="round"/><path class="react r-steam" d="M142 110c-5-7 5-10 0-17M152 110c-5-7 5-10 0-17" fill="none" stroke="#5C4632" stroke-width="2.5" stroke-linecap="round"/></svg><b>Chief Cha Officer</b><small>Support</small></span>
-            <span class="kid-face kid-back"><b>Chief Cha Officer</b><span>Keeps the kettle on and answers your call at 9 PM, even in wedding season.</span><em>Job: keeping your site running after launch.</em></span>
+            <span class="kid-face kid-front"><svg class="kid-pic" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#FFF4CC"/><path d="M28 204c4-50 34-72 72-72s68 22 72 72z" fill="#FFFDF6" stroke="#2B1D0E" stroke-width="4"/><path d="M88 124h24v16q-12 8-24 0z" fill="#A8714A" stroke="#2B1D0E" stroke-width="4"/><circle cx="100" cy="94" r="42" fill="#A8714A" stroke="#2B1D0E" stroke-width="4"/><g class="eyes"><circle cx="86" cy="92" r="4.5" fill="#2B1D0E"/><circle cx="114" cy="92" r="4.5" fill="#2B1D0E"/></g><path d="M88 116q12 8 24 0" fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/><path d="M62 80q6-34 38-36q32 2 38 36q-6-18-38-20q-32 2-38 20z" fill="#D9D4CB" stroke="#2B1D0E" stroke-width="3"/><path d="M78 106q22-12 44 0q-6 10-22 6q-16 4-22-6z" fill="#D9D4CB" stroke="#2B1D0E" stroke-width="3"/><path d="M130 160l14-28" stroke="#A8714A" stroke-width="12" stroke-linecap="round"/><path d="M134 118h28l-4 24h-20z" fill="#C1683C" stroke="#2B1D0E" stroke-width="3.5" stroke-linejoin="round"/><path class="react r-steam" d="M142 110c-5-7 5-10 0-17M152 110c-5-7 5-10 0-17" fill="none" stroke="#5C4632" stroke-width="2.5" stroke-linecap="round"/></svg><b>Cha Chacha</b><small>Support</small></span>
+            <span class="kid-face kid-back"><b>Cha Chacha</b><span>Keeps the kettle on and answers your call at 9 PM, even in wedding season.</span><em>Job: keeping your site running after launch.</em></span>
           </button></li>
       </ul>
+      <div class="billi" aria-hidden="true"><svg viewBox="0 0 120 72"><path class="billi-tail" d="M22 40q-18-4-14-28" fill="none" stroke="#E98A3B" stroke-width="7" stroke-linecap="round"/>
+          <g class="legs-a" stroke="#2B1D0E" stroke-width="5" stroke-linecap="round"><path d="M34 52v14"/><path d="M66 52v14"/></g><g class="legs-b" stroke="#2B1D0E" stroke-width="5" stroke-linecap="round"><path d="M44 52v14"/><path d="M76 52v14"/></g>
+          <ellipse cx="54" cy="42" rx="32" ry="16" fill="#F2A65A" stroke="#2B1D0E" stroke-width="3"/><path d="M44 30q4 10 0 22M56 28q4 12 0 26" fill="none" stroke="#C9762E" stroke-width="3"/>
+          <g class="billi-head"><path d="M80 20l2-15 10 9zM96 16l7-13 3 15z" fill="#F2A65A" stroke="#2B1D0E" stroke-width="2.5" stroke-linejoin="round"/><circle cx="92" cy="30" r="15" fill="#F2A65A" stroke="#2B1D0E" stroke-width="3"/><circle cx="88" cy="28" r="2" fill="#2B1D0E"/><circle cx="98" cy="28" r="2" fill="#2B1D0E"/><path d="M91 34l2 2 2-2" fill="none" stroke="#2B1D0E" stroke-width="2"/><path d="M104 32h10M104 36h9" stroke="#2B1D0E" stroke-width="1.5"/></g></svg>
+          <span class="billi-tag">Billi, Head of Keyboard Security</span></div></div>
     </div>
   </section>
 
@@ -1571,6 +1713,8 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
       <div class="faq">
         <details><summary>Are you really good kids?</summary><p>Yes. Ask our mom. She’s biased, but she’s not wrong.</p></details>
         <details><summary>Do you only make websites?</summary><p>No. We also run Facebook and Google ads, set up Google and SEO, build online shops and apps, and shape your brand. The website is where all that noise lands.</p></details>
+        <details><summary>Can you make the logo bigger?</summary><p>Yes. Then we’ll put the smaller one next to it, and you’ll pick the smaller one. Everyone does.</p></details>
+        <details><summary>Will my website work on my uncle’s Nokia?</summary><p>If it has a browser, yes. If it only has Snake, he can still call us.</p></details>
         <details><summary>Can you make it like Amazon, for the price of lunch, by tomorrow?</summary><p>We love the energy, but Amazon took thirty years. Let’s start with what you need, then pick the pack that fits.</p></details>
         <details><summary>How does it work?</summary><p>A free call over tea. Then a clickable design you can change before we build. Then we build and test it on real phones. Then you go live, and ads and Google bring the crowd.</p></details>
         <details><summary>Why only a few projects a month?</summary><p>A small batch gets the full team. When the seats are gone, the next batch starts on the 1st. The countdown is the real calendar, and we update the seat count by hand when a shop signs up.</p></details>
@@ -1620,7 +1764,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
             <p class="ml-sign">Thanks, bye!</p>
             <div class="submit-row"><button class="btn btn--green" type="submit" id="send">Make some noise <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="small">No payment until you say yes. Mom’s promise.</span></div>
           </div>
-          <div class="done-card" id="doneCard" hidden><span class="stamp">NOISE INCOMING</span><h3 id="doneTitle">Your plan is brewing.</h3><p>Now go drink your cha. Want it faster? Send it to us on WhatsApp in one tap.</p><a class="btn wa" id="doneWa" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20I%20run%20a%20shop%20and%20want%20a%20free%20quote." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa-ico"/></svg>Send it on WhatsApp</a><p class="small">This page is a preview, so the form itself sent nothing yet.</p></div>
+          <div class="done-card" id="doneCard" hidden><span class="stamp">DELIVERED</span><h3 id="doneTitle">Your plan is brewing.</h3><p>Delivered by rickshaw. Now go drink your cha, we’ll call before it gets cold. Want it even faster? Send it on WhatsApp too.</p><a class="btn wa" id="doneWa" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20I%20run%20a%20shop%20and%20want%20a%20free%20quote." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa-ico"/></svg>Send it on WhatsApp</a><p class="small">This page is a preview, so the form itself sent nothing yet.</p></div>
           <p class="sr" role="status" aria-live="polite" id="live"></p>
         </form>
         <div class="side">
@@ -1787,7 +1931,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
       $('#doneTitle').textContent = `Thanks, ${name.value.trim().split(' ')[0]}! ${biz.value.trim()} is on our list.`; const wa = $('#doneWa'); if (wa) wa.href = 'https://wa.me/8801732508485?text=' + encodeURIComponent(`Hi Click & Grow! I'm ${name.value.trim()} from ${biz.value.trim()}. I need: ${$('#tNeed').textContent}. Budget: ${$('#tBudget').textContent}. When: ${$('#tWhen').textContent}.`);
       live.textContent = 'Quote requested. This is a preview, so nothing was sent yet.';
       if (canAnim) { M.animate('.stamp', { scale: [1.7, 1], opacity: [0, 1], rotate: [-22, -6] }, { type: 'spring', bounce: .45, duration: .6 }); M.animate('#doneCard h3, #doneCard p', { opacity: [0, 1], y: [10, 0] }, { duration: .4, delay: M.stagger(.08, { startDelay: .25 }) }); M.animate('#board', { scale: [1, 1.1, 1] }, { type: 'spring', bounce: .5, duration: .6 }); }
-    }, 700);
+    }, 1500);
   });
 
   setCity(guessCity(), false);
@@ -1955,7 +2099,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
   const saga = $('.saga');
   if (saga) {
     const head = $('#cousin .sec-head'), h = $('h2', head), p = $(':scope > p', head);
-    const panels = $$('.panel', saga), bubs = $$('.bub', saga), mw = $('.meanwhile'), steps = $$('.steps-list li'), harmed = $('.harmed');
+    const panels = [], bubs = [], mw = $('.meanwhile'), steps = $$('.steps-list li'), harmed = $('.harmed');
     hide([h, p, ...panels, ...bubs]);
     once(saga, () => {
       A(h, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0px)' }], { duration: 600 });
@@ -2366,18 +2510,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
     }, .3);
   }
 
-  /* --- form: confetti when the quote is sent --- */
-  const done = $('#doneCard');
-  if (done) new MutationObserver(() => {
-    if (done.hidden || reduce) return;
-    const r = done.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + 40, cols = ['#FFD23F', '#EE4266', '#3BCEAC', '#2B1D0E', '#FFF4CC'];
-    for (let k = 0; k < 46; k++) {
-      const c = document.createElement('i'); c.className = 'confetti'; c.style.background = cols[k % cols.length]; document.body.appendChild(c);
-      const a = rnd(0, Math.PI * 2), v = rnd(120, 320), dx = Math.cos(a) * v, dy = Math.sin(a) * v - 140;
-      const an = c.animate([{ transform: `translate(${cx}px,${cy}px) rotate(0)`, opacity: 1 }, { transform: `translate(${cx + dx}px,${cy + dy}px) rotate(${rnd(-400, 400)}deg)`, opacity: 1, offset: .55 }, { transform: `translate(${cx + dx * 1.2}px,${cy + dy + 380}px) rotate(${rnd(-700, 700)}deg)`, opacity: 0 }], { duration: rnd(1100, 1700), easing: 'cubic-bezier(.2,.7,.4,1)' });
-      an.onfinish = () => c.remove();
-    }
-  }).observe(done, { attributes: true, attributeFilter: ['hidden'] });
+
 })();
 </script>
 <script>
@@ -2588,7 +2721,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
   const once = (el, fn, th = .4) => { if (!el) return; const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { threshold: th }); io.observe(el); };
   if (reduce) return;
   // each pack's shop rises floor by floor; the extras (sign, pin, van) arrive just after it lands
-  $$('.pack').forEach((pk, k) => {
+  $$('.dish').forEach((pk, k) => {
     const b = pk.querySelector('.pk-b'), x = pk.querySelector('.pk-x'), van = pk.querySelector('.pk-van');
     once(pk, () => {
       const d = [0, 120, 220][k] || 0;
@@ -2609,5 +2742,168 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
   }
   // touch screens: the little reaction plays on tap, alongside the flip
   $$('.kid-in').forEach(b => b.addEventListener('pointerdown', () => { b.classList.remove('react-now'); void b.offsetWidth; b.classList.add('react-now'); setTimeout(() => b.classList.remove('react-now'), 700); }));
+})();
+</script>
+<script>
+(() => {
+  /* ===== calendar, scoreboard, menu, stats, Billi, horn, rickshaw ===== */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const OUT = 'cubic-bezier(0.23, 1, 0.32, 1)', SPRING = 'cubic-bezier(.34,1.56,.64,1)', IO = 'cubic-bezier(.77,0,.175,1)';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const A = (el, kf, o = {}) => (el && !reduce) ? el.animate(kf, Object.assign({ fill: 'both', easing: OUT }, o)) : null;
+  const seen = (el, fn, th = .4) => { if (!el) return; const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { threshold: th }); io.observe(el); };
+
+  /* --- 1. the wall calendar: pages tear off on their own while you look, or with the buttons --- */
+  const cal = $('#cal');
+  if (cal) {
+    const pages = $$('.panel', cal), tabs = $$('[data-pg]', cal), tear = $('.cal-tear', cal);
+    let cur = 0, timer = 0, touched = false, inView = false;
+    pages.forEach((pg, i) => { pg.style.zIndex = 10 - i; pg.setAttribute('aria-hidden', i ? 'true' : 'false'); });
+    const ui = () => { tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === cur)); tear.textContent = cur < pages.length - 1 ? 'Tear a page' : 'Start over'; pages.forEach((pg, i) => pg.setAttribute('aria-hidden', i === cur ? 'false' : 'true')); };
+    const rip = pg => {
+      if (reduce) { pg.classList.add('torn'); return; }
+      const side = Math.random() < .5 ? -1 : 1;
+      const an = pg.animate([
+        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+        { transform: `translate(0,8px) rotate(${side * 2}deg)`, opacity: 1, offset: .16 },
+        { transform: `translate(${side * 30}px,50px) rotate(${side * 12}deg)`, opacity: 1, offset: .42 },
+        { transform: `translate(${side * 140}px,460px) rotate(${side * 34}deg)`, opacity: 0 }
+      ], { duration: 900, easing: 'cubic-bezier(.45,0,.75,.45)' });
+      an.onfinish = () => { pg.classList.add('torn'); an.cancel(); };
+    };
+    const unrip = (pg, d) => { pg.classList.remove('torn'); A(pg, [{ transform: 'translateY(-40px) rotate(-4deg)', opacity: 0 }, { transform: 'translateY(0) rotate(0deg)', opacity: 1 }], { duration: 420, delay: d, easing: SPRING, fill: 'backwards' }); };
+    const go = n => {
+      n = Math.max(0, Math.min(pages.length - 1, n)); if (n === cur) return;
+      if (n > cur) { for (let i = cur; i < n; i++) setTimeout(() => rip(pages[i]), (i - cur) * 140); }
+      else { for (let i = cur - 1; i >= n; i--) unrip(pages[i], (cur - 1 - i) * 90); }
+      cur = n; ui();
+    };
+    const stop = () => { touched = true; clearTimeout(timer); };
+    const tick = () => { clearTimeout(timer); if (touched || !inView || reduce || cur >= pages.length - 1) return; timer = setTimeout(() => { go(cur + 1); tick(); }, cur === 0 ? 1800 : 3200); };
+    tabs.forEach((b, i) => b.addEventListener('click', () => { stop(); go(i); }));
+    tear.addEventListener('click', () => { stop(); go(cur < pages.length - 1 ? cur + 1 : 0); });
+    $('.saga', cal).addEventListener('click', () => { stop(); go(cur < pages.length - 1 ? cur + 1 : 0); });
+    new IntersectionObserver(es => { inView = es[0].isIntersecting; tick(); }, { threshold: .55 }).observe(cal);
+    ui();
+  }
+
+  /* --- 2. the scoreboard: bulbs light, rows flip in like an old stadium board, the result clatters into place --- */
+  const sb = $('#score');
+  if (sb) {
+    const flap = $('.sb-flap', sb), text = flap.textContent;
+    const bulbs = $$('.bulbs i', sb), rows = $$('.sb tbody tr', sb);
+    const finish = () => { bulbs.forEach(b => b.classList.add('on')); flap.textContent = text; };
+    if (reduce) finish();
+    else {
+      rows.forEach(r => $$('th,td', r).forEach(c => c.style.opacity = 0));
+      seen(sb, () => {
+        bulbs.forEach((b, i) => setTimeout(() => b.classList.add('on'), 120 + i * 70));
+        rows.forEach((r, ri) => $$('th,td', r).forEach((c, ci) => { c.style.opacity = ''; c.animate([{ transform: 'perspective(500px) rotateX(-90deg)', opacity: 0 }, { transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }], { duration: 420, delay: 350 + ri * 190 + ci * 60, easing: OUT, fill: 'backwards' }); }));
+        // the result line: every letter spins through the alphabet and stops, left to right
+        const POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&';
+        flap.textContent = ''; const cells = [...text].map(ch => { const s = document.createElement('span'); s.textContent = ch === ' ' ? ' ' : POOL[Math.floor(Math.random() * POOL.length)]; flap.appendChild(s); return [s, ch]; });
+        const t0 = performance.now() + 1300;
+        const step = now => { let done = true; cells.forEach(([s, ch], i) => { const stopAt = t0 + i * 45; if (ch === ' ') { s.textContent = ' '; return; } if (now < stopAt) { done = false; if (now > t0 - 300) s.textContent = POOL[Math.floor(Math.random() * POOL.length)]; } else s.textContent = ch; }); if (!done) requestAnimationFrame(step); else { flap.textContent = text; bulbs.forEach((b, i) => b.animate([{ opacity: 1 }, { opacity: .2 }, { opacity: 1 }], { duration: 300, delay: i * 40, iterations: 3 })); } };
+        requestAnimationFrame(step);
+        A($('.sb-motm', sb), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 420, delay: 1300 + cells.length * 45 + 200 });
+      }, .35);
+    }
+  }
+
+  /* --- 3. ordering a dish: it lands on your quote ticket like a waiter's note --- */
+  const NAMES = { singara: 'Singara', biryani: 'Biryani', kacchi: 'Kacchi' };
+  $$('.dish [data-pack]').forEach(a => a.addEventListener('click', () => {
+    if (reduce) return;
+    setTimeout(() => {
+      const target = $('#tBudget'); if (!target) return;
+      const r = target.getBoundingClientRect(), chip = document.createElement('span');
+      chip.className = 'order-chip'; chip.textContent = `${NAMES[a.dataset.pack]} added`; document.body.appendChild(chip);
+      const sx = innerWidth / 2 - 60, sy = -60, ex = r.left, ey = r.top - 6;
+      const an = chip.animate([{ transform: `translate(${sx}px,${sy}px) rotate(-12deg)`, opacity: 0 }, { transform: `translate(${(sx + ex) / 2}px,${Math.min(sy, ey) + 40}px) rotate(6deg)`, opacity: 1, offset: .55 }, { transform: `translate(${ex}px,${ey}px) rotate(0deg) scale(.9)`, opacity: 1, offset: .85 }, { transform: `translate(${ex}px,${ey}px) scale(.6)`, opacity: 0 }], { duration: 1100, easing: 'cubic-bezier(.3,.7,.4,1)' });
+      an.onfinish = () => { chip.remove(); target.animate([{ background: '#FFD23F' }, { background: 'transparent' }], { duration: 900, easing: 'ease-out' }); };
+    }, 900);
+  }));
+
+  /* --- 4. honest numbers roll in like a CNG meter --- */
+  $$('.odo').forEach(o => {
+    const val = o.dataset.n; o.setAttribute('aria-label', val);
+    if (reduce) return;
+    o.textContent = '';
+    const reels = [...val].map(ch => {
+      if (!/\d/.test(ch)) { const s = document.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true'); o.appendChild(s); return null; }
+      const reel = document.createElement('span'); reel.className = 'reel'; reel.setAttribute('aria-hidden', 'true');
+      const strip = document.createElement('span'); strip.className = 'ostrip';
+      for (let k = 0; k < 20; k++) { const d = document.createElement('span'); d.textContent = k % 10; strip.appendChild(d); }
+      reel.appendChild(strip); o.appendChild(reel); return [strip, 10 + +ch];
+    }).filter(Boolean);
+    seen(o, () => reels.forEach(([strip, n], i) => strip.animate([{ transform: 'translateY(0)' }, { transform: `translateY(-${n * 1.15}em)` }], { duration: 1300 + (reels.length - 1 - i) * 220, delay: 100, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' })), .6);
+  });
+
+  /* --- 5. Billi the office cat strolls across the gang, sits on someone, and leaves --- */
+  const billi = $('.billi'), kw = $('.kids-wrap');
+  if (billi && kw && !reduce) {
+    let walks = 0;
+    const walk = () => {
+      if (walks++ >= 2) return;
+      const W = kw.clientWidth, stopX = W * (walks === 1 ? .42 : .7) - 60;
+      billi.style.opacity = 1; billi.classList.add('walking'); billi.classList.remove('sitting');
+      const a1 = billi.animate([{ transform: 'translateX(-130px)' }, { transform: `translateX(${stopX}px)` }], { duration: 3200, easing: 'linear', fill: 'forwards' });
+      a1.onfinish = () => {
+        billi.classList.remove('walking'); billi.classList.add('sitting');
+        setTimeout(() => {
+          billi.classList.remove('sitting'); billi.classList.add('walking');
+          const a2 = billi.animate([{ transform: `translateX(${stopX}px)` }, { transform: `translateX(${W + 20}px)` }], { duration: 2600, easing: 'linear', fill: 'forwards' });
+          a2.onfinish = () => { billi.classList.remove('walking'); billi.style.opacity = 0; a1.cancel(); a2.cancel(); setTimeout(walk, 9000); };
+        }, 2200);
+      };
+    };
+    seen(kw, () => setTimeout(walk, 900), .5);
+  }
+
+  /* --- 6. the horn: tap the jam, Rahman jolts awake, everyone honks back, traffic moves 2 pixels --- */
+  const jam = $('#jam');
+  if (jam) {
+    let ac = null, moved = 0;
+    const hint = $('.honk-hint b', jam);
+    const horn = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t0 = ac.currentTime; [[0, 440], [.17, 392]].forEach(([dt, f]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(0, t0 + dt); g.gain.linearRampToValueAtTime(.05, t0 + dt + .01); g.gain.setValueAtTime(.05, t0 + dt + .12); g.gain.linearRampToValueAtTime(0, t0 + dt + .14); o.connect(g).connect(ac.destination); o.start(t0 + dt); o.stop(t0 + dt + .15); }); } catch (e) {} };
+    jam.addEventListener('click', () => {
+      horn(); moved += 2; if (hint) hint.textContent = `Traffic moved ${moved}px. Keep honking.`;
+      if (reduce) return;
+      A($('.owner', jam), [{ transform: 'translateY(0)' }, { transform: 'translateY(-10px)' }, { transform: 'translateY(0)' }], { duration: 300, easing: 'ease-out', fill: 'none' });
+      $$('.honk', jam).forEach((h, i) => { const base = getComputedStyle(h).transform; h.animate([{ opacity: 0, transform: `${base} scale(.7)` }, { opacity: 1, transform: `${base} scale(1.15)`, offset: .3 }, { opacity: 1, transform: `${base} scale(1)`, offset: .8 }, { opacity: 0, transform: base }], { duration: 1100, delay: 140 + i * 90 }); });
+      $$('.veh', jam).forEach(v => v.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(2px)' }], { duration: 360, easing: 'ease-out', fill: 'forwards', composite: 'add' }));
+    });
+  }
+
+  /* --- 7. the quote form: a rickshaw pulls up, takes your letter, rings its bell and rides off --- */
+  const send = $('#send');
+  if (send && !reduce) {
+    const RICK = `<svg viewBox="0 0 200 120"><g class="ped"><circle cx="160" cy="98" r="17" fill="none" stroke="#2B1D0E" stroke-width="5"/><path d="M160 81v34M143 98h34" stroke="#2B1D0E" stroke-width="2"/></g><path d="M90 76h52l18 22" fill="none" stroke="#2B1D0E" stroke-width="5" stroke-linecap="round"/><path d="M12 70q0-58 74-58v58z" fill="#EE4266" stroke="#2B1D0E" stroke-width="4" stroke-linejoin="round"/><path d="M24 50q26-24 58-26M18 62q34-28 68-28" fill="none" stroke="#FFD23F" stroke-width="4"/><rect x="14" y="70" width="76" height="18" rx="3" fill="#FFF4CC" stroke="#2B1D0E" stroke-width="3"/><g class="ped"><circle cx="52" cy="96" r="24" fill="none" stroke="#2B1D0E" stroke-width="5"/><path d="M52 72v48M28 96h48M35 79l34 34M69 79l-34 34" stroke="#2B1D0E" stroke-width="2"/></g><circle cx="134" cy="30" r="9" fill="#8C5A3C" stroke="#2B1D0E" stroke-width="2.5"/><path d="M125 27q9-8 18 0" fill="none" stroke="#fff" stroke-width="4"/><path d="M128 40q4 18 2 26h14q2-14-4-26z" fill="#fff" stroke="#2B1D0E" stroke-width="2.5"/><path d="M138 50l14 12" stroke="#8C5A3C" stroke-width="5" stroke-linecap="round"/></svg>`;
+    const ENV = `<svg viewBox="0 0 40 28"><rect x="1.5" y="1.5" width="37" height="25" rx="3" fill="#fff" stroke="#2B1D0E" stroke-width="2.5"/><path d="M2 3l18 13L38 3" fill="none" stroke="#2B1D0E" stroke-width="2.5"/><circle cx="20" cy="16" r="4" fill="#EE4266"/></svg>`;
+    new MutationObserver(() => {
+      if (!send.disabled) return;
+      const b = send.getBoundingClientRect(), s = innerWidth < 600 ? .75 : 1, w = 200 * s;
+      const y = Math.max(70, b.top + b.height - 112 * s), stopX = Math.min(innerWidth - w - 8, b.right + 16 > innerWidth - w ? (innerWidth - w) / 2 : b.right + 16);
+      const rick = document.createElement('div'); rick.className = 'rick'; rick.innerHTML = RICK; rick.style.width = w + 'px'; $('svg', rick).style.width = w + 'px'; $('svg', rick).style.height = (120 * s) + 'px';
+      const env = document.createElement('div'); env.className = 'envl'; env.innerHTML = ENV;
+      const bell = document.createElement('span'); bell.className = 'bell'; bell.textContent = 'ট্রিং ট্রিং!';
+      document.body.append(rick, env, bell);
+      const peds = $$('.ped', rick).map(p => p.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 600, iterations: Infinity, easing: 'linear' }));
+      rick.animate([{ transform: `translate(-${w + 20}px,${y}px)` }, { transform: `translate(${stopX + 6}px,${y}px)`, offset: .85 }, { transform: `translate(${stopX}px,${y}px)` }], { duration: 700, easing: OUT, fill: 'forwards' })
+        .onfinish = () => {
+          peds.forEach(a => a.pause());
+          const seatX = stopX + 40 * s, seatY = y + 56 * s, fx = b.left + b.width / 2 - 20, fy = b.top;
+          env.animate([{ transform: `translate(${fx}px,${fy}px) rotate(0deg)`, opacity: 1 }, { transform: `translate(${(fx + seatX) / 2}px,${Math.min(fy, seatY) - 70}px) rotate(-14deg)`, opacity: 1 }, { transform: `translate(${seatX}px,${seatY}px) rotate(4deg)`, opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
+          bell.animate([{ transform: `translate(${stopX + 110 * s}px,${y - 26}px) scale(.7)`, opacity: 0 }, { transform: `translate(${stopX + 110 * s}px,${y - 34}px) scale(1.1)`, opacity: 1, offset: .2 }, { transform: `translate(${stopX + 110 * s}px,${y - 34}px) scale(1)`, opacity: 1, offset: .8 }, { transform: `translate(${stopX + 110 * s}px,${y - 44}px)`, opacity: 0 }], { duration: 900, delay: 260, fill: 'both' });
+          setTimeout(() => {
+            peds.forEach(a => a.play());
+            const off = innerWidth + 40 - stopX;
+            rick.animate([{ transform: `translate(${stopX}px,${y}px)` }, { transform: `translate(${stopX + off}px,${y}px)` }], { duration: 800, easing: 'cubic-bezier(.55,0,1,.45)', fill: 'forwards' });
+            const out = env.animate([{ transform: `translate(${seatX}px,${seatY}px) rotate(4deg)` }, { transform: `translate(${seatX + off}px,${seatY}px) rotate(4deg)` }], { duration: 800, easing: 'cubic-bezier(.55,0,1,.45)', fill: 'forwards' });
+            out.onfinish = () => { rick.remove(); env.remove(); bell.remove(); };
+          }, 760);
+        };
+    }).observe(send, { attributes: true, attributeFilter: ['disabled'] });
+  }
 })();
 </script>
