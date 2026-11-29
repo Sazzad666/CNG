@@ -12,6 +12,7 @@
     "dev": "node --watch server.js",
     "build:css": "tailwindcss -i ./src/styles/input.css -o ./public/css/app.css --minify",
     "db:init": "node scripts/db-init.js",
+    "db:seed": "node scripts/db-seed.js",
     "create-admin": "node scripts/create-admin.js",
     "test": "node --test --test-concurrency=1 \"test/**/*.test.js\""
   },

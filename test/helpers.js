@@ -7,7 +7,7 @@ process.env.DB_PASS = process.env.TEST_DB_PASS || 'cng_dev_pw';
 process.env.SMTP_HOST = '';
 process.env.SESSION_SECRET = 'test-secret-test-secret-test-secret-123';
 
-const TABLES = ['lead_events', 'leads', 'estimate_partials', 'admins', 'sessions'];
+const TABLES = ['settings', 'proof_items', 'cta_events', 'lead_events', 'leads', 'estimate_partials', 'admins', 'sessions'];
 
 async function resetDb() {
   const { pool } = require('../src/db');
