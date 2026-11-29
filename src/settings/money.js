@@ -1,5 +1,5 @@
 'use strict';
-// Visitor city and money formats. public/js/scenes/city.js mirrors formatMoney for the browser.
+// Visitor city and money formats. public/js/scenes/city.js mirrors formatMoney and fromBdt for the browser.
 const CITY_CURRENCY = { dhaka: 'bdt', london: 'gbp', dubai: 'aed', ny: 'usd' };
 const CITIES = Object.keys(CITY_CURRENCY);
 
@@ -22,4 +22,10 @@ function cityFromCookie(header) {
   return CITY_CURRENCY[c] ? c : 'dhaka';
 }
 
-module.exports = { CITY_CURRENCY, CITIES, formatMoney, cityFromCookie };
+/** Scene sample amounts are written in taka; other currencies use the ratio of the web price, rounded to 5. Mirrors city.js fromBdt. */
+function fromBdt(bdt, prices, currency) {
+  if (currency === 'bdt' || !prices[currency] || !prices.bdt) return bdt;
+  return Math.max(5, Math.round((bdt * prices[currency].web / prices.bdt.web) / 5) * 5);
+}
+
+module.exports = { CITY_CURRENCY, CITIES, formatMoney, cityFromCookie, fromBdt };

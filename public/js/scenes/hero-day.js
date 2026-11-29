@@ -10,10 +10,12 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const hero = document.getElementById('hero');
 const art = hero && hero.querySelector('[data-scene="hero-day"]');
 const stage = art && art.querySelector('.hp-scene');
-const TEMPLATE = stage ? stage.innerHTML : '';   // the server's 10 AM frame; every run starts from it
+// The server renders the final night frame (for no-JS and before the start); every run starts from the 10 AM template.
+const start = document.getElementById('hero-start');
+const TEMPLATE = start ? start.innerHTML : '';
 
 // Two speeds: the day runs fast, the night (where the money is) gets more time.
-const DAY = 4800, NIGHT = 5400, C = DAY + NIGHT;
+const DAY = 4800, NIGHT = 4800, C = DAY + NIGHT;   // the last beat lands at ~9.1s; with the pulse it all ends by ~9.7s
 const tt = (h) => (h <= 21 ? (h - 10) / 11 * DAY : DAY + (h - 21) / 9.5 * NIGHT);
 const hAt = (ms) => (ms <= DAY ? 10 + ms / DAY * 11 : 21 + (ms - DAY) / NIGHT * 9.5);
 const clock = (h) => { h = ((h % 24) + 24) % 24; const hh = Math.floor(h), mm = Math.floor((h - hh) * 6) * 10; return `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'AM' : 'PM'}`; };
@@ -109,12 +111,12 @@ async function play(ctx) {
 
   shutter(r, false, true);
   const t0 = performance.now();
-  (async () => { try { for (;;) { await wait(130); const h = hAt(Math.min(performance.now() - t0, C)), hm = h % 24; sub.textContent = (hm >= 21 || hm < 10 ? 'CLOSED · ' : 'OPEN · ') + clock(h); } } catch (e) { /* cancelled */ } })();
+  (async () => { try { for (let ms = 0; ms < C;) { await wait(130); ms = performance.now() - t0; const h = hAt(Math.min(ms, C)), hm = h % 24; sub.textContent = (hm >= 21 || hm < 10 ? 'CLOSED · ' : 'OPEN · ') + clock(h); } } catch (e) { /* cancelled */ } })();
   A($('.sun', r), [{ transform: 'translate(200px,100px)' }, { transform: 'translate(550px,62px)', offset: 0.35 }, { transform: 'translate(900px,100px)', offset: 0.75 }, { transform: 'translate(1070px,340px)' }], { duration: tt(19.5), easing: 'linear' });
   A($('.dusk', r), [{ opacity: 0 }, { opacity: 0.85 }, { opacity: 0 }], { duration: tt(20.5) - tt(17), delay: tt(17), easing: 'ease-in-out' });
   const nightKf = (v) => [{ opacity: 0 }, { opacity: v, offset: 0.14 }, { opacity: v }];  // night holds: the day ends on the money
-  [$('.night', r), $('.stars', r), $('.nwin', r)].forEach((el) => A(el, nightKf(1), { duration: tt(31.5) - tt(19.5), delay: tt(19.5), easing: 'ease-in-out' }));
-  A($('.dim', r), nightKf(0.55), { duration: tt(31.5) - tt(19.5), delay: tt(19.5), easing: 'ease-in-out' });
+  [$('.night', r), $('.stars', r), $('.nwin', r)].forEach((el) => A(el, nightKf(1), { duration: tt(30.5) - tt(19.5), delay: tt(19.5), easing: 'ease-in-out' }));
+  A($('.dim', r), nightKf(0.55), { duration: tt(30.5) - tt(19.5), delay: tt(19.5), easing: 'ease-in-out' });
   A($('.moon', r), [{ opacity: 0, transform: 'translate(80px,190px)' }, { opacity: 1, transform: 'translate(260px,100px)', offset: 0.15 }, { opacity: 1, transform: 'translate(820px,84px)' }], { duration: tt(30.5) - tt(20), delay: tt(20), easing: 'linear' });
 
   caption('10 AM. You pull up the shutter.');
@@ -136,6 +138,7 @@ async function play(ctx) {
     const x = spots[i], away = x < 550 ? -120 : 1220;
     stop(p.mv); p.inner.setAttribute('transform', x < 550 ? 'translate(44 0) scale(-1 1)' : ''); bobbing(p);
     A(p.mv, [{ transform: `translateX(${x}px)` }, { transform: `translateX(${away}px)` }], { duration: 1400, delay: i * 60, easing: 'linear' });
+    after(1400 + i * 60, () => stop(p.bob));
   }));
   at(21, () => { shutter(r, false); caption('9 PM. You lock up and go home.'); });
 
@@ -169,7 +172,7 @@ async function play(ctx) {
   caption(`And a 5-star review before breakfast. ${money(totalOf())} earned after closing.`);
   // Ending: one pulse on the quote button.
   const cta = hero.querySelector('[data-pulse]');
-  if (cta) cta.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 520, easing: OUT });
+  if (cta) await cta.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 280, easing: OUT }).finished.catch(() => {});
 }
 
 // The hero's words enter once on load (not on scroll); the picture is the scene itself.

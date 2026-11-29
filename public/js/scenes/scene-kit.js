@@ -48,6 +48,13 @@ export function scene(el, { play, final }) {
     };
   }
 
+  // A normal finish leaves nothing behind: no pending waits, no endless animation.
+  function settle() {
+    pending.forEach((reject, id) => { clearTimeout(id); reject(CANCEL); });
+    pending.clear();
+    el.getAnimations({ subtree: true }).forEach((a) => { if (a.effect && a.effect.getTiming().iterations === Infinity) a.cancel(); });
+  }
+
   function showFinal() {
     cancel();
     final(ctxFor(run));
@@ -63,7 +70,7 @@ export function scene(el, { play, final }) {
     showReplay(false);
     try {
       await play(ctxFor(id));
-      if (id === run) { state = 'done'; showReplay(true); }
+      if (id === run) { settle(); state = 'done'; showReplay(true); }
     } catch (e) {
       if (e !== CANCEL) { console.error(e); if (id === run) showFinal(); }
     }

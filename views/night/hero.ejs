@@ -1,6 +1,4 @@
 <%
-  var wins = function (x0, y0, cols, rows, dx, dy) { var s = ''; for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) s += '<rect x="' + (x0 + c * dx) + '" y="' + (y0 + r * dy) + '" width="44" height="54"/>'; return s; };
-  var slats = ''; for (var y = 396; y < 612; y += 16) slats += 'M430 ' + y + 'h240';
   var CITY_NAME = { dhaka: 'Dhaka', london: 'London', dubai: 'Dubai', ny: 'New York' };
   var PIN = { dhaka: '#006A4E', london: '#E8283F', dubai: '#13A8A0', ny: '#C79100' };
 %>
@@ -26,57 +24,8 @@
       </div>
     </div>
     <div class="hero-art" data-scene="hero-day" data-big-scene>
-      <div class="hp-scene"><svg class="hp-svg" viewBox="0 0 1100 780" role="img" aria-label="A shop’s whole day on fast-forward. Customers queue with their phones during the day. At night the shutter closes, the shopkeeper snores, and new orders keep arriving on the phone.">
-        <defs><symbol id="hp-p" viewBox="0 0 40 100">
-          <path d="M14 62v34M26 62v34" stroke="#1C1A17" stroke-width="5" stroke-linecap="round"/>
-          <path d="M8 64c0-26 5-38 12-38s12 12 12 38z" fill="currentColor" stroke="#1C1A17" stroke-width="2.5"/>
-          <circle cx="20" cy="13" r="10" fill="var(--skin,#C98B5E)" stroke="#1C1A17" stroke-width="2.5"/>
-          <path d="M28 36l2 14-6 4" fill="none" stroke="var(--skin,#C98B5E)" stroke-width="5" stroke-linecap="round"/>
-          <rect x="21" y="43" width="9" height="15" rx="2" fill="#1C1A17"/><rect x="22.5" y="45" width="6" height="11" rx="1" fill="#9FB4C0"/>
-        </symbol></defs>
-        <rect width="1100" height="780" fill="#BFE6FF"/><rect class="dusk" width="1100" height="780" fill="#FFB38A" opacity="0"/><rect class="night" width="1100" height="780" fill="#1B2440" opacity="0"/>
-        <g class="stars" fill="#FFF7C2" opacity="0"><circle cx="90" cy="90" r="3"/><circle cx="260" cy="60" r="2.5"/><circle cx="360" cy="110" r="3"/><circle cx="760" cy="70" r="2.5"/><circle cx="880" cy="130" r="3"/><circle cx="1010" cy="80" r="2.5"/><circle cx="180" cy="160" r="2"/><circle cx="980" cy="190" r="2"/></g>
-        <g class="sun" style="transform:translate(200px,100px)"><circle r="50" fill="#FFC72C" stroke="#1C1A17" stroke-width="4"/></g>
-        <g class="moon" style="transform:translate(60px,200px)" opacity="0"><circle r="36" fill="#FFF3B0" stroke="#1C1A17" stroke-width="3"/><circle cx="15" cy="-11" r="30" fill="#1B2440"/></g>
-        <g stroke="#1C1A17" stroke-width="4"><rect x="-10" y="210" width="210" height="430" fill="#F4C9A0"/><rect x="200" y="140" width="200" height="500" fill="#C9E6D8"/><rect x="700" y="170" width="200" height="470" fill="#F6D9E2"/><rect x="900" y="250" width="210" height="390" fill="#D7E3F6"/></g>
-        <g fill="#FFFBF2" stroke="#1C1A17" stroke-width="3"><%- wins(30, 250, 2, 4, 90, 90) + wins(240, 180, 2, 5, 90, 86) + wins(730, 210, 2, 4, 90, 90) + wins(940, 290, 2, 3, 90, 90) %></g>
-        <rect x="410" y="250" width="280" height="390" fill="#FFFBF2" stroke="#1C1A17" stroke-width="4"/>
-        <rect x="392" y="262" width="316" height="96" rx="12" fill="#E8283F" stroke="#1C1A17" stroke-width="4"/>
-        <text x="550" y="310" text-anchor="middle" font-family="'Bricolage Grotesque', Impact, sans-serif" font-weight="800" font-size="38" fill="#FFC72C" stroke="#1C1A17" stroke-width="1.5" paint-order="stroke">YOUR SHOP</text>
-        <text class="signsub" x="550" y="343" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-weight="600" font-size="24" fill="#fff" letter-spacing=".5">OPEN · 10:00 AM</text>
-        <g class="bulbs" fill="#FFC72C"><circle cx="408" cy="278" r="7"/><circle cx="692" cy="278" r="7"/><circle cx="408" cy="342" r="7"/><circle cx="692" cy="342" r="7"/></g>
-        <g class="inside">
-          <rect x="430" y="380" width="240" height="250" fill="#FFE7A3"/>
-          <path d="M440 432h220M440 486h110" stroke="#1C1A17" stroke-width="3"/>
-          <g stroke="#1C1A17" stroke-width="2.5"><rect x="448" y="400" width="24" height="32" fill="#FF4F8B"/><rect x="478" y="408" width="22" height="24" fill="#13A8A0"/><rect x="560" y="402" width="30" height="30" fill="#FFC72C"/><rect x="620" y="406" width="26" height="26" fill="#2F5DFF"/><rect x="450" y="456" width="30" height="30" fill="#0E8A62"/></g>
-          <circle cx="610" cy="500" r="22" fill="#C98B5E" stroke="#1C1A17" stroke-width="3"/><path d="M588 496c0-18 10-26 22-26s22 8 22 26c-6-6-12-9-22-9s-16 3-22 9z" fill="#1C1A17"/>
-          <path d="M582 572c0-34 12-48 28-48s28 14 28 48z" fill="#fff" stroke="#1C1A17" stroke-width="3"/>
-          <rect x="430" y="572" width="240" height="58" fill="#8C5A3C" stroke="#1C1A17" stroke-width="4"/>
-        </g>
-        <rect x="420" y="364" width="260" height="20" rx="6" fill="#6E777C" stroke="#1C1A17" stroke-width="4"/>
-        <g class="shutter" style="transform-origin:550px 382px">
-          <rect x="430" y="380" width="240" height="250" fill="#A7B0B5" stroke="#1C1A17" stroke-width="4"/>
-          <path d="<%= slats %>" stroke="#7D868B" stroke-width="3"/>
-          <text x="550" y="520" text-anchor="middle" font-family="'Bricolage Grotesque', Impact, sans-serif" font-weight="800" font-size="30" fill="#5A6368">CLOSED</text>
-        </g>
-        <g class="nwin" fill="#FFD36B" opacity="0"><rect x="30" y="250" width="44" height="54"/><rect x="330" y="266" width="44" height="54"/><rect x="820" y="300" width="44" height="54"/><rect x="940" y="380" width="44" height="54"/></g>
-        <rect x="-10" y="630" width="1120" height="42" fill="#DCCBAA" stroke="#1C1A17" stroke-width="4"/>
-        <rect x="-10" y="672" width="1120" height="120" fill="#454545"/>
-        <path d="M0 728h1100" stroke="#F3F0E8" stroke-width="6" stroke-dasharray="60 50"/>
-        <g class="peds"></g>
-        <rect class="dim" width="1100" height="780" fill="#0B1226" opacity="0" pointer-events="none"/>
-        <g class="zzz" opacity="0">
-          <rect x="120" y="250" width="44" height="54" fill="#FFE9A8" stroke="#1C1A17" stroke-width="3"/>
-          <ellipse cx="142" cy="296" rx="18" ry="6" fill="#fff" stroke="#1C1A17" stroke-width="2"/>
-          <circle cx="142" cy="284" r="11" fill="#C98B5E" stroke="#1C1A17" stroke-width="2.5"/>
-          <path d="M135 284q3 3 6 0M144 284q3 3 6 0" fill="none" stroke="#1C1A17" stroke-width="2" stroke-linecap="round"/>
-          <path d="M108 206l26 40 2-40z" fill="#fff" stroke="#1C1A17" stroke-width="4" stroke-linejoin="round"/>
-          <rect x="34" y="152" width="170" height="62" rx="31" fill="#fff" stroke="#1C1A17" stroke-width="4"/>
-          <path d="M112 210h22" stroke="#fff" stroke-width="6"/>
-          <text x="119" y="196" text-anchor="middle" font-family="'Bricolage Grotesque', sans-serif" font-weight="800" font-size="38" fill="#1C1A17">Zzz…</text>
-        </g>
-      </svg>
-      <div class="hp-lock" aria-hidden="true"><p class="lock-time">11:42 PM</p><p class="lock-sub">Shutter’s down. The shop isn’t.</p><p class="hp-earn"><small>Earned after closing</small><b class="earn-n">0</b></p><ol class="lock-list"></ol></div></div>
+      <div class="hp-scene"><%- include('hero-street', { final: true }) %></div>
+      <template id="hero-start"><%- include('hero-street', { final: false }) %></template>
       <button type="button" class="hp-replay replay" aria-label="Replay the shop’s day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay the day</span></button>
       <p class="hp-cap" aria-live="polite"><span></span></p>
     </div>

@@ -52,6 +52,30 @@ test('the hero shows seats left from settings and the CTA hooks', async () => {
   settings.clearCache();
 });
 
+test('without JavaScript the hero shows the final night frame with the total and the lock screen', async () => {
+  const r = await request(app).get('/');
+  const scene = r.text.slice(r.text.indexOf('<div class="hp-scene">'), r.text.indexOf('</div>', r.text.indexOf('class="hp-lock"')));
+  assert.match(scene, /class="hp-lock"[^>]*style="opacity:1"/);
+  assert.match(scene, /<b class="earn-n">৳4,650<\/b>/);
+  assert.equal((scene.match(/<li class="nt">/g) || []).length, 2);
+  assert.match(scene, /CLOSED · 6:30 AM/);
+  assert.doesNotMatch(scene, /OPEN · 10:00 AM/);
+  assert.match(scene, /class="zzz" opacity="1"/);
+  // the 10 AM start state lives in a template that play() starts from
+  assert.match(r.text, /<template id="hero-start">[\s\S]*OPEN · 10:00 AM[\s\S]*<\/template>/);
+  const london = await request(app).get('/').set('Cookie', 'cg_city=london');
+  assert.match(london.text, /<b class="earn-n">£40<\/b>/);
+});
+
+test('with no WhatsApp number in settings the buttons fall back to the site phone', async () => {
+  const r = await request(app).get('/');
+  const digits = require('../src/config').site.phoneHref.replace(/\D/g, '');
+  assert.ok(digits.length > 6);
+  const links = r.text.match(/href="https:\/\/wa\.me\/[^"]*"/g) || [];
+  assert.ok(links.length >= 2);
+  for (const l of links) assert.equal(l, `href="https://wa.me/${digits}"`);
+});
+
 test('prices are embedded as JSON for the city picker, with < escaped', async () => {
   const r = await request(app).get('/');
   const json = r.text.match(/<script type="application\/json" id="cg-prices">([\s\S]*?)<\/script>/);

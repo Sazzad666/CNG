@@ -3,7 +3,7 @@ const express = require('express');
 const config = require('../config');
 const content = require('../content');
 const { getSettings } = require('../settings/store');
-const { CITY_CURRENCY, cityFromCookie, formatMoney } = require('../settings/money');
+const { CITY_CURRENCY, cityFromCookie, formatMoney, fromBdt } = require('../settings/money');
 
 const router = express.Router();
 const { site } = config;
@@ -23,11 +23,13 @@ router.get('/', async (req, res, next) => {
     const s = await getSettings();
     const city = cityFromCookie(req.headers.cookie);
     const currency = CITY_CURRENCY[city];
-    const wa = s.whatsapp.replace(/\D/g, '');
+    // No WhatsApp number in settings yet: fall back to the site phone (ruling R13).
+    const wa = s.whatsapp.replace(/\D/g, '') || site.phoneHref.replace(/\D/g, '');
     res.render('home-night', {
       settings: s, city, currency,
       proof: [], // Task 6 fills this from the published proof items.
       money: (amount) => formatMoney(amount, currency),
+      fromBdt: (bdt) => fromBdt(bdt, s.prices, currency),
       waHref: 'https://wa.me/' + wa,
       seatsLeft: Math.max(0, s.seats.total - s.seats.taken),
       jsonLd: localBusiness(),
