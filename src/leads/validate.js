@@ -2,9 +2,13 @@
 // Pure validation for the three lead types. No I/O.
 const site = require('../../config/site');
 
-const TYPES = ['enquiry', 'estimate', 'audit'];
+const TYPES = ['enquiry', 'estimate', 'audit', 'quote'];
 const SERVICE_KEYS = new Set(site.services.map((s) => s.key));
 const BUDGET_KEYS = new Set(site.budgets.map((b) => b.key));
+const QUOTE_SERVICES = ['web', 'shop', 'ads', 'seo', 'brand', 'care'];
+const CITY_CURRENCY = { dhaka: 'bdt', london: 'gbp', dubai: 'aed', ny: 'usd' };
+const PACKS = ['singara', 'biryani', 'kacchi'];
+const CTAS = new Set(['hero_quote', 'hero_whatsapp', 'pack_singara', 'pack_biryani', 'pack_kacchi', 'seats_quote', 'final_quote', 'bar_quote', 'bar_whatsapp']);
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
 
 const MSG = {
@@ -14,6 +18,9 @@ const MSG = {
   emailRequired: 'We need an email to send your quote.',
   service: 'Choose a service from the list.',
   budget: 'Choose a budget range from the list.',
+  phoneIntl: 'Enter your number with the country code, like +44 7700 900123.',
+  city: 'Choose your city from the list.',
+  quoteServices: 'Choose at least one service from the list.',
   website: 'Enter your website address, like yourbrand.com.',
   answers: 'Answer at least the first question so we can price it properly.',
 };
@@ -25,6 +32,28 @@ function normalizeBdPhone(input) {
   if (s.startsWith('880')) s = s.slice(2);
   else if (s.startsWith('88') && s.length === 13) s = s.slice(2);
   return /^01[3-9]\d{8}$/.test(s) ? s : null;
+}
+
+/** Dhaka → BD mobile as above. Other cities → E.164 ('+' and 8–15 digits), which needs the country code; else null. */
+function normalizePhone(input, city) {
+  if (!Object.hasOwn(CITY_CURRENCY, city)) return null;
+  if (city === 'dhaka') return normalizeBdPhone(input);
+  if (input == null) return null;
+  const raw = String(input).trim();
+  if (/[^\d\s()+.-]/.test(raw)) return null;
+  const digits = raw.replace(/\D/g, '');
+  let e164;
+  if (raw.startsWith('+')) e164 = digits;
+  else if (raw.startsWith('00')) e164 = digits.slice(2);
+  else return null;
+  return /^[1-9]\d{7,14}$/.test(e164) ? '+' + e164 : null;
+}
+
+/** Array, or comma-separated string → trimmed lowercase items, or null if it isn't one. */
+function toList(v) {
+  if (Array.isArray(v)) return v.map((x) => String(x).trim().toLowerCase()).filter(Boolean);
+  if (typeof v === 'string') return v.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+  return [];
 }
 
 /** Trim, collapse to null when empty, and cut to `max` characters (by code point, so emoji and Bangla stay whole). */
@@ -65,8 +94,11 @@ function validateLead(type, body) {
   const name = clean(body.name, 120);
   if (!name) errors.name = MSG.name;
 
-  const phone = normalizeBdPhone(body.phone);
-  if (!phone) errors.phone = MSG.phone;
+  const isQuote = type === 'quote';
+  const city = isQuote ? String(body.city == null ? '' : body.city).trim().toLowerCase() : null;
+  if (isQuote && !Object.hasOwn(CITY_CURRENCY, city)) errors.city = MSG.city;
+  const phone = isQuote ? normalizePhone(body.phone, city) : normalizeBdPhone(body.phone);
+  if (!phone) errors.phone = isQuote && city !== 'dhaka' && !errors.city ? MSG.phoneIntl : MSG.phone;
 
   let email = clean(body.email, 190);
   if (email) {
@@ -78,6 +110,16 @@ function validateLead(type, body) {
   if (service && !SERVICE_KEYS.has(service)) errors.service = MSG.service;
   const budget = clean(body.budget, 20);
   if (budget && !BUDGET_KEYS.has(budget)) errors.budget = MSG.budget;
+
+  let services = null, pack = null, cta = null;
+  if (isQuote) {
+    services = [...new Set(toList(body.services))];
+    if (!services.length || services.some((k) => !QUOTE_SERVICES.includes(k))) errors.services = MSG.quoteServices;
+    const p = clean(body.pack, 20);
+    pack = p && PACKS.includes(p.toLowerCase()) ? p.toLowerCase() : null;
+    const c = clean(body.cta, 30);
+    cta = c && CTAS.has(c) ? c : null;
+  }
 
   let website = null;
   if (type === 'audit' || body.website) {
@@ -100,8 +142,9 @@ function validateLead(type, body) {
       source_page: clean(body.source_page, 300), utm_source: clean(body.utm_source, 120),
       utm_medium: clean(body.utm_medium, 120), utm_campaign: clean(body.utm_campaign, 120),
       referrer: clean(body.referrer, 300),
+      ...(isQuote ? { city, currency: CITY_CURRENCY[city], pack, services, cta } : {}),
     },
   };
 }
 
-module.exports = { normalizeBdPhone, validateLead, TYPES, MSG };
+module.exports = { normalizeBdPhone, normalizePhone, CITY_CURRENCY, validateLead, TYPES, MSG };

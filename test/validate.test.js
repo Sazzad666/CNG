@@ -83,3 +83,41 @@ test('tracking fields are carried and trimmed', () => {
   assert.equal(ok.data.utm_source, 'facebook');
   assert.equal(ok.data.referrer, 'https://google.com/');
 });
+
+const { normalizePhone, CITY_CURRENCY } = require('../src/leads/validate');
+
+test('normalizePhone: Dhaka keeps BD rules, other cities give E.164', () => {
+  assert.equal(normalizePhone('+880 1732-508485', 'dhaka'), '01732508485');
+  assert.equal(normalizePhone('+44 7700 900123', 'dhaka'), null);
+  assert.equal(normalizePhone('+44 7700 900123', 'london'), '+447700900123');
+  assert.equal(normalizePhone('+971 50 123 4567', 'dubai'), '+971501234567');
+  assert.equal(normalizePhone('+1 (212) 555-0123', 'ny'), '+12125550123');
+  assert.equal(normalizePhone('07700 900123', 'london'), null);
+  assert.equal(normalizePhone('+123', 'london'), null);
+  assert.equal(normalizePhone('+1234567890123456', 'london'), null);
+  assert.equal(normalizePhone('+44 77x', 'london'), null);
+  assert.equal(normalizePhone('+447700900123', 'mars'), null);
+});
+
+test('quote needs name, phone, city and a known service', () => {
+  const base = { name: 'Tom', phone: '+44 7700 900123', city: 'london', services: ['web', 'ads'] };
+  const ok = validateLead('quote', { ...base, pack: 'biryani', cta: 'pack_biryani' });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.data.phone, '+447700900123');
+  assert.equal(ok.data.currency, 'gbp');
+  assert.deepEqual(ok.data.services, ['web', 'ads']);
+  assert.equal(ok.data.pack, 'biryani');
+  assert.equal(ok.data.cta, 'pack_biryani');
+  assert.equal(ok.data.email, null);
+  assert.deepEqual(CITY_CURRENCY, { dhaka: 'bdt', london: 'gbp', dubai: 'aed', ny: 'usd' });
+  assert.equal(validateLead('quote', { ...base, services: [] }).errors.services.length > 0, true);
+  assert.ok(validateLead('quote', { ...base, services: ['web', 'nope'] }).errors.services);
+  assert.ok(validateLead('quote', { ...base, services: undefined }).errors.services);
+  assert.ok(validateLead('quote', { ...base, city: 'paris' }).errors.city);
+  assert.ok(validateLead('quote', { ...base, city: undefined }).errors.city);
+  assert.match(validateLead('quote', { ...base, city: 'dhaka' }).errors.phone, /Bangladeshi/);
+  assert.equal(validateLead('quote', { ...base, services: 'web, seo' }).data.services.join(), 'web,seo');
+  assert.equal(validateLead('quote', { ...base, cta: 'bogus' }).data.cta, null);
+  assert.equal(validateLead('quote', { ...base, pack: 'bogus' }).data.pack, null);
+  assert.equal(validateLead('quote', { ...base, budget: 'zzz' }).errors.budget.length > 0, true);
+});

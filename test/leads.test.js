@@ -125,3 +125,49 @@ test('two identical submissions at the same moment save one lead', async () => {
   assert.equal(b.body.ok, true);
   assert.equal(await count(), 1);
 });
+
+const quote = (extra = {}) => ({ type: 'quote', name: 'Tom Hall', phone: '+44 7700 900123', city: 'london', services: ['web'], _t: old(), ...extra });
+
+test('quote from London accepts +44 7700 900123', async () => {
+  const r = await request(app).post('/api/leads').send(quote());
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body, { ok: true, redirect: '/thank-you?type=quote' });
+  const [[row]] = await pool.query('SELECT * FROM leads');
+  assert.equal(row.type, 'quote');
+  assert.equal(row.phone, '+447700900123');
+  assert.equal(row.city, 'london');
+  assert.equal(row.currency, 'gbp');
+  assert.deepEqual(row.services, ['web']);
+});
+
+test('quote from Dhaka rejects +44 number', async () => {
+  const r = await request(app).post('/api/leads').send(quote({ city: 'dhaka' }));
+  assert.equal(r.status, 422);
+  assert.match(r.body.errors.phone, /Bangladeshi mobile/);
+  assert.equal(await count(), 0);
+});
+
+test('quote needs a service', async () => {
+  const r = await request(app).post('/api/leads').send(quote({ services: [] }));
+  assert.equal(r.status, 422);
+  assert.ok(r.body.errors.services);
+  assert.equal(await count(), 0);
+});
+
+test('double send within 2 minutes saves one quote', async () => {
+  const [a, b] = await Promise.all([request(app).post('/api/leads').send(quote()), request(app).post('/api/leads').send(quote())]);
+  assert.equal(a.status, 200); assert.equal(b.status, 200);
+  await request(app).post('/api/leads').send(quote({ phone: '+447700900123' }));
+  assert.equal(await count('quote'), 1);
+});
+
+test('form-encoded quote with repeated services and thank-you page', async () => {
+  const r = await request(app).post('/api/leads').type('form').send('type=quote&name=Tom&phone=%2B44+7700+900123&city=london&services=web&services=seo&_t=' + old());
+  assert.equal(r.status, 303);
+  assert.equal(r.headers.location, '/thank-you?type=quote');
+  const [[row]] = await pool.query('SELECT services FROM leads');
+  assert.deepEqual(row.services, ['web', 'seo']);
+  const t = await request(app).get('/thank-you?type=quote');
+  assert.equal(t.status, 200);
+  assert.match(t.text, /quote/i);
+});

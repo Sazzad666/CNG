@@ -2,11 +2,13 @@
 const { pool } = require('../db');
 
 const COLS = ['type', 'name', 'phone', 'email', 'service', 'budget', 'message', 'website', 'answers',
-  'source_page', 'utm_source', 'utm_medium', 'utm_campaign', 'referrer', 'ip_hash'];
+  'source_page', 'utm_source', 'utm_medium', 'utm_campaign', 'referrer', 'ip_hash',
+  'city', 'pack', 'services', 'cta', 'currency'];
 
 /** Saves a validated lead. → new id */
 async function insertLead(data) {
-  const row = { ...data, answers: data.answers ? JSON.stringify(data.answers) : null };
+  const row = { ...data, answers: data.answers ? JSON.stringify(data.answers) : null,
+    services: data.services ? JSON.stringify(data.services) : null };
   const [r] = await pool.query(
     `INSERT INTO leads (${COLS.join(', ')}) VALUES (${COLS.map(() => '?').join(', ')})`,
     COLS.map((c) => (row[c] === undefined ? null : row[c])),
