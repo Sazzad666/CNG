@@ -7,6 +7,10 @@ const sql = () => fs.readFileSync(path.join(__dirname, '..', 'database', 'seed-s
 
 // Runs against an existing mysql2 pool/connection (multipleStatements not needed: split on blank line).
 async function seed(conn) {
+  const { DEFAULTS } = require('../src/settings/defaults');
+  for (const [k, v] of Object.entries(DEFAULTS)) {
+    await conn.query('INSERT IGNORE INTO settings (k, v) VALUES (?, ?)', [k, JSON.stringify(v)]);
+  }
   for (const stmt of sql().split(/;\s*\n/).map((s) => s.trim()).filter((s) => s && !/^--[^\n]*$/.test(s))) {
     await conn.query(stmt.replace(/^--[^\n]*\n/, ''));
   }

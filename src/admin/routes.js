@@ -6,6 +6,8 @@ const config = require('../config');
 const { pool } = require('../db');
 const auth = require('./auth');
 const store = require('../leads/store');
+const settings = require('../settings/store');
+const { CURRENCIES, ITEMS } = require('../settings/defaults');
 
 const router = express.Router();
 const sessionStore = new MySQLStore({ createDatabaseTable: true, clearExpired: true, checkExpirationInterval: 15 * 60e3 }, pool);
@@ -75,6 +77,27 @@ router.post('/admin/leads/:id(\\d+)', async (req, res, next) => {
   try {
     await store.updateLead(Number(req.params.id), { status: req.body.status, note: req.body.note }, req.user.id);
     res.redirect(303, `/admin/leads/${req.params.id}`);
+  } catch (e) { next(e); }
+});
+
+const ITEM_LABELS = { web: 'Website', shop: 'Online shop', ads: 'Ads', seo: 'SEO', brand: 'Brand kit', care: 'Care plan', singara: 'Singara pack', biryani: 'Biryani pack', kacchi: 'Kacchi pack' };
+function renderSettings(res, status, values, errors, saved) {
+  res.status(status).render('admin/settings', { v: values, errors, saved, CURRENCIES, ITEMS, ITEM_LABELS });
+}
+const toForm = (s) => {
+  const f = { seats_total: s.seats.total, seats_taken: s.seats.taken, whatsapp: s.whatsapp, banner: s.banner };
+  for (const c of CURRENCIES) for (const i of ITEMS) f[`price_${c}_${i}`] = s.prices[c][i];
+  return f;
+};
+router.get('/admin/settings', async (req, res, next) => {
+  try { renderSettings(res, 200, toForm(await settings.getSettings()), {}, req.query.saved === '1'); } catch (e) { next(e); }
+});
+router.post('/admin/settings', async (req, res, next) => {
+  try {
+    const r = settings.validateSettings(req.body);
+    if (!r.ok) return renderSettings(res, 422, req.body, r.errors, false);
+    await settings.saveSettings(r.value, req.user.id);
+    res.redirect(303, '/admin/settings?saved=1');
   } catch (e) { next(e); }
 });
 

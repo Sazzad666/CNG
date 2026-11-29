@@ -15,6 +15,7 @@
     <nav class="flex gap-1 text-sm" aria-label="Admin">
       <a href="/admin" class="rounded-lg px-3 py-2 hover:bg-ink-3<%= typeof nav !== 'undefined' && nav === 'dash' ? ' bg-ink-3' : '' %>">Overview</a>
       <a href="/admin/leads" class="rounded-lg px-3 py-2 hover:bg-ink-3<%= typeof nav !== 'undefined' && nav === 'leads' ? ' bg-ink-3' : '' %>">Leads</a>
+      <a href="/admin/settings" class="rounded-lg px-3 py-2 hover:bg-ink-3<%= typeof nav !== 'undefined' && nav === 'settings' ? ' bg-ink-3' : '' %>">Settings</a>
       <a href="/" class="rounded-lg px-3 py-2 text-sage hover:bg-ink-3" target="_blank" rel="noopener">View site ↗</a>
     </nav>
     <form action="/admin/logout" method="post" class="ml-auto flex items-center gap-3 text-sm">
