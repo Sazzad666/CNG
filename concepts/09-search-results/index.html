@@ -924,6 +924,99 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
 .hz-swap .hx-swap.hz-hl{color:var(--ink);vertical-align:bottom}
 .hz .sr{user-select:none}
 .jam-svg .prop{transform-box:fill-box;transform-origin:50% 100%}
+
+/* =====================================================================
+   RAHMAN'S RIDE: one owner, one CNG, Mirpur 10 to Gulistan. Every section is a stop.
+   ===================================================================== */
+.hz h1.hz-head{font-size:clamp(44px,5.4vw,84px);line-height:.95;margin-bottom:16px}
+.hz-head .sl-cut{color:var(--ink);-webkit-text-stroke:0;text-shadow:3px 3px 0 var(--pink)}
+.hz-head .hz-slot{display:block;font-size:.58em;margin-top:.18em;min-height:1.15em}
+@media (max-width:860px){.hz h1.hz-head{font-size:clamp(38px,10.6vw,60px)}}
+
+/* stop signs */
+[data-stop]{position:relative}
+.stop{position:absolute;z-index:3;top:22px;left:max(16px,calc((100vw - 1220px)/2 + 16px));display:inline-flex;align-items:center;gap:8px;font:400 13px/1 var(--sign);background:var(--green);color:var(--paper);border:2.5px solid var(--ink);border-radius:9px;padding:7px 11px 7px 8px;transform:rotate(3deg);box-shadow:3px 3px 0 var(--ink);pointer-events:none}
+.stop i{font-style:normal;background:var(--yellow);color:var(--ink);border-radius:5px;padding:3px 5px;font-size:10px}
+.stop em{font-style:normal;font:800 12px/1 var(--display);color:var(--yellow);margin-left:2px}
+.order .stop{background:var(--red-d)}
+@media (max-width:860px){.stop{top:12px;font-size:11px;padding:5px 8px 5px 6px}.stop i{font-size:9px}.stop em{display:none}}
+
+/* Rahman's running till */
+.rtill{position:fixed;z-index:60;right:14px;top:calc(var(--head) + 12px);display:flex;align-items:center;gap:8px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:6px 12px 6px 8px;box-shadow:3px 3px 0 var(--ink);transition:transform 260ms var(--ease-out),opacity 200ms var(--ease-out)}
+.rtill svg{width:34px;height:24px;flex:none}
+.rtill span{display:grid;line-height:1.1}
+.rtill small{font:700 10.5px/1.2 var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
+.rtill b{white-space:nowrap;font:800 15px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.rtill.off{opacity:0;transform:translateY(-12px);pointer-events:none}
+.rt-plus{position:fixed;z-index:61;font:800 15px/1 var(--display);color:var(--green);pointer-events:none}
+@media (max-width:860px){.rtill{right:8px;top:calc(var(--head) + 8px);padding:4px 9px 4px 6px;gap:6px}.rtill svg{width:26px;height:18px}.rtill b{font-size:13px}.rtill small{font-size:10px}}
+
+/* roast my site */
+.roast{background:#FFE0E7;border-block:3px solid var(--ink)}
+.roast-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.roast h2{font-size:clamp(44px,5.6vw,80px);line-height:.95}
+.roast-copy > p{font-size:clamp(16px,1.4vw,19px);color:var(--ink-2);margin:14px 0 22px;max-width:30em}
+.roast-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.roast-form input{min-height:56px;border:3px solid var(--ink);border-radius:14px;padding:0 16px;background:#fff;font:700 17px/1 var(--body);width:100%}
+.roast-form input::placeholder{color:#7A6544}
+.roast-form input:focus{outline:3px solid var(--pink);outline-offset:2px}
+.roast-form .btn{min-height:56px}
+.roast-form .err{grid-column:1 / -1;color:var(--red-d);font-weight:700;font-size:15px}
+.roast-form .err:empty{display:none}
+.roast-try{margin-top:14px;font-size:15px;color:var(--ink-2)}
+.linkish{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.roast-card{position:relative;min-height:330px;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);padding:24px;transform:rotate(-1deg)}
+.rc-empty{position:absolute;inset:18px;border:3px dashed #E5A9B7;border-radius:16px;display:grid;place-content:center;text-align:center;gap:6px;padding:20px}
+.rc-empty b{font:800 22px/1.1 var(--display)}
+.rc-empty span{color:var(--ink-2)}
+.rc-stamp{position:absolute;right:18px;top:-18px;font:400 20px/1 var(--sign);color:var(--red-d);border:3px solid var(--red-d);background:#fff;border-radius:10px;padding:8px 12px;transform:rotate(8deg)}
+.rc-url{font:700 14px/1.3 var(--body);color:var(--ink-2);overflow-wrap:anywhere;padding-right:120px}
+.rc-heat{display:flex;align-items:center;gap:6px;margin:12px 0 4px}
+.rc-heat svg{width:26px;height:26px}
+.rc-heat b{font:800 16px/1 var(--display);margin-left:6px}
+.rc-lines{margin:14px 0 18px;padding:0;list-style:none;display:grid;gap:10px}
+.rc-lines li{font:700 clamp(16px,1.5vw,19px)/1.3 var(--display);padding-left:30px;position:relative}
+.rc-lines li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--pink);border:2px solid var(--ink)}
+.rc-acts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.rc-note{margin-top:12px;font-size:13px;color:var(--ink-2)}
+@media (max-width:860px){.roast-grid{grid-template-columns:minmax(0,1fr);gap:26px}.roast-form{grid-template-columns:minmax(0,1fr)}.roast-card{padding:20px 16px;min-height:300px}.rc-url{padding-right:0;margin-top:14px}}
+
+/* what we do: one compact strip */
+.svc-list{gap:14px}
+.svc-row{grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:28px;padding:16px 18px 16px 28px;border-radius:22px;box-shadow:5px 5px 0 var(--ink)}
+.svc-copy h3{font-size:clamp(26px,2.6vw,36px);margin-bottom:8px}
+.svc-copy p{font-size:clamp(15px,1.25vw,18px);max-width:34em}
+.scene{border-radius:16px}
+@media (max-width:860px){.svc-row{grid-template-columns:minmax(0,1fr) 112px;gap:12px;padding:14px 12px 14px 16px;box-shadow:4px 4px 0 var(--ink)}.svc-copy h3{font-size:22px;margin-bottom:4px}.svc-copy p{font-size:14.5px;line-height:1.45}.scene{border-width:2.5px;border-radius:12px;align-self:center}}
+
+/* free with every pack */
+.freebies{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;background:var(--yellow);border:3px solid var(--ink);border-radius:20px;padding:16px 20px;box-shadow:5px 5px 0 var(--ink)}
+.fb-title{font:400 17px/1 var(--sign)}
+.freebies ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.freebies li{display:inline-flex;align-items:center;gap:8px;font:700 16px/1.2 var(--body)}
+.freebies li svg{width:22px;height:22px;color:var(--green);flex:none}
+.fb-check{margin-left:auto;font-weight:800;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+
+/* team caricatures */
+.kid-front svg.kid-pic{width:100%;flex:1;min-height:0;border-radius:13px;border:2px solid var(--ink);display:block}
+.kid-pic .steam{animation:none}
+
+/* audit fixes */
+.ml-in input{min-height:44px}
+.obv{background:var(--yellow)!important;color:var(--ink)!important}
+.done-card .btn.wa{margin-top:14px}
+@media (max-width:420px){.jnote em{font-size:10px}.jnote b,.jnote strong{font-size:11px}.till small{font-size:9.5px}}
+
+/* phones: the comic, the comparison and the packs swipe sideways instead of stacking */
+@media (max-width:760px){
+  .saga,.vs-grid,.pack-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding:22px 16px 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .saga::-webkit-scrollbar,.vs-grid::-webkit-scrollbar,.pack-grid::-webkit-scrollbar{display:none}
+  .saga > *,.vs-grid > *,.pack-grid > *{flex:0 0 84%;scroll-snap-align:center}
+  .vs-col.us{order:-1}
+  .swipe{display:flex!important}
+}
+.swipe{display:none;align-items:center;gap:8px;font:700 13px/1 var(--body);color:var(--ink-2);margin-top:-4px}
+.swipe svg{width:18px;height:18px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1001,7 +1094,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
 <header class="head">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Click and Grow home"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#FFC72C" stroke="#1C1A17" stroke-width="1.6"><ellipse cx="39.50" cy="24.00" rx="4.6" ry="8" transform="rotate(90.0 39.50 24.00)"/><ellipse cx="37.42" cy="31.75" rx="4.6" ry="8" transform="rotate(120.0 37.42 31.75)"/><ellipse cx="31.75" cy="37.42" rx="4.6" ry="8" transform="rotate(150.0 31.75 37.42)"/><ellipse cx="24.00" cy="39.50" rx="4.6" ry="8" transform="rotate(180.0 24.00 39.50)"/><ellipse cx="16.25" cy="37.42" rx="4.6" ry="8" transform="rotate(210.0 16.25 37.42)"/><ellipse cx="10.58" cy="31.75" rx="4.6" ry="8" transform="rotate(240.0 10.58 31.75)"/><ellipse cx="8.50" cy="24.00" rx="4.6" ry="8" transform="rotate(270.0 8.50 24.00)"/><ellipse cx="10.58" cy="16.25" rx="4.6" ry="8" transform="rotate(300.0 10.58 16.25)"/><ellipse cx="16.25" cy="10.58" rx="4.6" ry="8" transform="rotate(330.0 16.25 10.58)"/><ellipse cx="24.00" cy="8.50" rx="4.6" ry="8" transform="rotate(360.0 24.00 8.50)"/><ellipse cx="31.75" cy="10.58" rx="4.6" ry="8" transform="rotate(390.0 31.75 10.58)"/><ellipse cx="37.42" cy="16.25" rx="4.6" ry="8" transform="rotate(420.0 37.42 16.25)"/></g><circle cx="24" cy="24" r="13.5" fill="#6B4423" stroke="#1C1A17" stroke-width="2"/><path d="M19.5 14.5v18l4.6-4.6 3.8 7 3.1-1.6-3.8-6.9h6.4z" fill="#fff" stroke="#1C1A17" stroke-width="1.8" stroke-linejoin="round"/><circle cx="22.3" cy="22.4" r="1.25" fill="#1C1A17"/><circle cx="25.2" cy="24.4" r="1.25" fill="#1C1A17"/><path d="M21.3 26.8q2.1 1.7 4.2.3" fill="none" stroke="#1C1A17" stroke-width="1.3" stroke-linecap="round"/></svg><span>Click<b class="amp">&amp;</b><span class="grow">Grow</span></span></a>
-    <nav aria-label="Main"><ul><li><a href="#services">What we do</a></li><li><a href="#who">Who we are</a></li><li><a href="#packs">Prices</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+    <nav aria-label="Main"><ul><li><a href="#roast">Roast my site</a></li><li><a href="#services">What we do</a></li><li><a href="#packs">Prices</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
     <div class="acts">
       <a class="btn btn--green" href="#order">Get my free quote</a>
     </div>
@@ -1013,12 +1106,11 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
   <section class="hero hz" aria-labelledby="t-hero">
     <div class="wrap hz-grid">
       <div class="hz-copy">
-        <h1 id="t-hero" class="slam"><span class="sl">Loud</span> <span class="sl">marketing.</span> <span class="sl sl-cut">Razor-sharp</span> <span class="sl">design.</span></h1>
-        <p class="hz-swap">So your shop sells while you<br><span class="hz-slot"><span class="hx-swap hz-hl" aria-hidden="true">sit in traffic</span>.</span><span class="sr">sit in traffic, nap, sip cha, eat jhalmuri, watch the cricket or chat with the driver</span></p>
-        <p class="lede">Websites, online shops and ads from a Dhaka gang of designers, developers and ad nerds.</p>
+        <h1 id="t-hero" class="slam hz-head"><span class="sl">Your</span> <span class="sl">shop</span> <span class="sl sl-cut">sells</span> <span class="sl">while</span> <span class="sl">you</span><span class="hz-slot"><span class="hx-swap hz-hl" aria-hidden="true">sit in traffic</span>.</span><span class="sr">sit in traffic, nap, sip cha, eat jhalmuri, watch the cricket or chat with the driver</span></h1>
+        <p class="lede">Click &amp; Grow makes loud ads and razor-sharp websites for small shops. We’re a Dhaka gang of designers, developers and ad nerds.</p>
         <div class="hero-cta">
           <a class="btn btn--green" href="#order">Get my free quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="btn wa" href="https://wa.me/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa-ico"/></svg>Chat on WhatsApp</a>
+          <a class="btn wa" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20I%20run%20a%20shop%20and%20want%20a%20free%20quote." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa-ico"/></svg>Chat on WhatsApp</a>
         </div>
 
       </div>
@@ -1088,47 +1180,36 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
         <span class="till" aria-hidden="true"><small>Sold while stuck</small><b>৳<span id="tillAmt">0</span></b></span>
       </button>
     </div>
-    <div class="ticker" aria-hidden="true"><div class="tk-track"><span>Websites</span><span>Online shops</span><span>Facebook ads</span><span>Google &amp; SEO</span><span>Branding</span><span>Mobile apps</span><span>Websites</span><span>Online shops</span><span>Facebook ads</span><span>Google &amp; SEO</span><span>Branding</span><span>Mobile apps</span></div></div>
-  </section>
-  <!-- ================= WHO WE ARE ================= -->
-  <section class="sec who" id="who" aria-labelledby="t-who">
-    <div class="wrap">
-      <div class="who-head">
-        <h2 id="t-who">We’re good kids. <span class="mark">Ask our mom.</span></h2>
-        <div class="mom">
-          <p>She says we’re polite, we eat on time and we always pick up the phone. She also says we make small shops look ridiculously good online, and she has only ever lied to us about injections not hurting.</p>
-          <blockquote class="mom-quote"><p>“Very talented boys. Still not married.”</p><footer>Our mom, Mirpur. <small>Not a client. She wouldn’t sign the release form.</small></footer></blockquote>
-        </div>
-      </div>
-      <p class="who-hint">Tap a card to meet the gang.</p>
-      <ul class="kids">
-        <li class="kid" style="--r:-3deg"><button type="button" class="kid-in" aria-pressed="false">
-            <span class="kid-face kid-front"><img src="img/stressed.webp" alt="" width="640" height="640" loading="lazy"><b>Pixel Pushers</b><small>Web design</small></span>
-            <span class="kid-face kid-back"><b>Pixel Pushers</b><span>They move a button 2px left, then back, then left again, until your website looks razor sharp.</span><em>Job: your website and shop design.</em></span>
-          </button></li>
-        <li class="kid" style="--r:2.5deg"><button type="button" class="kid-in" aria-pressed="false">
-            <span class="kid-face kid-front"><img src="img/phone.webp" alt="" width="640" height="640" loading="lazy"><b>Ad Nerds</b><small>Digital marketing</small></span>
-            <span class="kid-face kid-back"><b>Ad Nerds</b><span>First thing every morning, before brushing their teeth, they check your Facebook ads.</span><em>Job: your Facebook and Google ads.</em></span>
-          </button></li>
-        <li class="kid" style="--r:-2deg"><button type="button" class="kid-in" aria-pressed="false">
-            <span class="kid-face kid-front"><img src="img/happy.webp" alt="" width="640" height="640" loading="lazy"><b>Blabbermouths</b><small>Words and branding</small></span>
-            <span class="kid-face kid-back"><b>Blabbermouths</b><span>They write the lines that make people tap “Order”. They also talk a lot, so ask them something and clear your afternoon.</span><em>Job: your words and your brand.</em></span>
-          </button></li>
-        <li class="kid" style="--r:3deg"><button type="button" class="kid-in" aria-pressed="false">
-            <span class="kid-face kid-front"><img src="img/chai.webp" alt="" width="640" height="640" loading="lazy"><b>Chief Cha Officer</b><small>Support</small></span>
-            <span class="kid-face kid-back"><b>Chief Cha Officer</b><span>Keeps the kettle on and answers your call at 9 PM, even in wedding season.</span><em>Job: keeping your site running after launch.</em></span>
-          </button></li>
-      </ul>
-    </div>
+    <div class="ticker" aria-hidden="true"><div class="tk-track"><span>Loud marketing</span><span>Razor-sharp design</span><span>Websites</span><span>Online shops</span><span>Facebook ads</span><span>Google &amp; SEO</span><span>Loud marketing</span><span>Razor-sharp design</span><span>Websites</span><span>Online shops</span><span>Facebook ads</span><span>Google &amp; SEO</span></div></div>
   </section>
 
+
+  <!-- ================= ROAST MY SITE: a joke roast, then the real free check-up ================= -->
+  <section class="sec roast" id="roast" aria-labelledby="t-roast" data-stop="Kazipara">
+    <div class="wrap roast-grid">
+      <div class="roast-copy">
+        <h2 id="t-roast">Roast my site.</h2>
+        <p>Paste your website or Facebook page. We’ll roast it gently, then check it properly for free.</p>
+        <form class="roast-form" id="roastForm" novalidate>
+          <label for="roastUrl" class="sr">Your website or Facebook page</label>
+          <input id="roastUrl" type="text" inputmode="url" autocomplete="url" placeholder="facebook.com/yourshop" aria-describedby="roastErr">
+          <button class="btn btn--green" type="submit">Roast it <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 0-8z" fill="currentColor"/></svg></button>
+          <p class="err" id="roastErr"></p>
+        </form>
+        <p class="roast-try">No site yet? <button type="button" class="linkish" data-roast="rahmantraders.blogspot.com">Roast Rahman’s old one</button></p>
+      </div>
+      <div class="roast-card" id="roastCard" aria-live="polite">
+        <div class="rc-empty"><b>Your roast appears here.</b><span>Rahman’s old site got a 4 out of 5 chillies. Brave.</span></div>
+      </div>
+    </div>
+  </section>
   <!-- ================= WHAT WE DO ================= -->
-  <section class="sec svcs" id="services" aria-labelledby="t-svcs">
+  <section class="sec svcs" id="services" aria-labelledby="t-svcs" data-stop="Agargaon">
     <div class="wrap">
-      <div class="sec-head"><div><h2 id="t-svcs">What we do (besides drinking cha).</h2></div><p>Five things, done loudly. Tap any picture to play it again.</p></div>
+      <div class="sec-head"><div><h2 id="t-svcs">What we do (besides drinking cha).</h2></div><p>Five things, done loudly, told through Rahman. Tap a picture to play it again.</p></div>
       <div class="svc-list">
         <article class="svc-row" data-scene="design">
-          <div class="svc-copy"><span class="svc-n" aria-hidden="true">01</span><h3>Razor-sharp web design</h3><p>Every design is drawn for your shop. We cut the clutter until yours looks like the expensive one on the street.</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg>Designed for phones first</li><li><svg aria-hidden="true"><use href="#tick"/></svg>Your colours, your logo, your vibe</li><li><svg aria-hidden="true"><use href="#tick"/></svg>Click through it before we build</li></ul></div>
+          <div class="svc-copy"><h3>Razor-sharp web design</h3><p>Rahman’s old site had Comic Sans and a visitor counter. Now it looks like the expensive shop next door.</p></div>
           <button type="button" class="scene sc-design" aria-label="Play the razor-sharp web design animation again"><svg viewBox="0 0 400 300" aria-hidden="true">
             <rect x="40" y="40" width="320" height="220" rx="16" fill="#FFFDF6" stroke="#2B1D0E" stroke-width="4"/>
             <g class="messy"><rect x="62" y="64" width="150" height="26" rx="4" fill="#E9D8A6" transform="rotate(-5 137 77)"/><rect x="230" y="58" width="100" height="70" rx="6" fill="#F7B6C4" transform="rotate(8 280 93)"/><rect x="70" y="110" width="120" height="12" rx="6" fill="#D9CBA8" transform="rotate(4 130 116)"/><rect x="80" y="134" width="90" height="12" rx="6" fill="#D9CBA8" transform="rotate(-6 125 140)"/><circle cx="120" cy="208" r="26" fill="#B8E6DA" transform="rotate(10 120 208)"/><rect x="200" y="170" width="130" height="60" rx="6" fill="#FFE899" transform="rotate(-7 265 200)"/><text x="215" y="208" font-family="Comic Sans MS,cursive" font-size="18" fill="#C0183F" transform="rotate(-7 265 200)">SALE!!!</text></g>
@@ -1137,8 +1218,8 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
             <g class="razor"><rect x="-38" y="-14" width="76" height="28" rx="4" fill="#E4E8EC" stroke="#2B1D0E" stroke-width="4"/><path d="M-38 8h76" stroke="#2B1D0E" stroke-width="3"/><rect x="-16" y="-6" width="32" height="8" rx="4" fill="#2B1D0E"/></g>
           </svg></button>
         </article>
-        <article class="svc-row flip" data-scene="loud">
-          <div class="svc-copy"><span class="svc-n" aria-hidden="true">02</span><h3>Loud marketing</h3><p>Facebook and Google ads people stop scrolling for. We find your buyers and shout at them, politely.</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg>Ad design and copy that sells</li><li><svg aria-hidden="true"><use href="#tick"/></svg>Targeting your real customers</li><li><svg aria-hidden="true"><use href="#tick"/></svg>A simple report every month</li></ul></div>
+        <article class="svc-row" data-scene="loud">
+          <div class="svc-copy"><h3>Loud marketing</h3><p>His Facebook post got three likes, two from his mother. Now his ads reach buyers in Mirpur, Uttara and London.</p></div>
           <button type="button" class="scene sc-loud" aria-label="Play the loud marketing animation again"><svg viewBox="0 0 400 300" aria-hidden="true">
             <g class="rings" fill="none" stroke="#EE4266" stroke-width="5"><circle cx="150" cy="160" r="40"/><circle cx="150" cy="160" r="40"/><circle cx="150" cy="160" r="40"/></g>
             <g class="mega"><path d="M50 130h30l90-46v152l-90-46H50z" fill="#FFD23F" stroke="#2B1D0E" stroke-width="6" stroke-linejoin="round"/><path d="M76 190l12 44h24l-10-40" fill="#FFF4CC" stroke="#2B1D0E" stroke-width="6" stroke-linejoin="round"/></g>
@@ -1146,7 +1227,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
           </svg></button>
         </article>
         <article class="svc-row" data-scene="dev">
-          <div class="svc-copy"><span class="svc-n" aria-hidden="true">03</span><h3>Websites that work</h3><p>From a sketch on a napkin to a fast, secure website. Tested on real phones with slow internet.</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg>Loads in about a second</li><li><svg aria-hidden="true"><use href="#tick"/></svg>Easy for you to update</li><li><svg aria-hidden="true"><use href="#tick"/></svg>Hosting and domain set up</li></ul></div>
+          <div class="svc-copy"><h3>Websites that work</h3><p>Fast on a cheap phone in a moving bus. Easy for Rahman to update himself, with hosting and domain sorted.</p></div>
           <button type="button" class="scene sc-dev" aria-label="Play the websites that work animation again"><svg viewBox="0 0 400 300" aria-hidden="true">
             <rect x="60" y="50" width="220" height="200" rx="14" fill="#FFFDF6" stroke="#2B1D0E" stroke-width="4"/>
             <path class="sketch" d="M84 82h150M84 104h110M84 140h70v40H84zM176 140h80v90h-80zM84 200h70M84 222h60" fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
@@ -1154,8 +1235,8 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
             <g class="rocket" opacity="0"><path d="M0-56c18 14 24 40 16 72h-32c-8-32-2-58 16-72z" fill="#fff" stroke="#2B1D0E" stroke-width="5" stroke-linejoin="round"/><circle cy="-14" r="9" fill="#3BCEAC" stroke="#2B1D0E" stroke-width="4"/><path d="M-16 4l-16 22 14-4M16 4l16 22-14-4" fill="#EE4266" stroke="#2B1D0E" stroke-width="4" stroke-linejoin="round"/><path class="flame" d="M-10 18q10 34 20 0" fill="#FFD23F" stroke="#2B1D0E" stroke-width="4"/></g>
           </svg></button>
         </article>
-        <article class="svc-row flip" data-scene="shop">
-          <div class="svc-copy"><span class="svc-n" aria-hidden="true">04</span><h3>Online shops</h3><p>Products, prices, cart and payment. Customers order at 2 AM and you wake up to money.</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg>bKash, Nagad and cards</li><li><svg aria-hidden="true"><use href="#tick"/></svg>WhatsApp order alerts</li><li><svg aria-hidden="true"><use href="#tick"/></svg>Order dashboard</li></ul></div>
+        <article class="svc-row" data-scene="shop">
+          <div class="svc-copy"><h3>Online shops</h3><p>Customers order at 2 AM. Rahman wakes up to money, not forty “price koto?” messages. bKash, Nagad and cards.</p></div>
           <button type="button" class="scene sc-shop" aria-label="Play the online shops animation again"><svg viewBox="0 0 400 300" aria-hidden="true">
             <g class="items"><g class="it"><rect x="-26" y="-26" width="52" height="52" rx="8" fill="#EE4266" stroke="#2B1D0E" stroke-width="4"/></g><g class="it"><rect x="-26" y="-26" width="52" height="52" rx="8" fill="#3BCEAC" stroke="#2B1D0E" stroke-width="4"/></g><g class="it"><rect x="-26" y="-26" width="52" height="52" rx="8" fill="#FFD23F" stroke="#2B1D0E" stroke-width="4"/></g></g>
             <g class="cart"><path d="M70 120h40l30 110h150l30-90H128" fill="none" stroke="#2B1D0E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M136 140h182l-24 76H156z" fill="#FFF4CC" stroke="#2B1D0E" stroke-width="5" stroke-linejoin="round"/><circle cx="170" cy="258" r="16" fill="#2B1D0E"/><circle cx="276" cy="258" r="16" fill="#2B1D0E"/></g>
@@ -1163,7 +1244,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
           </svg></button>
         </article>
         <article class="svc-row" data-scene="seo">
-          <div class="svc-copy"><span class="svc-n" aria-hidden="true">05</span><h3>Google and SEO</h3><p>When someone nearby searches for what you sell, your shop shows up above your neighbour’s.</p><ul><li><svg aria-hidden="true"><use href="#tick"/></svg>Google Business profile</li><li><svg aria-hidden="true"><use href="#tick"/></svg>Search-friendly pages</li><li><svg aria-hidden="true"><use href="#tick"/></svg>Reviews that build trust</li></ul></div>
+          <div class="svc-copy"><h3>Google and SEO</h3><p>Someone in Mirpur searches “fabric shop near me”. Rahman shows up before the neighbour does.</p></div>
           <button type="button" class="scene sc-seo" aria-label="Play the google and seo animation again"><svg viewBox="0 0 400 300" aria-hidden="true">
             <rect x="40" y="30" width="320" height="46" rx="23" fill="#fff" stroke="#2B1D0E" stroke-width="4"/>
             <circle cx="70" cy="53" r="9" fill="none" stroke="#2B1D0E" stroke-width="4"/><path d="M77 60l8 8" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/>
@@ -1179,9 +1260,9 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
 
 
   <!-- ================= YOUR SEARCH ENDS HERE: a search everyone has typed ================= -->
-  <section class="sec searchsec" id="search" aria-labelledby="t-search">
+  <section class="sec searchsec" id="search" aria-labelledby="t-search" data-stop="Farmgate">
     <div class="wrap">
-      <div class="sec-head"><div><h2 id="t-search">Your search ends here.</h2></div><p>Your customer taps your link. Same shop, same phone, two websites. Watch who waits.</p></div>
+      <div class="sec-head"><div><h2 id="t-search">Rahman’s old site vs his new one.</h2></div><p>A customer taps the link. Same shop, same phone, two websites. Watch who waits.</p></div>
       <div class="city" role="group" aria-labelledby="cityLbl">
           <span id="cityLbl">Where’s your shop? Pick a city and watch the race there.</span>
           <div class="city-btns">
@@ -1196,7 +1277,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
   </section>
 
   <!-- ================= YOUR COUSIN TRIED: a four-panel comic, then what happens with us ================= -->
-  <section class="sec" id="cousin" aria-labelledby="t-cousin">
+  <section class="sec" id="cousin" aria-labelledby="t-cousin" data-stop="Karwan Bazar">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
       <symbol id="cz" viewBox="0 0 90 150">
         <path d="M33 106v38M57 106v38" stroke="#1C1A17" stroke-width="8" stroke-linecap="round"/>
@@ -1210,7 +1291,8 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
       </symbol>
     </defs></svg>
     <div class="wrap">
-      <div class="sec-head"><div><h2 id="t-cousin">Your cousin tried his best.</h2></div><p>We love him. He’s family. He’s also very busy. Here’s how “I’ll make your website for free” usually goes.</p></div>
+      <div class="sec-head"><div><h2 id="t-cousin">Rahman’s cousin tried his best.</h2></div><p>We love him. He’s family. He’s also very busy. Here’s how “I’ll make your website for free” usually goes.</p></div>
+      <p class="swipe" aria-hidden="true">Swipe for more <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
       <div class="saga">
         <figure class="panel" style="--bg:#FFF1C2">
           <span class="when">Day 1</span>
@@ -1277,7 +1359,8 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
       </div>
       <div class="vs" id="vs">
         <h3 class="vs-title">Three ways to get a website. All of them have a heart.</h3>
-        <div class="vs-grid" role="table" aria-label="Your cousin, doing it yourself, and Click and Grow compared">
+        <p class="swipe" aria-hidden="true">Swipe for more <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+      <div class="vs-grid" role="table" aria-label="Your cousin, doing it yourself, and Click and Grow compared">
           <div class="vs-col" role="rowgroup"><div class="vs-h" role="columnheader">Your cousin<small>bless him</small></div><div class="vs-c meh" role="cell"><b>Price</b>Free, plus biryani every Friday.</div><div class="vs-c meh" role="cell"><b>Speed</b>Right after his exams. And the next ones.</div><div class="vs-c meh" role="cell"><b>Phone</b>At a wedding. Sends a voice note.</div><div class="vs-c meh" role="cell"><b>Password</b>Saved in his old phone.</div></div>
           <div class="vs-col" role="rowgroup"><div class="vs-h" role="columnheader">Doing it yourself<small>at 2 AM, with YouTube</small></div><div class="vs-c meh" role="cell"><b>Price</b>Free, if your nights are free.</div><div class="vs-c meh" role="cell"><b>Speed</b>Three tutorials in, still on the logo.</div><div class="vs-c meh" role="cell"><b>Phone</b>You are the support team.</div><div class="vs-c meh" role="cell"><b>Password</b>On a sticky note. Somewhere.</div></div>
           <div class="vs-col us" role="rowgroup"><div class="vs-h" role="columnheader">Click &amp; Grow<span class="obv">just saying</span></div><div class="vs-c yes" role="cell"><b>Price</b>Fixed, written down before we start.</div><div class="vs-c yes" role="cell"><b>Speed</b>Live in 7 to 21 days.</div><div class="vs-c yes" role="cell"><b>Phone</b>We pick up. Even in wedding season.</div><div class="vs-c yes" role="cell"><b>Password</b>Yours, from day one.</div></div>
@@ -1288,15 +1371,16 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
   </section>
 
   <!-- ================= PACKS ================= -->
-  <section class="sec" id="packs" aria-labelledby="t-packs">
+  <section class="sec" id="packs" aria-labelledby="t-packs" data-stop="Shahbag">
     <div class="wrap">
       <div class="sec-head"><div><h2 id="t-packs">Three packs, priced like a menu.</h2></div><p>Named after our favourite food. Every pack comes with mobile design, hosting set-up and a WhatsApp button that works.</p></div>
+      <p class="swipe" aria-hidden="true">Swipe for more <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
       <div class="pack-grid">
         <article class="pack"><div class="food"><svg viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="96" rx="70" ry="10" fill="#E9DCC0"/><path d="M40 92L80 20l40 72z" fill="#E7A94A" stroke="#1C1A17" stroke-width="4" stroke-linejoin="round"/><path d="M60 70l20-34 20 34" fill="none" stroke="#B9782A" stroke-width="3"/></svg></div>
           <h3>Singara <small>the starter</small></h3><p class="tag">Quick to make, gone in two bites.</p><p class="amt" data-price="singara">৳18,000</p>
           <ul><li><svg style="color:#006A4E"><use href="#tick"/></svg>One-page website</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>WhatsApp and call buttons</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>Google Maps listing</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>Live in about 7 days</li></ul>
           <a class="btn" href="#order" data-pack="singara">Order Singara</a></article>
-        <article class="pack hot"><span class="badge">Most ordered</span><div class="food"><svg viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="84" rx="72" ry="20" fill="#fff" stroke="#1C1A17" stroke-width="4"/><path d="M24 80c4-28 26-44 56-44s52 16 56 44z" fill="#F6D98B" stroke="#1C1A17" stroke-width="4"/><g fill="#fff"><circle cx="60" cy="56" r="3"/><circle cx="80" cy="50" r="3"/><circle cx="100" cy="58" r="3"/></g><ellipse cx="96" cy="60" rx="14" ry="11" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle cx="96" cy="60" r="6" fill="#FFC72C"/><circle cx="62" cy="66" r="10" fill="#D9A25A" stroke="#1C1A17" stroke-width="3"/><path class="steam" d="M60 30c-6-10 6-14 0-24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path class="steam" d="M96 30c-6-10 6-14 0-24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <article class="pack hot"><span class="badge">Mom’s pick</span><div class="food"><svg viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="84" rx="72" ry="20" fill="#fff" stroke="#1C1A17" stroke-width="4"/><path d="M24 80c4-28 26-44 56-44s52 16 56 44z" fill="#F6D98B" stroke="#1C1A17" stroke-width="4"/><g fill="#fff"><circle cx="60" cy="56" r="3"/><circle cx="80" cy="50" r="3"/><circle cx="100" cy="58" r="3"/></g><ellipse cx="96" cy="60" rx="14" ry="11" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle cx="96" cy="60" r="6" fill="#FFC72C"/><circle cx="62" cy="66" r="10" fill="#D9A25A" stroke="#1C1A17" stroke-width="3"/><path class="steam" d="M60 30c-6-10 6-14 0-24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path class="steam" d="M96 30c-6-10 6-14 0-24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
           <h3>Biryani <small>the main</small></h3><p class="tag">The crowd favourite. Feeds a growing business.</p><p class="amt" data-price="biryani">৳35,000</p>
           <ul><li><svg style="color:#FFC72C"><use href="#tick"/></svg>Up to 6 pages</li><li><svg style="color:#FFC72C"><use href="#tick"/></svg>Google set-up and basic SEO</li><li><svg style="color:#FFC72C"><use href="#tick"/></svg>Analytics and ad pixels</li><li><svg style="color:#FFC72C"><use href="#tick"/></svg>30 days of free fixes</li><li><svg style="color:#FFC72C"><use href="#tick"/></svg>Live in about 14 days</li></ul>
           <a class="btn" href="#order" data-pack="biryani">Order Biryani</a></article>
@@ -1305,57 +1389,57 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
           <ul><li><svg style="color:#006A4E"><use href="#tick"/></svg>Online shop, up to 50 products</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>Local and card payments</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>Order dashboard and alerts</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>SEO and first ad campaign</li><li><svg style="color:#006A4E"><use href="#tick"/></svg>Live in about 21 days</li></ul>
           <a class="btn" href="#order" data-pack="kacchi">Order Kacchi</a></article>
       </div>
+      <div class="freebies" aria-label="Free with every pack">
+        <b class="fb-title">Free with every pack</b>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>A logo for your shop</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Google and SEO set-up</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-2v-6h4M4 13v4a2 2 0 0 0 2 2h2v-6H4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Support after launch</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M7 15h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Pay in parts</li>
+        </ul>
+        <a class="fb-check" href="#order" data-checkup>Already have a site? Get a free check-up</a>
+      </div>
       <p class="custom">Also on the menu: mobile apps, Google and SEO, Facebook ads, logos and website care. <a href="#order">Ask for a custom quote</a>. Every pack takes one of this month’s <span data-seats-total>6</span> seats.</p>
     </div>
   </section>
 
-  <!-- ================= ROUTE ================= -->
-  <section class="sec" id="route" aria-labelledby="t-route" style="padding-top:20px">
-    <div class="wrap">
-      <div class="sec-head"><div><h2 id="t-route">From “we need a website” to launch day.</h2></div><p>Four stops, no traffic. You always know where we are.</p></div>
-      <div class="route-box">
-        <svg viewBox="0 0 1200 170" aria-hidden="true">
-          <rect y="120" width="1200" height="40" rx="20" fill="#454545"/><path d="M20 140h1160" stroke="#F3F0E8" stroke-width="4" stroke-dasharray="30 26"/>
-          <g fill="#E8283F" stroke="#1C1A17" stroke-width="3"><circle cx="150" cy="140" r="11"/><circle cx="450" cy="140" r="11"/><circle cx="750" cy="140" r="11"/><circle cx="1050" cy="140" r="11"/></g>
-          <use id="routeVeh" href="#veh-dhaka" x="0" y="34" width="150" height="116"/>
-        </svg>
-        <ol class="stops" id="stops">
-          <li class="on"><span class="stop-top"><b>1</b><svg class="tico" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 10h15v8a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M20 12h2a3 3 0 0 1 0 6h-2M10 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><strong>Tea &amp; chat</strong><span>A free call. Tell us what you sell and who buys it.</span></li>
-          <li class="on"><span class="stop-top"><b>2</b><svg class="tico" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14s4-8 11-8 11 8 11 8-4 8-11 8S3 14 3 14z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="14" cy="14" r="3.5" fill="currentColor"/></svg></span><strong>See it first</strong><span>A clickable design you can change before we build.</span></li>
-          <li class="on"><span class="stop-top"><b>3</b><svg class="tico" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 8l-6 6 6 6M19 8l6 6-6 6M16 5l-4 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Build &amp; test</strong><span>Tested on real phones, slow internet included.</span></li>
-          <li class="on"><span class="stop-top"><b>4</b><svg class="tico" viewBox="0 0 28 28" aria-hidden="true"><path d="M17 4c4 0 7 3 7 7l-9 9-7-7z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 13l-4 1 2 4M15 20l-1 4-4-2M5 23l4-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="10" r="2" fill="currentColor"/></svg></span><strong>Launch &amp; grow</strong><span>Go live, then ads and Google bring the crowd.</span></li>
-        </ol>
-      </div>
-    </div>
-  </section>
 
-  <!-- ================= DEMO: what we would build, clearly labelled as a demo ================= -->
-  <section class="sec demo" id="proof" aria-labelledby="t-proof">
+
+  <!-- ================= WHO WE ARE ================= -->
+  <section class="sec who" id="who" data-stop="Press Club" aria-labelledby="t-who">
     <div class="wrap">
-      <div class="sec-head"><div><h2 id="t-proof">Rahman Traders, our demo shop.</h2></div><p>An imaginary fabric shop we built to show what you get. Real client stories go here once they’re happy for us to share them.</p></div>
-      <div class="demo-grid">
-        <div class="demo-win" aria-hidden="true">
-          <div class="demo-bar"><i></i><i></i><i></i><span>rahmantraders.example</span></div>
-          <div class="demo-body">
-            <div class="demo-nav"><b>Rahman Traders</b><span>Fabrics · Wholesale · Cart (2)</span></div>
-            <div class="demo-hero"><div><b>Quality fabric, delivered anywhere.</b><span>Order before 6 PM, ships today.</span><em>Shop fabrics</em></div><div class="demo-pic"></div></div>
-            <div class="demo-items"><div><i style="background:#FF8A1F"></i>Cotton lawn<small data-price="lawn">৳450 / yd</small></div><div><i style="background:#EE4266"></i>Katan silk<small data-price="silk">৳1,200 / yd</small></div><div><i style="background:#3BCEAC"></i>Muslin<small data-price="muslin">৳900 / yd</small></div></div>
-          </div>
+      <div class="who-head">
+        <h2 id="t-who">We’re good kids. <span class="mark">Ask our mom.</span></h2>
+        <div class="mom">
+          <p>She says we’re polite, we eat on time and we always pick up the phone. She also says we make small shops look ridiculously good online, and she has only ever lied to us about injections not hurting.</p>
+          <blockquote class="mom-quote"><p>“Very talented. Still don’t call home enough.”</p><footer>Our mom, Mirpur. <small>Not a client. She wouldn’t sign the release form.</small></footer></blockquote>
         </div>
-        <ul class="demo-list">
-          <li><b>Prices on every product.</b> Nobody has to message “price koto?” first.</li>
-          <li><b>Order on WhatsApp in one tap.</b> The order arrives with the product and size filled in.</li>
-          <li><b>Found on Google Maps.</b> For “fabric shop near me” in your area.</li>
-          <li><b>Open at 2 AM.</b> It takes orders while the shutter is down.</li>
-        </ul>
       </div>
-      <p class="demo-note">Demo project. Rahman Traders isn’t a real client.</p>
+      <p class="who-hint">Tap a card to meet the gang. Real selfies coming once we find a good angle.</p>
+      <ul class="kids">
+        <li class="kid" style="--r:-3deg"><button type="button" class="kid-in" aria-pressed="false">
+            <span class="kid-face kid-front"><svg class="kid-pic" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#FFE899"/><path d="M52 104q-2-62 48-64q50 2 48 64q2 40-18 58l-8-36q-4-42-22-44q-18 2-22 44l-8 36q-20-18-18-58z" fill="#EE4266" stroke="#2B1D0E" stroke-width="4" stroke-linejoin="round"/><path d="M28 204c4-50 34-72 72-72s68 22 72 72z" fill="#3BCEAC" stroke="#2B1D0E" stroke-width="4"/><path d="M88 124h24v16q-12 8-24 0z" fill="#C98B5E" stroke="#2B1D0E" stroke-width="4"/><circle cx="100" cy="94" r="42" fill="#C98B5E" stroke="#2B1D0E" stroke-width="4"/><circle cx="86" cy="92" r="4.5" fill="#2B1D0E"/><circle cx="114" cy="92" r="4.5" fill="#2B1D0E"/><path d="M86 112q14 12 28 0" fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/><path d="M66 70q34-26 68 0" fill="none" stroke="#2B1D0E" stroke-width="4"/><g fill="none" stroke="#2B1D0E" stroke-width="3.5"><circle cx="86" cy="92" r="11"/><circle cx="114" cy="92" r="11"/><path d="M97 92h6"/></g><path d="M140 150l26-40" stroke="#2B1D0E" stroke-width="6" stroke-linecap="round"/><circle cx="168" cy="106" r="5" fill="#FFD23F" stroke="#2B1D0E" stroke-width="3"/></svg><b>Pixel Pushers</b><small>Web design</small></span>
+            <span class="kid-face kid-back"><b>Pixel Pushers</b><span>Moves a button 2px left, then back, then left again, until Rahman’s website looks razor sharp.</span><em>Job: your website and shop design.</em></span>
+          </button></li>
+        <li class="kid" style="--r:2.5deg"><button type="button" class="kid-in" aria-pressed="false">
+            <span class="kid-face kid-front"><svg class="kid-pic" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#D3F5EA"/><path d="M28 204c4-50 34-72 72-72s68 22 72 72z" fill="#FFD23F" stroke="#2B1D0E" stroke-width="4"/><path d="M88 124h24v16q-12 8-24 0z" fill="#8C5A3C" stroke="#2B1D0E" stroke-width="4"/><circle cx="100" cy="94" r="42" fill="#8C5A3C" stroke="#2B1D0E" stroke-width="4"/><circle cx="86" cy="92" r="4.5" fill="#2B1D0E"/><circle cx="114" cy="92" r="4.5" fill="#2B1D0E"/><path d="M86 112q14 12 28 0" fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/><path d="M58 80q4-40 42-40t42 40z" fill="#2B1D0E"/><path d="M56 78q44-22 88 0v-8q-44-20-88 0z" fill="#EE4266" stroke="#2B1D0E" stroke-width="3.5"/><path d="M140 74h26" stroke="#EE4266" stroke-width="8" stroke-linecap="round"/><g transform="rotate(-12 150 150)"><rect x="136" y="122" width="30" height="50" rx="6" fill="#2B1D0E"/><rect x="141" y="128" width="20" height="34" rx="3" fill="#3BCEAC"/><path d="M146 144l6 6 8-12" fill="none" stroke="#fff" stroke-width="3"/></g></svg><b>Ad Nerds</b><small>Digital marketing</small></span>
+            <span class="kid-face kid-back"><b>Ad Nerds</b><span>First thing every morning, before brushing their teeth, they check your Facebook ads.</span><em>Job: your Facebook and Google ads.</em></span>
+          </button></li>
+        <li class="kid" style="--r:-2deg"><button type="button" class="kid-in" aria-pressed="false">
+            <span class="kid-face kid-front"><svg class="kid-pic" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#FFE0E7"/><circle cx="100" cy="44" r="20" fill="#2B1D0E"/><path d="M56 100q-4-56 44-58q48 2 44 58l-6 24q-2-50-38-54q-36 4-38 54z" fill="#2B1D0E"/><path d="M28 204c4-50 34-72 72-72s68 22 72 72z" fill="#0F7A63" stroke="#2B1D0E" stroke-width="4"/><path d="M88 124h24v16q-12 8-24 0z" fill="#F1C6A0" stroke="#2B1D0E" stroke-width="4"/><circle cx="100" cy="94" r="42" fill="#F1C6A0" stroke="#2B1D0E" stroke-width="4"/><circle cx="86" cy="92" r="4.5" fill="#2B1D0E"/><circle cx="114" cy="92" r="4.5" fill="#2B1D0E"/><ellipse cx="100" cy="114" rx="11" ry="9" fill="#2B1D0E"/><path d="M93 118q7 4 14 0" fill="none" stroke="#EE4266" stroke-width="3"/><circle cx="58" cy="104" r="4" fill="#FFD23F" stroke="#2B1D0E" stroke-width="2"/><circle cx="142" cy="104" r="4" fill="#FFD23F" stroke="#2B1D0E" stroke-width="2"/><g fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"><path d="M154 66l14-10M158 84h18M154 100l14 8"/></g></svg><b>Blabbermouths</b><small>Words and branding</small></span>
+            <span class="kid-face kid-back"><b>Blabbermouths</b><span>They write the lines that make people tap “Order”. They also talk a lot, so ask them something and clear your afternoon.</span><em>Job: your words and your brand.</em></span>
+          </button></li>
+        <li class="kid" style="--r:3deg"><button type="button" class="kid-in" aria-pressed="false">
+            <span class="kid-face kid-front"><svg class="kid-pic" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#FFF4CC"/><path d="M28 204c4-50 34-72 72-72s68 22 72 72z" fill="#FFFDF6" stroke="#2B1D0E" stroke-width="4"/><path d="M88 124h24v16q-12 8-24 0z" fill="#A8714A" stroke="#2B1D0E" stroke-width="4"/><circle cx="100" cy="94" r="42" fill="#A8714A" stroke="#2B1D0E" stroke-width="4"/><circle cx="86" cy="92" r="4.5" fill="#2B1D0E"/><circle cx="114" cy="92" r="4.5" fill="#2B1D0E"/><path d="M88 116q12 8 24 0" fill="none" stroke="#2B1D0E" stroke-width="4" stroke-linecap="round"/><path d="M62 80q6-34 38-36q32 2 38 36q-6-18-38-20q-32 2-38 20z" fill="#D9D4CB" stroke="#2B1D0E" stroke-width="3"/><path d="M78 106q22-12 44 0q-6 10-22 6q-16 4-22-6z" fill="#D9D4CB" stroke="#2B1D0E" stroke-width="3"/><path d="M130 160l14-28" stroke="#A8714A" stroke-width="12" stroke-linecap="round"/><path d="M134 118h28l-4 24h-20z" fill="#C1683C" stroke="#2B1D0E" stroke-width="3.5" stroke-linejoin="round"/><path class="steam" d="M142 110c-5-7 5-10 0-17M152 110c-5-7 5-10 0-17" fill="none" stroke="#5C4632" stroke-width="2.5" stroke-linecap="round"/></svg><b>Chief Cha Officer</b><small>Support</small></span>
+            <span class="kid-face kid-back"><b>Chief Cha Officer</b><span>Keeps the kettle on and answers your call at 9 PM, even in wedding season.</span><em>Job: keeping your site running after launch.</em></span>
+          </button></li>
+      </ul>
     </div>
   </section>
 
   <!-- ================= LAST SEATS (honest scarcity) ================= -->
   <!-- Set the real numbers in SEATS (script). The countdown uses the real calendar. -->
-  <section class="sec seats" id="seats" aria-labelledby="t-seats">
+  <section class="sec seats" id="seats" aria-labelledby="t-seats" data-stop="Paltan">
     <div class="wrap seats-grid">
       <div>
         <h2 id="t-seats"><span data-city-text="busShout">“Ar ekjon! Ar ekjon!”</span></h2>
@@ -1401,7 +1485,8 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
         <details><summary>Are you really good kids?</summary><p>Yes. Ask our mom. She’s biased, but she’s not wrong.</p></details>
         <details><summary>Do you only make websites?</summary><p>No. We also run Facebook and Google ads, set up Google and SEO, build online shops and apps, and shape your brand. The website is where all that noise lands.</p></details>
         <details><summary>Can you make it like Amazon, for the price of lunch, by tomorrow?</summary><p>We love the energy, but Amazon took thirty years. Let’s start with what you need, then pick the pack that fits.</p></details>
-        <details><summary>Why only a few projects a month?</summary><p>A small batch gets the full team. When the seats are gone, the next batch starts on the 1st. No fake timers: the countdown is the real calendar.</p></details>
+        <details><summary>How does it work?</summary><p>A free call over tea. Then a clickable design you can change before we build. Then we build and test it on real phones. Then you go live, and ads and Google bring the crowd.</p></details>
+        <details><summary>Why only a few projects a month?</summary><p>A small batch gets the full team. When the seats are gone, the next batch starts on the 1st. The countdown is the real calendar, and we update the seat count by hand when a shop signs up.</p></details>
         <details><summary>You’re in Dhaka and I’m in London. How does that work?</summary><p>Calls in your working hours, updates on WhatsApp or email, and invoices in your currency. The distance mostly shows up on the invoice, in your favour.</p></details>
         <details><summary>How do I pay?</summary><p>bKash, Nagad or bank transfer in Bangladesh. Card or bank transfer everywhere else.</p></details>
         <details><summary>What if I don’t like the design?</summary><p>You click through it before we build anything, and we change it until you’re happy to show it to your family.</p></details>
@@ -1410,7 +1495,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
   </section>
 
   <!-- ================= ORDER: one step ================= -->
-  <section class="sec order" id="order" aria-labelledby="t-order">
+  <section class="sec order" id="order" aria-labelledby="t-order" data-stop="Gulistan, last stop">
     <div class="wrap">
       <div class="sec-head"><div><h2 id="t-order">Fill in the blanks. We’ll do the shouting.</h2></div><p>One minute. A fixed price and a plan within a day, on WhatsApp or email. No payment now.</p></div>
       <div class="order-grid">
@@ -1423,7 +1508,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
               <div class="pills" id="needs">
                 <label><input type="checkbox" name="need" value="Website"><span>Website</span></label>
                 <label><input type="checkbox" name="need" value="Online shop"><span>Online shop</span></label>
-                <label><input type="checkbox" name="need" value="Social page to website"><span>Page → website</span></label>
+                <label><input type="checkbox" name="need" value="Social page to website"><span>Facebook page to website</span></label>
                 <label><input type="checkbox" name="need" value="Mobile app"><span>Mobile app</span></label>
                 <label><input type="checkbox" name="need" value="Ads & Google"><span>Ads &amp; Google</span></label>
                 <label><input type="checkbox" name="need" value="Free website check-up" id="needCheck"><span>Free check-up</span></label>
@@ -1448,7 +1533,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
             <p class="ml-sign">Thanks, bye!</p>
             <div class="submit-row"><button class="btn btn--green" type="submit" id="send">Make some noise <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="small">No payment until you say yes. Mom’s promise.</span></div>
           </div>
-          <div class="done-card" id="doneCard" hidden><span class="stamp">NOISE INCOMING</span><h3 id="doneTitle">Your plan is brewing.</h3><p>Now go drink your cha. We’ll call you within one working day.</p><p class="small">This is a preview, so nothing was sent yet.</p></div>
+          <div class="done-card" id="doneCard" hidden><span class="stamp">NOISE INCOMING</span><h3 id="doneTitle">Your plan is brewing.</h3><p>Now go drink your cha. Want it faster? Send it to us on WhatsApp in one tap.</p><a class="btn wa" id="doneWa" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20I%20run%20a%20shop%20and%20want%20a%20free%20quote." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa-ico"/></svg>Send it on WhatsApp</a><p class="small">This page is a preview, so the form itself sent nothing yet.</p></div>
           <p class="sr" role="status" aria-live="polite" id="live"></p>
         </form>
         <div class="side">
@@ -1475,14 +1560,15 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
   </div>
   <p class="fine">© 2026 Click &amp; Grow · Made in Dhaka with too much tea.</p>
 </div></footer>
-<div class="mbar" role="region" aria-label="Quick actions"><a class="btn wa" href="https://wa.me/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa-ico"/></svg>WhatsApp</a><a class="btn btn--green" href="#order">Free quote</a></div>
+<div class="rtill" id="rtill" aria-live="off" hidden><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 24v-10q0-10 12-10h10q10 0 10 10v10z" fill="#0F7A63" stroke="#2B1D0E" stroke-width="2.5"/><circle cx="11" cy="24" r="3.5" fill="#2B1D0E"/><circle cx="29" cy="24" r="3.5" fill="#2B1D0E"/><path d="M4 9h32" stroke="#FFD23F" stroke-width="2.5"/></svg><span><small id="rtStop">Mirpur 10</small><b>Rahman sold ৳<span id="rtAmt">0</span></b></span></div>
+<div class="mbar" role="region" aria-label="Quick actions"><a class="btn wa" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20I%20run%20a%20shop%20and%20want%20a%20free%20quote." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa-ico"/></svg>WhatsApp</a><a class="btn btn--green" href="#order">Free quote</a></div>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.17/dist/motion.js"></script>
 <script>
 (() => {
   document.documentElement.lang = 'en';
   /* ===== Honest scarcity: set real numbers each month ===== */
-  const SEATS = { total: 6, taken: 4 };
+  const SEATS = { total: 6, taken: 4 }; // EDIT BY HAND: update "taken" whenever a shop signs up, so the count stays true
 
   /* ===== One page, four cities ===== */
   const CITY = {
@@ -1600,8 +1686,8 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
     e.preventDefault();
     const biz = $('#f-biz'), name = $('#f-name'), ct = $('#f-contact'), v = ct.value.trim().replace(/[\s-]/g, '');
     const errs = [
-      [biz, '#e-biz', biz.value.trim() ? '' : 'What’s the shop called? Even “Bhai’s shop” works.'],
       [name, '#e-name', name.value.trim() ? '' : 'What should we call you?'],
+      [biz, '#e-biz', biz.value.trim() ? '' : 'What’s the shop called? Even “Bhai’s shop” works.'],
       [$('#needs input'), '#e-need', $$('#needs input:checked').length ? '' : 'Pick at least one. “Not sure yet” counts.'],
       [ct, '#e-contact', (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ct.value.trim()) || /^\+?\d{8,15}$/.test(v)) ? '' : 'Add a WhatsApp number or an email we can reply to.']
     ];
@@ -1611,7 +1697,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
     const btn = $('#send'); btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
     setTimeout(() => {
       $('#formBody').hidden = true; $('#doneCard').hidden = false;
-      $('#doneTitle').textContent = `Thanks, ${name.value.trim().split(' ')[0]}! ${biz.value.trim()} is first in our queue.`;
+      $('#doneTitle').textContent = `Thanks, ${name.value.trim().split(' ')[0]}! ${biz.value.trim()} is on our list.`; const wa = $('#doneWa'); if (wa) wa.href = 'https://wa.me/8801732508485?text=' + encodeURIComponent(`Hi Click & Grow! I'm ${name.value.trim()} from ${biz.value.trim()}. I need: ${$('#tNeed').textContent}. Budget: ${$('#tBudget').textContent}. When: ${$('#tWhen').textContent}.`);
       live.textContent = 'Quote requested. This is a preview, so nothing was sent yet.';
       if (canAnim) { M.animate('.stamp', { scale: [1.7, 1], opacity: [0, 1], rotate: [-22, -6] }, { type: 'spring', bounce: .45, duration: .6 }); M.animate('#doneCard h3, #doneCard p', { opacity: [0, 1], y: [10, 0] }, { duration: .4, delay: M.stagger(.08, { startDelay: .25 }) }); M.animate('#board', { scale: [1, 1.1, 1] }, { type: 'spring', bounce: .5, duration: .6 }); }
     }, 700);
@@ -1630,7 +1716,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
   const clamp = v => Math.max(0, Math.min(1, v)), eOut = t => 1 - Math.pow(1 - t, 3), eIn = t => t * t * t;
   /* one rAF-throttled scroll listener drives every scroll-linked scene (Motion's scroll() stuck on native ScrollTimeline here) */
   const scenes = [];
-  const onScrollScene = (el, progressOf, paint) => scenes.push({ el, progressOf, paint });
+  const onScrollScene = (el, progressOf, paint) => { if (el) scenes.push({ el, progressOf, paint }); };
   let ticking = false;
   const run = () => { const vh = innerHeight; scenes.forEach(sc => { const r = sc.el.getBoundingClientRect(); sc.paint(clamp(sc.progressOf(r, vh))); }); ticking = false; };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
@@ -2025,7 +2111,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
     const seen = { cta: true, order: false, foot: false };
     const sync = () => { const on = !seen.cta && cta.getBoundingClientRect().bottom < 0 && !seen.order && !seen.foot; bar.classList.toggle('show', on); bar.toggleAttribute('inert', !on); };
     const watch = (el, k, th = 0) => el && new IntersectionObserver(es => { seen[k] = es[es.length - 1].isIntersecting; sync(); }, { threshold: th }).observe(el);
-    watch(cta, 'cta'); watch(document.getElementById('order'), 'order', .2); watch(document.querySelector('footer'), 'foot'); sync();
+    watch(cta, 'cta'); watch(document.getElementById('order'), 'order', .2); watch(document.querySelector('.brandfoot'), 'foot'); sync();
   } else if (bar) bar.classList.add('show');
   /* the check-up link pre-ticks the check-up box on the form */
   document.querySelectorAll('[data-checkup]').forEach(a => a.addEventListener('click', () => { const c = document.getElementById('needCheck'); if (c) c.checked = true; }));
@@ -2055,7 +2141,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
   const words = $$('.slam .sl'), stks = $$('#collage .stk');
   if (!reduce) {
     words.forEach((w, i) => A(w, [{ opacity: 0, transform: `scale(1.9) rotate(${rnd(-10, 10)}deg)` }, { opacity: 1, transform: 'scale(1) rotate(0deg)' }], { duration: 520, delay: 80 + i * 110, easing: SPRING }));
-    const cut = $('.sl-cut'); A(cut, [{ textShadow: '0 0 0 #EE4266' }, { textShadow: '5px 5px 0 #EE4266' }], { duration: 260, delay: 80 + 2 * 110 + 380 });
+    const cut = $('.sl-cut'); A(cut, [{ textShadow: '0 0 0 #EE4266' }, { textShadow: '3px 3px 0 #EE4266' }], { duration: 260, delay: 80 + 2 * 110 + 380 });
     const order = ['st-face', 'st-phone', 'st-parcel', 'st-chai', 'st-bubble', 'st-tag', 'st-burst', 'st-mega'];
     stks.sort((a, b) => order.findIndex(c => a.classList.contains(c)) - order.findIndex(c => b.classList.contains(c)));
     const gaps = [520, 700, 820, 930, 1180, 1300, 1420, 1520];
@@ -2101,7 +2187,7 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
     const next = () => { i = (i + 1) % LIST.length; const names = Object.keys(FX).filter(n => n !== last); const fx = names[Math.floor(Math.random() * names.length)]; last = fx; FX[fx](LIST[i]); document.dispatchEvent(new CustomEvent('hzword', { detail: i })); };
     const run = () => { clearInterval(timer); if (!reduce && visible && !hover && !document.hidden) timer = setInterval(next, 3400); };
     new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(sw);
-    const h1 = $('.hz-swap'); h1.addEventListener('pointerenter', () => { hover = true; run(); }); h1.addEventListener('pointerleave', () => { hover = false; run(); });
+    const h1 = $('.hz h1'); h1.addEventListener('pointerenter', () => { hover = true; run(); }); h1.addEventListener('pointerleave', () => { hover = false; run(); });
     document.addEventListener('visibilitychange', run);
     setTimeout(run, reduce ? 0 : 1600);
   }
@@ -2310,5 +2396,91 @@ figure.stk{padding:8px;background:#fff;border-radius:22px;box-shadow:6px 6px 0 v
     if (sel === '.p-cup') loop = A(el.querySelector('.steam'), [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 1100, iterations: 3, easing: 'ease-out', fill: 'none' });
     if (sel === '.p-six') loop = A(el.lastElementChild, [{ transform: 'translate(330px,402px) rotate(10deg) scale(.6)' }, { transform: 'translate(330px,402px) rotate(10deg) scale(1.15)' }, { transform: 'translate(330px,402px) rotate(10deg) scale(1)' }], { duration: 420, easing: SPRING, fill: 'none' });
   });
+})();
+</script>
+<script>
+(() => {
+  /* ===== RAHMAN'S RIDE: stop signs, the running till, and Roast my site ===== */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const OUT = 'cubic-bezier(0.23, 1, 0.32, 1)', SPRING = 'cubic-bezier(.34,1.56,.64,1)';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const A = (el, kf, o = {}) => (el && !reduce) ? el.animate(kf, Object.assign({ fill: 'both', easing: OUT }, o)) : null;
+  const money = v => v.toLocaleString('en-US');
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* --- every section is a stop on the way to Gulistan; each one rings up a sale --- */
+  const rt = $('#rtill'), rtAmt = $('#rtAmt'), rtStop = $('#rtStop'), heroTill = $('#tillAmt');
+  const AMTS = [1200, 2400, 900, 1500, 3200, 1350, 2100, 1800, 2600];
+  let total = 0, started = false;
+  const roll = (from, to) => { if (reduce) { rtAmt.textContent = money(to); return; } const t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 600); rtAmt.textContent = money(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  $$('[data-stop]').forEach((sec, k) => {
+    const name = sec.dataset.stop, amt = AMTS[k % AMTS.length];
+    const s = document.createElement('span'); s.className = 'stop'; s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = `<i>STOP</i>${esc(name)}`;
+    sec.prepend(s);
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; io.disconnect();
+      if (!started) { started = true; total = parseInt((heroTill && heroTill.textContent || '0').replace(/\D/g, ''), 10) || 0; }
+      const from = total; total += amt; roll(from, total); rtStop.textContent = name.startsWith('Gulistan') ? 'Last stop: Gulistan' : 'Stop: ' + name;
+      const plus = document.createElement('em'); plus.textContent = `+৳${money(amt)}`; s.appendChild(plus);
+      A(s, [{ transform: 'rotate(3deg) scale(1)' }, { transform: 'rotate(-2deg) scale(1.14)' }, { transform: 'rotate(3deg) scale(1)' }], { duration: 420, easing: SPRING, fill: 'none' });
+      if (rt && !rt.classList.contains('off') && !reduce) {
+        const r = rt.getBoundingClientRect(), f = document.createElement('span'); f.className = 'rt-plus'; f.textContent = `+৳${money(amt)}`; document.body.appendChild(f);
+        f.style.left = (r.left + 12) + 'px'; f.style.top = (r.bottom + 4) + 'px';
+        const an = f.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)', offset: .2 }, { opacity: 0, transform: 'translateY(-16px)' }], { duration: 1100, easing: 'ease-out' }); an.onfinish = () => f.remove();
+        A(rt, [{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out', fill: 'none' });
+      }
+    }), { threshold: .3 });
+    io.observe(sec);
+  });
+  // the till appears once the hero (where Rahman's first till lives) scrolls away, and steps aside for the form
+  if (rt) {
+    rt.hidden = false; rt.classList.add('off');
+    let heroOn = true, formOn = false;
+    const sync = () => rt.classList.toggle('off', heroOn || formOn);
+    new IntersectionObserver(es => { heroOn = es[0].isIntersecting; sync(); }).observe($('.hz'));
+    const form = $('#quote'); if (form) new IntersectionObserver(es => { formOn = es[0].isIntersecting; sync(); }, { threshold: .15 }).observe(form);
+  }
+
+  /* --- Roast my site: a joke roast from the link alone, then the real free check-up --- */
+  const rf = $('#roastForm'), card = $('#roastCard'), input = $('#roastUrl'), err = $('#roastErr');
+  if (!rf) return;
+  const POOL = {
+    facebook: ['A Facebook page is a shop with no counter. Every customer has to message “price koto?” before buying.', 'Your best post is a Friday greeting from 2022. Bold strategy.'],
+    instagram: ['Instagram is lovely for photos. Less lovely for taking orders at 2 AM.', 'Your bio says “DM for price”. Your customer said “no thanks”.'],
+    freeplan: ['Free-plan address spotted. Customers trust yourshop.com more than yourshop.blogspot.com.', 'Your web address is longer than the Mirpur 10 queue.'],
+    http: ['No padlock. Chrome is literally warning your customers about you.'],
+    generic: ['If you don’t show up for “near me”, your neighbour is eating your lunch.', 'Photos taken at night under one tube light. Classic.', 'No WhatsApp button? Customers won’t write you a letter.', 'The “Contact us” page probably says “Coming soon”. Since 2019.', 'Your menu is a blurry photo of a laminated menu.', 'It loads slower than a CNG fare negotiation.']
+  };
+  const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const CHILI = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7c3-1 6 0 8 3s2 8-2 11c-5 2-10-1-11-5 3 1 5 0 6-3S6 10 7 7z" fill="${on ? '#EE4266' : '#F3E3B8'}" stroke="#2B1D0E" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 7c0-2 1-3 3-4" fill="none" stroke="#0F7A63" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+  function roast(raw) {
+    const url = raw.trim().replace(/\s+/g, '');
+    if (!url) { err.textContent = 'Paste a link first. Even facebook.com/yourshop works.'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+    if (!/\./.test(url) || url.length < 5) { err.textContent = 'That doesn’t look like a link yet. Try facebook.com/yourshop.'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+    err.textContent = ''; input.setAttribute('aria-invalid', 'false');
+    const low = url.toLowerCase(), h = hash(low), lines = [];
+    if (/facebook\.com|fb\.com|fb\.me/.test(low)) lines.push(...POOL.facebook);
+    else if (/instagram\.com/.test(low)) lines.push(...POOL.instagram);
+    else if (/blogspot|wordpress\.com|wixsite|weebly|github\.io|business\.site|webnode/.test(low)) lines.push(...POOL.freeplan);
+    if (/^http:\/\//.test(low)) lines.unshift(POOL.http[0]);
+    const specific = lines.length > 0, g = POOL.generic.slice(); let k = h;
+    while (lines.length < 3) { const i = k % g.length; lines.push(g.splice(i, 1)[0]); k = Math.floor(k / 7) + 3; }
+    const shown = lines.slice(0, 3), n = Math.min(5, 3 + (specific ? 1 : 0) + (h % 2));
+    const wa = 'https://wa.me/8801732508485?text=' + encodeURIComponent(`Hi Click & Grow! Please do a free check-up of ${url}`);
+    card.innerHTML = `<span class="rc-stamp">ROASTED</span><p class="rc-url">${esc(url)}</p>
+      <div class="rc-heat">${[0, 1, 2, 3, 4].map(i => CHILI(i < n)).join('')}<b>${n} out of 5 chillies</b></div>
+      <ol class="rc-lines">${shown.map(l => `<li>${esc(l)}</li>`).join('')}</ol>
+      <div class="rc-acts"><a class="btn wa" href="${wa}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa-ico"/></svg>Get the real free check-up</a><button type="button" class="linkish" id="roastToQuote">Or add it to my quote</button></div>
+      <p class="rc-note">A joke roast from the link alone, not a real scan. The free check-up is the real one.</p>`;
+    $('#roastToQuote').addEventListener('click', () => { const note = $('#f-note'), chk = $('#needCheck'); if (note) note.value = url; if (chk) { chk.checked = true; chk.dispatchEvent(new Event('change', { bubbles: true })); } $('#order').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => $('#f-name') && $('#f-name').focus({ preventScroll: true }), reduce ? 0 : 700); });
+    // the card slams down, the stamp lands with it, chillies pop in, the lines follow
+    A(card, [{ transform: 'rotate(-6deg) scale(1.08)', opacity: .4 }, { transform: 'rotate(-1deg) scale(1)', opacity: 1 }], { duration: 480, easing: SPRING, fill: 'none' });
+    A($('.rc-stamp', card), [{ opacity: 0, transform: 'rotate(-14deg) scale(1.8)' }, { opacity: 1, transform: 'rotate(8deg) scale(1)' }], { duration: 420, delay: 220, easing: SPRING });
+    $$('.rc-heat svg', card).forEach((c, i) => A(c, [{ opacity: 0, transform: 'scale(.5) rotate(-30deg)' }, { opacity: 1, transform: 'scale(1) rotate(0deg)' }], { duration: 360, delay: 300 + [0, 70, 130, 180, 220][i], easing: SPRING }));
+    $$('.rc-lines li', card).forEach((li, i) => A(li, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 420, delay: 480 + [0, 110, 200][i] }));
+  }
+  rf.addEventListener('submit', e => { e.preventDefault(); roast(input.value); });
+  $$('[data-roast]').forEach(b => b.addEventListener('click', () => { input.value = b.dataset.roast; roast(input.value); }));
 })();
 </script>
