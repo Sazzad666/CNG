@@ -1,8 +1,8 @@
 'use strict';
-const crypto = require('crypto');
 const express = require('express');
 const config = require('../config');
 const { validateLead, TYPES } = require('./validate');
+const { ipHash } = require('../lib/ip-hash');
 const store = require('./store');
 const { sendLeadAlert } = require('./notify');
 
@@ -22,7 +22,6 @@ function limited(ip) {
 // Submissions being saved right now, keyed on phone|type. The app runs as one process, so this
 // closes the gap between "is there a recent duplicate?" and the insert when a double-click sends two at once.
 const inFlight = new Set();
-const ipHash = (ip) => crypto.createHash('sha256').update(config.sessionSecret + '|' + (ip || '')).digest('hex');
 const wantsJson = (req) => req.is('application/json') || (req.get('accept') || '').includes('application/json');
 
 const THANKS = {

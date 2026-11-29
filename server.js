@@ -57,6 +57,7 @@ app.get('/healthz', health);
 
 const mount = (mod) => { try { app.use(require(mod)); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND' || !e.message.includes(mod.replace('./', ''))) throw e; } };
 mount('./src/leads/routes');
+mount('./src/events/routes');
 mount('./src/admin/routes');
 mount('./src/pages/routes');
 

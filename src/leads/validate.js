@@ -147,4 +147,4 @@ function validateLead(type, body) {
   };
 }
 
-module.exports = { normalizeBdPhone, normalizePhone, CITY_CURRENCY, validateLead, TYPES, MSG };
+module.exports = { normalizeBdPhone, normalizePhone, CITY_CURRENCY, validateLead, TYPES, MSG, CTAS };
