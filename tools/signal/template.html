@@ -1,0 +1,209 @@
+<title>Click &amp; Grow: Stuck? Send the signal. We save you.</title>
+<meta name="description" content="Click & Grow builds websites, online shops and ads for small shops everywhere. Stuck? Send the signal and our squad flies in. Based in Dhaka. Free quote, no payment until you say yes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Bangers&display=swap">
+<style>
+/* =====================================================================
+   CLICK & GROW: SEND THE SIGNAL
+   The page is a comic book. A shop owner on a rooftop flips a big red switch, the
+   Cursor Signal (our sunflower-cursor logo) lights the clouds, and the squad lands.
+   Archivo for everything (headings heavy and condensed), Bangers for sound-effect
+   stickers only. Finished frames are the default; motion only plays scenes into them.
+   ===================================================================== */
+:root{
+  --sun:#FFD23F; --pink:#EE4266; --mint:#3BCEAC; --night:#101A4A; --ink:#14110F; --paper:#FFF8E7;
+  --ink-2:#4A4038; --line:#E9DDBF; --white:#FFFFFF;
+  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sfx:"Bangers","Archivo",system-ui,sans-serif;
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --head:66px; --b:3px; --shadow:5px 5px 0 var(--ink);
+  color-scheme:light; scrollbar-color:var(--ink) var(--paper);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(var(--head) + 16px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;caret-color:var(--pink)}
+::selection{background:var(--sun);color:var(--ink)}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:900;font-stretch:68%;line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+main{overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;user-select:none}
+/* sections shared by later chapters; an empty shell takes no room */
+.sec{padding-block:clamp(56px,8vw,104px)}
+.sec:empty{padding:0}
+.sec-h{display:grid;gap:12px;margin-bottom:clamp(24px,4vw,44px);max-width:820px}
+.sec-h h2{font-size:clamp(42px,6.4vw,88px);text-transform:uppercase}
+.sec-h p{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:36em}
+/* comic bits */
+.caption{display:inline-block;background:var(--sun);border:var(--b) solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px 10px 5px;font:800 13px/1.2 var(--body);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-1.5deg)}
+.sfx-t{font-family:var(--sfx);letter-spacing:.02em;paint-order:stroke;stroke:var(--ink);stroke-width:3px;stroke-linejoin:round}
+.dots{background-image:radial-gradient(circle,var(--dot,rgba(20,17,15,.16)) 1.4px,transparent 1.9px);background-size:10px 10px}
+
+/* buttons: ink outline, hard comic shadow */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 22px;border-radius:10px;border:var(--b) solid var(--ink);background:var(--white);color:var(--ink);box-shadow:4px 4px 0 var(--ink);font:800 17px/1 var(--body);font-stretch:92%;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out),background-color 160ms}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}.btn--sun:hover{background:#FFDB5C}}
+.btn--sun{background:var(--sun)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn .wa{color:#1E9E62}
+
+/* ===================================================================== HEADER */
+.head{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:var(--b) solid var(--ink)}
+.head .wrap{height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--body);white-space:nowrap;min-height:44px}
+.logo svg{width:40px;height:40px;flex:none}
+.logo .amp{color:var(--pink)}
+.head nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.head nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-weight:700;font-stretch:90%;text-decoration:none;border-radius:8px}
+@media (hover:hover) and (pointer:fine){.head nav a:hover{background:var(--sun)}}
+.head .btn{min-height:44px;padding:0 16px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+@media (max-width:900px){.head nav,.head .btn{display:none}}
+
+/* ===================================================================== HERO */
+.hero{position:relative;overflow:hidden;padding-block:clamp(18px,3vw,44px) clamp(40px,5vw,72px);isolation:isolate}
+/* comic page texture: action lines from the panel and a corner of halftone */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 0deg at 72% 46%,rgba(20,17,15,.055) 0deg 1.6deg,transparent 1.6deg 7deg);-webkit-mask-image:radial-gradient(ellipse 70% 80% at 72% 46%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 72% 46%,#000 30%,transparent 75%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;--dot:rgba(238,66,102,.32);background-image:radial-gradient(circle,var(--dot) 1.7px,transparent 2.2px);background-size:12px 12px;-webkit-mask-image:radial-gradient(ellipse 46% 60% at 0% 100%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 46% 60% at 0% 100%,#000 10%,transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);grid-template-areas:"top scene" "bottom scene";column-gap:clamp(24px,4vw,56px);row-gap:22px;align-items:center}
+.hero-top{grid-area:top;align-self:end;display:grid;gap:18px;justify-items:start}
+.hero h1{font-size:clamp(46px,6.3vw,98px);text-transform:uppercase;text-wrap:initial}
+.hero h1 span{display:block}
+.hero h1 .l3{color:var(--pink);text-shadow:3px 3px 0 var(--ink)}
+.hero-bottom{grid-area:bottom;align-self:start;display:grid;gap:18px}
+.lede{font-size:clamp(17px,1.45vw,20px);line-height:1.5;color:var(--ink-2);max-width:31em;text-wrap:pretty}
+.lede b{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:14px}
+.note{font:600 14px/1.4 var(--body);color:var(--ink-2)}
+.note b{color:var(--ink)}
+.scene{grid-area:scene;position:relative;margin:0;border:4px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--ink);background:var(--night);overflow:hidden;align-self:center}
+.scene svg{display:block;width:100%;height:auto}
+.scene .bt{font:800 23px/1 var(--body);font-stretch:80%;fill:var(--ink)}
+.scene .badge{font:900 7.5px/1 var(--body);fill:var(--white)}
+.scene .on{font:900 15px/1 var(--body);font-stretch:85%;letter-spacing:.06em;fill:var(--ink)}
+.scene .hero-fig,.scene .owner{overflow:visible}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "scene" "bottom";row-gap:18px}
+  .hero-top{gap:12px}
+  .hero h1{font-size:clamp(40px,12.4vw,80px)}
+  .scene{box-shadow:5px 5px 0 var(--ink);border-width:3px;margin-right:5px}
+  .acts .btn{flex:1 1 auto;padding:0 14px;font-size:16px}
+}
+
+/* ===================================================================== FOOTER */
+.foot{background:var(--night);color:var(--paper);padding-block:44px 48px;border-top:var(--b) solid var(--ink)}
+.foot .wrap{display:grid;gap:22px}
+.foot .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.foot .logo{color:var(--paper)}
+.foot .say{font:900 clamp(26px,3.4vw,40px)/1 var(--body);font-stretch:68%;text-transform:uppercase;max-width:20em}
+.foot .say em{font-style:normal;color:var(--sun)}
+.foot .row{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;border-top:2px dashed rgba(255,248,231,.35);padding-top:16px}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.foot nav a,.foot .wa-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:none}
+.foot .wa-link svg{width:20px;height:20px;color:var(--mint)}
+@media (hover:hover) and (pointer:fine){.foot nav a:hover,.foot .wa-link:hover{color:var(--sun)}}
+.foot .credits{font-size:14px;color:rgba(255,248,231,.78)}
+.foot .credits b{color:var(--paper)}
+
+/* ===================================================================== PHONE BAR */
+.pbar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:var(--b) solid var(--ink);transform:translateY(115%);visibility:hidden;transition:transform 280ms var(--ease-out),visibility 0s linear 280ms}
+.pbar.show{transform:translateY(0);visibility:visible;transition:transform 280ms var(--ease-out),visibility 0s}
+.pbar .btn{flex:1;min-height:50px;padding:0 10px;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
+@media (max-width:900px){.pbar{display:flex}.foot{padding-bottom:110px}}
+
+/* ===================================================================== REDUCED MOTION: every scene sits in its final frame */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>%%SYMBOLS%%</defs></svg>
+%%CZ%%
+
+<!-- ===== HEADER ===== -->
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Click and Grow, back to the top">%%LOGO%%<span>Click<span class="amp">&amp;</span>Grow</span></a>
+    <nav aria-label="Main"><ul><li><a href="#villains">Villains</a></li><li><a href="#squad">The squad</a></li><li><a href="#hire">Hire a hero</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+    <a class="btn btn--sun" href="#signal">Send the signal</a>
+  </div>
+</header>
+
+<main>
+  <!-- ===== HERO: the rooftop, the signal, SAVED! (Task 2 plays the sequence into this final frame) ===== -->
+  <section class="hero" id="top" data-state="saved" aria-labelledby="t-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-top">
+        <p class="caption">Meanwhile, on a rooftop near you...</p>
+        <h1 id="t-hero"><span class="l1">Stuck?</span> <span class="l2">Send the signal.</span> <span class="l3">We save you.</span></h1>
+      </div>
+      <div class="scene" role="img" aria-label="%%SCENE_LABEL%%">%%HERO_SCENE%%</div>
+      <div class="hero-bottom">
+        <p class="lede">Website stuck at 12%? Customers asking “price??” all day? Flip the switch. Our squad builds <b>websites, online shops and ads</b> for small shops everywhere. Based in Dhaka.</p>
+        <div class="acts">
+          <a class="btn btn--sun" href="#signal">Send the signal %%ARROW%%</a>
+          <a class="btn" href="%%WA%%" target="_blank" rel="noopener"><span class="wa">%%WA_ICO%%</span>Call the hotline</a>
+        </div>
+        <p class="note"><b>Free quote.</b> No payment until you say yes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VILLAINS: wanted posters (Task 3) ===== -->
+  <section class="sec villains" id="villains"></section>
+
+  <!-- ===== THE SQUAD: five heroes, one per service (Task 4) ===== -->
+  <section class="sec squad" id="squad"></section>
+
+  <!-- ===== ORIGIN STORY: the cousin comic (Task 4) ===== -->
+  <section class="sec origin" id="origin"></section>
+
+  <!-- ===== HIRE A HERO: plans and the utility belt (Task 5) ===== -->
+  <section class="sec hire" id="hire"></section>
+
+  <!-- ===== FAQ: questions from worried citizens (Task 5) ===== -->
+  <section class="sec faq" id="faq"></section>
+
+  <!-- ===== SEND THE SIGNAL: the form (Task 6) ===== -->
+  <section class="sec signal-form" id="signal"></section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#top" aria-label="Click and Grow, back to the top">%%LOGO%%<span>Click<span class="amp">&amp;</span>Grow</span></a>
+      <p class="say">Stuck? <em>Send the signal.</em></p>
+    </div>
+    <div class="row">
+      <p>Based in Dhaka. Saving small shops worldwide.</p>
+      <a class="wa-link" href="%%WA%%" target="_blank" rel="noopener">%%WA_ICO%%WhatsApp: +880 1732-508485</a>
+      <nav aria-label="Footer"><a href="#villains">Villains</a><a href="#squad">The squad</a><a href="#hire">Hire a hero</a><a href="#faq">FAQ</a></nav>
+    </div>
+    <p class="credits"><b>No cousins were harmed. Dr. Almost-Done remains at large.</b> © 2026 Click &amp; Grow.</p>
+  </div>
+</footer>
+
+<!-- ===== PHONE BAR: appears once the hero buttons scroll away, hides over the form ===== -->
+<div class="pbar" role="region" aria-label="Quick actions" inert><a class="btn" href="%%WA%%" target="_blank" rel="noopener"><span class="wa">%%WA_ICO%%</span>Hotline</a><a class="btn btn--sun" href="#signal">Send the signal</a></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+
+  /* ===== PHONE BAR: hidden while the hero's own buttons are on screen, over the form, and over the footer ===== */
+  const bar = $('.pbar'), acts = $('#top .acts'), form = $('#signal'), foot = $('.foot');
+  if (bar && acts && 'IntersectionObserver' in window) {
+    const seen = { acts: true, form: false, foot: false };
+    const sync = () => { const on = !seen.acts && !seen.form && !seen.foot; bar.classList.toggle('show', on); bar.toggleAttribute('inert', !on); };
+    const watch = (el, key, opts) => { if (el) new IntersectionObserver(es => { seen[key] = es[es.length - 1].isIntersecting; sync(); }, opts).observe(el); };
+    watch(acts, 'acts', { threshold: 0 });
+    watch(form, 'form', { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+    watch(foot, 'foot', { threshold: 0 });
+    sync();
+  }
+})();
+</script>
