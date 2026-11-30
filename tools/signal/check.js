@@ -3,6 +3,8 @@
 //   d = 1440x900, m = 390x844, s = 360x780; rm = prefers-reduced-motion: reduce;
 //   shot= saves a full-page screenshot of the page as loaded (before the scroll checks).
 // Prints JSON {viewport, errors, overflow, height, screens, failed, ...} and exits 1 on any failed assertion.
+// Without rm it also times the hero sequence on three fresh visits (one play, Replay mashed at 1.5 s and 2.0 s,
+// and a load with the hero off screen), about 20 s more; with rm the hero must be "saved" at once with nothing running.
 // The page file has no doctype/head on purpose (the publishing host wraps it), so it is served
 // through route interception with the same wrapper, never via file://.
 const { chromium } = require('playwright');
@@ -80,6 +82,7 @@ const out = { viewport: which + (rm ? '-rm' : '') };
       bar: !!document.querySelector('.pbar'),
       barLinks: [...document.querySelectorAll('.pbar a')].map(a => [norm(a.textContent), a.getAttribute('href')]),
       running: document.getAnimations().filter(a => a.playState === 'running').length,
+      replay: (() => { const b = hero && hero.querySelector('button.replay'); if (!b) return null; const r = b.getBoundingClientRect(); const cs = getComputedStyle(b); return { w: r.width, h: r.height, shown: !b.hidden && cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0, text: norm(b.textContent) }; })(),
       bangersOnly: [...document.querySelectorAll('body *')].filter(el => /Bangers/.test(getComputedStyle(el).fontFamily) && el.closest('.sfx, .sfx-saved') === null && !el.closest('svg')).length,
     };
   }, { SECTIONS, NAV });
@@ -116,6 +119,21 @@ const out = { viewport: which + (rm ? '-rm' : '') };
     ok(info.scene && info.scene.top < info.innerHeight - info.scene.h / 2, 'at least half of the hero scene is in the first phone screen');
   }
   if (rm) ok(info.running === 0, `reduced motion: zero running animations (found ${info.running})`);
+  // the hero's state is read at runtime (dataset.state), not only from the markup
+  out.heroState = info.heroState;
+  if (rm) {
+    ok(info.heroState === 'saved', `reduced motion: hero state is "saved" at once (got "${info.heroState}")`);
+    ok(!info.replay || !info.replay.shown, 'reduced motion: no Replay button (there is nothing to replay)');
+  } else {
+    ok(['waiting', 'signal', 'swoop', 'saved'].includes(info.heroState), `hero state is one of waiting|signal|swoop|saved (got "${info.heroState}")`);
+    ok(info.replay && info.replay.shown, 'hero has a visible Replay button (button.replay)');
+    ok(info.replay && /^Replay\b/.test(info.replay.text), `Replay button text starts with "Replay" (got ${JSON.stringify(info.replay && info.replay.text)})`);
+    ok(info.replay && info.replay.w >= 44 && info.replay.h >= 44, `Replay tap target at least 44x44 (got ${info.replay && Math.round(info.replay.w)}x${info.replay && Math.round(info.replay.h)})`);
+    if (info.replay) {
+      const focus = await page.evaluate(() => { const b = document.querySelector('#top button.replay'); b.focus(); const cs = getComputedStyle(b); const r = { fv: b.matches(':focus-visible'), style: cs.outlineStyle, width: parseFloat(cs.outlineWidth) }; b.blur(); return r; });
+      ok(focus.fv && focus.style !== 'none' && focus.width >= 2, `Replay shows a visible focus ring (${JSON.stringify(focus)})`);
+    }
+  }
 
   if (shot) { await page.screenshot({ path: shot, fullPage: true }); out.shot = shot; }
 
@@ -144,6 +162,93 @@ const out = { viewport: which + (rm ? '-rm' : '') };
     ok(!overForm.onScreen, 'phone bar hidden over the form (#signal)');
     await page.evaluate(() => { const p = document.getElementById('check-pad'); if (p) p.remove(); scrollTo(0, 0); });
     out.bar = { atTop: atTop.onScreen, past: past.onScreen, overForm: overForm.onScreen };
+  }
+
+  // ---- the hero sequence (fresh visits, timed from load): waiting -> signal -> swoop -> saved
+  if (!rm) {
+    const seq = ['waiting', 'signal', 'swoop', 'saved'];
+    const dedupe = list => list.filter((s, i) => i === 0 || s !== list[i - 1]);
+    // the off-screen variant pushes the hero below the first screen with a spacer, so it starts off screen at load
+    await ctx.route('http://local.test/off', r => r.fulfill({ body: html.replace('<main>', '<main><div id="check-spacer" style="height:300vh"></div>'), contentType: 'text/html; charset=utf-8' }));
+    await ctx.route('http://local.test/', r => r.fulfill({ body: html, contentType: 'text/html; charset=utf-8' }));
+    const visit = async (url = 'http://local.test/') => {
+      const p = await ctx.newPage();
+      p.on('pageerror', e => errors.push(e.message));
+      // log every data-state change on the hero with its time (ms since navigation)
+      await p.addInitScript(() => {
+        window.__states = [];
+        new MutationObserver(ms => ms.forEach(m => { if (m.target.id === 'top') window.__states.push([Math.round(performance.now()), m.target.dataset.state]); }))
+          .observe(document, { subtree: true, attributes: true, attributeFilter: ['data-state'] });
+      });
+      await p.goto(url);
+      const t0 = Date.now();
+      return { p, until: ms => p.waitForTimeout(Math.max(0, t0 + ms - Date.now())), since: () => Date.now() - t0 };
+    };
+    // the frame as it stands vs the static final frame (every hero animation cancelled): landers, signal, SAVED!, bubbles, switch
+    const frame = p => p.evaluate(() => {
+      const hero = document.getElementById('top'), sc = hero.querySelector('.scene').getBoundingClientRect();
+      const ls = [...hero.querySelectorAll('.lander')];
+      const opac = el => { let o = 1; for (let e = el; e && e !== hero; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; };
+      const vis = el => { const r = el.getBoundingClientRect(); const ix = Math.max(0, Math.min(r.right, sc.right) - Math.max(r.left, sc.left)); const iy = Math.max(0, Math.min(r.bottom, sc.bottom) - Math.max(r.top, sc.top)); return r.width > 0 && ix * iy >= .9 * r.width * r.height && opac(el) > .99 && getComputedStyle(el).visibility === 'visible'; };
+      const keys = [...ls, ...hero.querySelectorAll('.signal, .sfx-saved, .bub, .switch')];
+      const box = () => keys.map(el => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(v => Math.round(v)).join(',') + '@' + opac(el).toFixed(2); });
+      const res = { state: hero.dataset.state, landers: ls.length, visible: ls.filter(vis).length, landerAnims: ls.flatMap(l => l.getAnimations({ subtree: true })).filter(a => a.playState === 'running').length, now: box() };
+      hero.getAnimations({ subtree: true }).forEach(a => a.cancel());
+      res.final = box();
+      res.drift = res.now.map((v, i) => v === res.final[i] ? null : `${keys[i].getAttribute('class')}: ${v} vs ${res.final[i]}`).filter(Boolean);
+      return res;
+    });
+
+    // 1) one visit: by 7 s the hero has played every beat in order and sits in the final frame
+    {
+      const v = await visit();
+      await v.until(7000);
+      const states = await v.p.evaluate(() => window.__states);
+      const f = await frame(v.p);
+      out.sequence = { states: states.map(s => s.join(':')), ...f, now: undefined, final: undefined };
+      ok(f.state === 'saved', `7 s after load the hero is "saved" (got "${f.state}")`);
+      ok(JSON.stringify(dedupe(states.map(s => s[1]))) === JSON.stringify(seq), `the hero plays waiting -> signal -> swoop -> saved once (got ${JSON.stringify(dedupe(states.map(s => s[1])))})`);
+      ok(f.landers === 3 && f.visible === 3, `after the sequence exactly three heroes are visible (${f.visible} of ${f.landers})`);
+      ok(f.drift.length === 0, `after the sequence the frame matches the static final frame (${f.drift.join(' | ')})`);
+      await v.p.close();
+    }
+    // 2) mashing Replay at 1.5 s and 2.0 s: it restarts cleanly and still ends saved with exactly three heroes
+    {
+      const v = await visit();
+      await v.until(1500);
+      const tap = () => v.p.click('#top button.replay', { timeout: 1500 }).catch(() => failed.push(`could not click Replay at ${v.since()} ms`));
+      await tap();
+      await v.until(2000);
+      const clickAt = await v.p.evaluate(() => performance.now());
+      await tap();
+      const right = await v.p.evaluate(() => document.getElementById('top').dataset.state);
+      await v.until(9000);
+      const states = await v.p.evaluate(() => window.__states);
+      const after = dedupe(states.filter(s => s[0] >= clickAt - 5).map(s => s[1]));
+      const f = await frame(v.p);
+      out.replay = { states: states.map(s => s.join(':')), ...f, now: undefined, final: undefined };
+      ok(right === 'waiting', `Replay restarts the sequence at "waiting" (got "${right}")`);
+      ok(JSON.stringify(after) === JSON.stringify(seq), `after the second Replay the hero plays waiting -> signal -> swoop -> saved (got ${JSON.stringify(after)})`);
+      ok(f.state === 'saved', `after mashing Replay the hero ends "saved" (got "${f.state}")`);
+      ok(f.landers === 3 && f.visible === 3, `after mashing Replay exactly three heroes are visible (${f.visible} visible of ${f.landers})`);
+      ok(f.landerAnims === 0, `after mashing Replay no hero is still moving (${f.landerAnims} running)`);
+      ok(f.drift.length === 0, `after mashing Replay the frame matches the static final frame (${f.drift.join(' | ')})`);
+      await v.p.close();
+    }
+    // 3) off screen at load: the sequence waits, then plays when the hero scrolls into view
+    {
+      const v = await visit('http://local.test/off');
+      await v.until(2500);
+      const held = await v.p.evaluate(() => { const h = document.getElementById('top'); return { state: h.dataset.state, running: h.getAnimations({ subtree: true }).filter(a => a.playState === 'running').length, states: window.__states.map(s => s[1]) }; });
+      ok(!held.states.includes('signal') && held.running === 0, `off screen at load, the hero sequence waits (states ${JSON.stringify(held.states)}, ${held.running} running)`);
+      const seenAt = await v.p.evaluate(() => { document.getElementById('top').scrollIntoView({ block: 'start', behavior: 'instant' }); return performance.now(); });
+      await v.p.waitForTimeout(6000);
+      const states = await v.p.evaluate(() => window.__states);
+      const after = dedupe(states.filter(s => s[0] >= seenAt - 5).map(s => s[1]));
+      out.offscreen = { held, after };
+      ok(after.includes('signal') && after.includes('swoop') && after[after.length - 1] === 'saved', `scrolled into view, the hero plays and ends saved (got ${JSON.stringify(after)})`);
+      await v.p.close();
+    }
   }
 
   if (errors.length) failed.push(`page errors: ${errors.join(' | ')}`);

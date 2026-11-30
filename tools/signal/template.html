@@ -81,12 +81,19 @@ main{overflow-x:clip}
 .acts{display:flex;flex-wrap:wrap;gap:14px}
 .note{font:600 14px/1.4 var(--body);color:var(--ink-2)}
 .note b{color:var(--ink)}
-.scene{grid-area:scene;position:relative;margin:0;border:4px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--ink);background:var(--night);overflow:hidden;align-self:center}
+.stage{grid-area:scene;position:relative;align-self:center}
+.scene{position:relative;margin:0;border:4px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--ink);background:var(--night);overflow:hidden}
 .scene svg{display:block;width:100%;height:auto}
 .scene .bt{font:800 23px/1 var(--body);font-stretch:80%;fill:var(--ink)}
 .scene .badge{font:900 7.5px/1 var(--body);fill:var(--white)}
 .scene .on{font:900 15px/1 var(--body);font-stretch:85%;letter-spacing:.06em;fill:var(--ink)}
 .scene .hero-fig,.scene .owner{overflow:visible}
+/* Replay: a paper tab pinned in the sky corner of the panel (hidden without JS and with reduced motion) */
+.replay{position:absolute;z-index:2;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px 0 11px;border:var(--b) solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:800 14px/1 var(--body);font-stretch:90%;letter-spacing:.02em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out),background-color 160ms}
+.replay svg{width:18px;height:18px;flex:none}
+.replay:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.replay:focus-visible{outline-color:var(--sun)}
+@media (hover:hover) and (pointer:fine){.replay:hover{background:var(--sun)}}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "scene" "bottom";row-gap:18px}
   .hero-top{gap:12px}
@@ -140,7 +147,10 @@ main{overflow-x:clip}
         <p class="caption">Meanwhile, on a rooftop near you...</p>
         <h1 id="t-hero"><span class="l1">Stuck?</span> <span class="l2">Send the signal.</span> <span class="l3">We save you.</span></h1>
       </div>
-      <div class="scene" role="img" aria-label="%%SCENE_LABEL%%">%%HERO_SCENE%%</div>
+      <div class="stage">
+        <div class="scene" role="img" aria-label="%%SCENE_LABEL%%">%%HERO_SCENE%%</div>
+        <button type="button" class="replay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M4 3.5V8h4.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay<span class="sr"> the rescue</span></button>
+      </div>
       <div class="hero-bottom">
         <p class="lede">Website stuck at 12%? Customers asking “price??” all day? Flip the switch. Our squad builds <b>websites, online shops and ads</b> for small shops everywhere. Based in Dhaka.</p>
         <div class="acts">
@@ -151,6 +161,141 @@ main{overflow-x:clip}
       </div>
     </div>
   </section>
+  <!-- ===== HERO MOTION: playSignal() plays the rescue into the final frame. It sits right after the hero so the
+       "before" states apply before the first paint and the finished frame never flashes. ===== -->
+  <script>
+  (() => {
+    /* The markup is the finished frame (data-state="saved"). Every animation plays from its "before" state with
+       fill:'both' and ends on the markup's own values, so cancelling any of them leaves the final frame.
+       Beats: waiting (the phone buzzes, messages pop, the owner frets) -> signal (the switch slams, the beam
+       sweeps up, the Cursor Signal blooms) -> swoop (three heroes land) -> saved (SAVED! slams).
+       Gags after it: the moon winks, Night Shift bites the doughnut, and once per visit a pigeon walks the ledge. */
+    const hero = document.getElementById('top');
+    const scene = hero && hero.querySelector('.scene');
+    if (!scene || !Element.prototype.animate || !Element.prototype.getAnimations) return;
+    const btn = hero.querySelector('.replay');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const OUT = 'cubic-bezier(.23,1,.32,1)', SPRING = 'cubic-bezier(.34,1.56,.64,1)', IN = 'cubic-bezier(.55,0,1,.45)', STEP = 'steps(1,end)';
+    // Beat times in ms from the start. The bite and the pigeon pick a random moment in their window, after the wink,
+    // so the gags take turns. Multi-keyframe tracks use linear timing with per-keyframe easing, so an effect-level
+    // curve never warps where their middle keyframes land.
+    const T = { bubbles: [120, 470, 740], signal: 1300, beam: 1460, bloom: 2150, swoop: 2420, saved: 3550, wink: 4150, bite: [4700, 5300], pigeon: [5600, 7200], end: 6600 };
+    // heroes by data-order: where they fly in from (scene units, relative to the landing spot), the curve's pull, the tilt
+    const FLIGHTS = {
+      1: { at: 2420, dur: 620, from: [-330, -600], via: [-310, -90], tilt: 24 },  // Captain Pixel dives from the top left and levels out low
+      2: { at: 2700, dur: 440, from: [24, -620], via: [8, -260], tilt: -5 },     // Night Shift drops straight down
+      3: { at: 2760, dur: 640, from: [330, -300], via: [210, -10], tilt: -20 },  // The Speedster swoops in low from the right
+    };
+    const q = s => scene.querySelector(s);
+    let timers = [], pending = null, pigeonDone = false;
+
+    const setState = s => { hero.dataset.state = s; };
+    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const stop = () => {
+      timers.forEach(clearTimeout); timers = []; pending = null;
+      hero.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    };
+    const anim = (list, el, frames, delay, duration, easing = 'linear', more) => {
+      if (el) list.push(el.animate(frames, { delay, duration, easing, fill: 'both', ...more }));
+    };
+    const turn = deg => ({ transform: `rotate(${deg}deg)` });
+
+    function beats() {
+      const a = [];
+      // ---- waiting: the owner frets (and leans into the switch at the slam), the phone buzzes, the messages pop out of it
+      const fret = [0, -2.2, 2, -2.6, 2.2, -1.8, 2.4, -2, 1.6, -1.2, 0];
+      anim(a, q('.who'), [...fret.map((r, i) => ({ offset: i / (fret.length - 1) * .73, ...turn(r) })), { offset: .8, easing: SPRING, ...turn(6) }, turn(0)], 0, 1640);
+      anim(a, q('.phone'), [turn(0), turn(10), turn(-10), turn(0)], 0, 130, 'linear', { iterations: 9 });
+      scene.querySelectorAll('.bub').forEach((b, i) => anim(a, b, [{ transform: 'scale(.2)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'scale(1)', opacity: 1 }], T.bubbles[i] || 0, 420, SPRING));
+      anim(a, q('.owner .frown'), [{ opacity: 1 }, { opacity: 0 }], 0, T.saved, STEP);
+      anim(a, q('.owner .smile'), [{ opacity: 0 }, { opacity: 1 }], 0, T.saved, STEP);
+      // ---- signal: the lever slams down, ON flickers on, sparks fly; the beam lights low and sweeps up to the clouds
+      anim(a, q('.lever'), [turn(58), turn(0)], T.signal, 300, SPRING);
+      anim(a, q('.off'), [{ opacity: 1, easing: STEP }, { opacity: 0, offset: .35, easing: STEP }, { opacity: 1, offset: .55, easing: STEP }, { opacity: 0 }], T.signal + 60, 180);
+      anim(a, q('.sparks'), [{ transform: 'scale(0)', opacity: 0, easing: OUT }, { transform: 'scale(1.35)', opacity: 1, offset: .4, easing: 'ease-in-out' }, { transform: 'scale(1)', opacity: 1 }], T.signal + 60, 340);
+      anim(a, q('.drum'), [turn(46), { offset: .18, easing: OUT, ...turn(46) }, turn(0)], T.beam, 860);
+      anim(a, q('.beam'), [{ opacity: 0, easing: STEP, ...turn(46) }, { opacity: 1, offset: .06, easing: STEP }, { opacity: .3, offset: .1, easing: STEP }, { opacity: 1, offset: .18, easing: OUT, ...turn(46) }, { opacity: 1, ...turn(0) }], T.beam, 860);
+      anim(a, q('.signal'), [{ transform: 'scale(.4)', opacity: 0 }, { opacity: 1, offset: .25 }, { transform: 'scale(1)', opacity: 1 }], T.bloom, 600, SPRING);
+      anim(a, q('.signal .glow'), [{ transform: 'scale(1)', opacity: 1, easing: OUT }, { transform: 'scale(1.45)', opacity: .55, offset: .3, easing: 'ease-in-out' }, { transform: 'scale(1)', opacity: 1 }], T.bloom + 150, 800);
+      // ---- swoop: three heroes fly in on their own arcs and land with a squash (non-uniform: about 100 ms, then 260 ms apart)
+      scene.querySelectorAll('.lander').forEach(l => {
+        const f = FLIGHTS[l.dataset.order]; if (!f) return;
+        const path = [];
+        for (let i = 0; i <= 8; i++) {
+          const t = i / 8, u = 1 - t;
+          const x = u * u * f.from[0] + 2 * u * t * f.via[0], y = u * u * f.from[1] + 2 * u * t * f.via[1];
+          path.push({ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(f.tilt * u).toFixed(1)}deg)` });
+        }
+        anim(a, l, path, f.at, f.dur, OUT);
+        anim(a, l.querySelector('.squash'), [{ transform: 'scale(1, 1)', easing: OUT }, { transform: 'scale(1.14, .82)', offset: .28, easing: SPRING }, { transform: 'scale(1, 1)' }], f.at + f.dur - 40, 360);
+      });
+      // ---- saved: the sticker slams in from the camera
+      anim(a, q('.sfx-saved'), [{ transform: 'scale(2.6)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'scale(1)', opacity: 1 }], T.saved, 440, SPRING);
+      // ---- gags: the moon winks, Night Shift takes a bite (at a random moment), the pigeon (once per visit)
+      anim(a, q('.moon'), [{ ...turn(0), easing: OUT }, { offset: .3, easing: 'ease-in-out', ...turn(-10) }, turn(0)], T.wink - 60, 760);
+      anim(a, q('.moon-eye-r'), [{ transform: 'scaleY(1)', easing: 'ease-in' }, { transform: 'scaleY(0)', offset: .2 }, { transform: 'scaleY(0)', offset: .72, easing: OUT }, { transform: 'scaleY(1)' }], T.wink, 520);
+      anim(a, q('.moon-lid'), [{ opacity: 0, easing: STEP }, { opacity: 1, offset: .18, easing: STEP }, { opacity: 0, offset: .74 }, { opacity: 0 }], T.wink, 520);
+      const snacker = q('.forearm') && q('.forearm').closest('.lander');
+      if (snacker) {
+        const bite = T.bite[0] + Math.random() * (T.bite[1] - T.bite[0]), chomp = bite + 330;
+        const hold = deg => [{ ...turn(0), easing: OUT }, { offset: .3, ...turn(deg) }, { offset: .55, easing: OUT, ...turn(deg) }, turn(0)];
+        anim(a, snacker.querySelector('.forearm'), hold(-28), bite, 900);
+        anim(a, snacker.querySelector('.head'), hold(9), bite, 900);
+        anim(a, snacker.querySelector('.snack-whole'), [{ opacity: 1 }, { opacity: 0 }], 0, chomp, STEP);
+        anim(a, snacker.querySelector('.crumbs'), [{ opacity: 0, transform: 'translateY(0px)', easing: IN }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .6 }, { opacity: 0, transform: 'translateY(16px)' }], chomp, 600);
+        const chew = [1, 1.4, 1, 1.4, 1].map((k, i) => ({ offset: i / 4, transform: `scale(${k})`, easing: 'ease-in-out' }));
+        anim(a, snacker.querySelector('.cheek'), chew, chomp + 70, 560);
+      }
+      const pg = q('.pigeon');
+      if (pg && !pigeonDone) {
+        const at = T.pigeon[0] + Math.random() * (T.pigeon[1] - T.pigeon[0]), dur = 4600, flip = Math.random() < .5;  // either way along the ledge
+        const [x0, x1, x2] = flip ? [0, 378, 810] : [810, 378, 0], f = flip ? ' scaleX(-1)' : '';
+        const walk = [];
+        anim(walk, pg, [{ transform: `translateX(${x0}px)${f}`, easing: 'cubic-bezier(.3,.3,.55,1)' }, { transform: `translateX(${x1}px)${f}`, offset: .4 }, { transform: `translateX(${x1}px)${f}`, offset: .63, easing: 'cubic-bezier(.45,0,.7,.7)' }, { transform: `translateX(${x2}px)${f}` }], at, dur);
+        const bob = []; let k = 0;
+        for (let t = 0; t < .999; t += 120 / dur) bob.push({ offset: t, transform: `translateY(${(t < .4 || t > .63) && k++ % 2 ? -3 : 0}px)` });
+        anim(walk, q('.pg-bob'), [...bob, { offset: 1, transform: 'translateY(0px)' }], at, dur);
+        const peck = [[.44, 0], [.465, -70], [.49, 0], [.53, 0], [.555, -70], [.58, 0]].map(([o, r]) => ({ offset: o, ...turn(r) }));
+        anim(walk, q('.pg-head'), [turn(0), ...peck, turn(0)], at, dur);
+        if (walk[0]) walk[0].finished.then(() => { pigeonDone = true; walk.forEach(w => w.cancel()); }, () => {});
+        a.push(...walk);
+      }
+      return a;
+    }
+
+    function playSignal({ hold = false } = {}) {
+      stop();
+      if (reduce.matches) { setState('saved'); return; }
+      setState('waiting');
+      const anims = beats();
+      const go = () => {
+        pending = null;
+        anims.forEach(x => x.play());
+        later(T.signal, () => setState('signal'));
+        later(T.swoop, () => setState('swoop'));
+        later(T.saved, () => setState('saved'));
+        // tidy up: drop finished animations (they hold the final frame's own values, so nothing moves)
+        later(T.end, () => hero.getAnimations({ subtree: true }).forEach(x => { if (x.playState === 'finished') x.cancel(); }));
+      };
+      if (hold) { anims.forEach(x => x.pause()); pending = go; } else go();
+    }
+    window.playSignal = () => playSignal();
+
+    if (btn) { btn.hidden = reduce.matches; btn.addEventListener('click', () => playSignal()); }
+    const onReduce = () => { if (btn) btn.hidden = reduce.matches; if (reduce.matches) { stop(); setState('saved'); } };
+    if (reduce.addEventListener) reduce.addEventListener('change', onReduce); else if (reduce.addListener) reduce.addListener(onReduce);
+    if (reduce.matches) { setState('saved'); return; }
+    // hold the "before" frame now and start once the panel is on screen (it may load scrolled away)
+    playSignal({ hold: true });
+    if (!('IntersectionObserver' in window)) { if (pending) pending(); return; }
+    const io = new IntersectionObserver(es => {
+      const e = es[es.length - 1];
+      if (pending && e.isIntersecting && (e.intersectionRatio >= .3 || e.intersectionRect.height >= innerHeight * .5)) pending();
+      if (!pending) io.disconnect();
+    }, { threshold: [0, .15, .3, .5] });
+    io.observe(scene);
+  })();
+  </script>
 
   <!-- ===== VILLAINS: wanted posters (Task 3) ===== -->
   <section class="sec villains" id="villains"></section>

@@ -138,17 +138,28 @@ def _ring_bite(cx, cy, r, hole, bx, by, br):
 
 
 def _snack(x, y):
-    """A doughnut with pink icing and sprinkles, one bite missing (top right)."""
+    """A doughnut with pink icing and sprinkles, one bite missing (top right).
+    .snack-whole is the same doughnut before the bite (hidden in the final frame; the bite gag shows it until the chomp);
+    .crumbs fall during the bite (hidden in the final frame)."""
     bx, by = x + 9.5, y - 9.5
+    ring = lambda r, hole: f'M{x - r} {y}a{r} {r} 0 1 0 {2 * r} 0a{r} {r} 0 1 0 {-2 * r} 0ZM{x - hole} {y}a{hole} {hole} 0 1 0 {2 * hole} 0a{hole} {hole} 0 1 0 {-2 * hole} 0Z'
+    sprinkles = f'M{x - 7} {y - 3}l2-1.5M{x - 1} {y - 7.5}l2 1M{x + 5} {y + 3}l1 2M{x - 6} {y + 4}l1.6 1M{x + 1} {y + 7}l2-1'
     return (f'<g class="snack"><path d="{_ring_bite(x, y, 12, 4, bx, by, 6.5)}" fill="#D9A066" stroke="{INK}" stroke-width="2.4" stroke-linejoin="round" fill-rule="evenodd"/>'
             f'<path d="{_ring_bite(x, y, 9.4, 5.6, bx, by, 8.6)}" fill="{PINK}" fill-rule="evenodd"/>'
-            f'<path d="M{x - 7} {y - 3}l2-1.5M{x - 1} {y - 7.5}l2 1M{x + 5} {y + 3}l1 2M{x - 6} {y + 4}l1.6 1M{x + 1} {y + 7}l2-1" stroke="{PAPER}" stroke-width="1.7" stroke-linecap="round"/></g>')
+            f'<path d="{sprinkles}" stroke="{PAPER}" stroke-width="1.7" stroke-linecap="round"/>'
+            f'<g class="snack-whole" opacity="0"><path d="{ring(12, 4)}" fill="#D9A066" stroke="{INK}" stroke-width="2.4" fill-rule="evenodd"/>'
+            f'<path d="{ring(9.4, 5.6)}" fill="{PINK}" fill-rule="evenodd"/>'
+            f'<path d="{sprinkles}M{x + 6} {y - 6}l1.6 1.4" stroke="{PAPER}" stroke-width="1.7" stroke-linecap="round"/></g>'
+            f'<g class="crumbs" opacity="0" fill="#D9A066" stroke="{INK}" stroke-width="1">'
+            f'<circle cx="{x + 7}" cy="{y - 2}" r="1.8"/><circle cx="{x + 11}" cy="{y + 2}" r="1.4"/><circle cx="{x + 4}" cy="{y + 3}" r="1.2"/></g></g>')
 
 
 def hero(name, pose='hips', cape='flow', **attrs):
     """One of the five original heroes as an <svg viewBox="0 0 120 190"> string (feet at y=186).
     pose: hips | wave | snack | point | thumbs | cheer; cape: flow | down | flap.
-    Extra keyword args become attributes (x, y, width, height, cls, ...) so it can sit inside a scene."""
+    Extra keyword args become attributes (x, y, width, height, cls, ...) so it can sit inside a scene.
+    Motion hooks: .head (tilts on the neck); with the snack pose, .forearm (bends at the elbow with the glove and
+    doughnut), .cheek (chews), and the doughnut's .snack-whole and .crumbs (see _snack)."""
     if name not in HEROES:
         raise ValueError(f'unknown hero {name!r}; one of {list(HEROES)}')
     if pose not in ARMS:
@@ -172,6 +183,7 @@ def hero(name, pose='hips', cape='flow', **attrs):
     p.append(_emblem(c['emblem']))
     # neck and head
     p.append(f'<rect x="54" y="48" width="12" height="12" fill="{c["skin"]}" stroke="{INK}" stroke-width="3"/>')
+    p.append('<g class="head" style="transform-origin:60px 50px">')
     p.append(f'<circle cx="60" cy="35" r="17" fill="{c["skin"]}" stroke="{INK}" stroke-width="3.5"/>')
     p.append(f'<path d="{_hair(c["hair"])}" fill="{INK}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>')
     # domino mask, eyes, grin
@@ -179,21 +191,29 @@ def hero(name, pose='hips', cape='flow', **attrs):
              f'<ellipse cx="51.5" cy="35.5" rx="4" ry="2.8" fill="{PAPER}"/><ellipse cx="68.5" cy="35.5" rx="4" ry="2.8" fill="{PAPER}"/>'
              f'<circle cx="52.5" cy="35.5" r="1.5" fill="{INK}"/><circle cx="69.5" cy="35.5" r="1.5" fill="{INK}"/>')
     if pose == 'snack':
-        p.append(f'<path d="M53 45q4 3 8 1" fill="none" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/><circle cx="67" cy="45" r="3.6" fill="{c["skin"]}" stroke="{INK}" stroke-width="1.6"/>')
+        p.append(f'<path d="M53 45q4 3 8 1" fill="none" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>'
+                 f'<circle class="cheek" style="transform-origin:66px 45px" cx="67" cy="45" r="3.6" fill="{c["skin"]}" stroke="{INK}" stroke-width="1.6"/>')
     else:
         p.append(f'<path d="M52 44Q60 52 68 44Z" fill="{PAPER}" stroke="{INK}" stroke-width="2.4" stroke-linejoin="round"/>')
+    p.append('</g>')
     # cape clasps, arms, gloves
     p.append(f'<circle cx="42" cy="62" r="3.4" fill="{c["kit"]}" stroke="{INK}" stroke-width="2"/><circle cx="78" cy="62" r="3.4" fill="{c["kit"]}" stroke="{INK}" stroke-width="2"/>')
+    glove = lambda hx, hy: f'<circle cx="{hx}" cy="{hy}" r="7.5" fill="{c["kit"]}" stroke="{INK}" stroke-width="3"/>'
     p.append(limb(arm_l, c['suit'], 11))
-    p.append(limb(arm_r, c['suit'], 11))
-    for (hx, hy) in (arm_l[-1], arm_r[-1]):
-        p.append(f'<circle cx="{hx}" cy="{hy}" r="7.5" fill="{c["kit"]}" stroke="{INK}" stroke-width="3"/>')
+    if pose == 'snack':  # the forearm is its own group so the doughnut can travel to the mouth
+        p.append(limb(arm_r[:2], c['suit'], 11))
+        ex, ey = arm_r[1]
+        p.append(f'<g class="forearm" style="transform-origin:{ex}px {ey}px">{limb(arm_r[1:], c["suit"], 11)}'
+                 f'<circle cx="{ex}" cy="{ey}" r="5.5" fill="{c["suit"]}"/>{glove(*arm_r[-1])}{_snack(92, 57)}</g>')
+    else:
+        p.append(limb(arm_r, c['suit'], 11))
+    p.append(glove(*arm_l[-1]))
+    if pose != 'snack':
+        p.append(glove(*arm_r[-1]))
     if pose == 'thumbs':
         p.append(f'<path d="M98 60v-9" stroke="{INK}" stroke-width="7" stroke-linecap="round"/><path d="M98 60v-9" stroke="{c["kit"]}" stroke-width="3.6" stroke-linecap="round"/>')
     if pose == 'point':
         p.append(f'<path d="M118 34l7-7" stroke="{INK}" stroke-width="7" stroke-linecap="round"/><path d="M118 34l7-7" stroke="{c["kit"]}" stroke-width="3.6" stroke-linecap="round"/>')
-    if pose == 'snack':
-        p.append(_snack(92, 57))
     a = dict(viewBox='0 0 120 190', overflow='visible', cls=cls, data_hero=c['slug'], aria_hidden='true')
     a.update(attrs)
     return f'<svg{attrs_str(a)}>{"".join(p)}</svg>'
@@ -264,7 +284,7 @@ def owner(**attrs):
     p.append(limb([(74, 70), (90, 92), (100, 112)], PAPER, 11))
     p.append(f'<circle cx="22" cy="30" r="6.5" fill="{skin}" stroke="{INK}" stroke-width="3"/><circle cx="100" cy="112" r="6.5" fill="{skin}" stroke="{INK}" stroke-width="3"/>')
     # phone, buzzing, 99+ unread
-    p.append(f'<g class="phone"><rect x="13" y="4" width="20" height="32" rx="4" fill="{INK}"/><rect x="16" y="8" width="14" height="22" rx="1.5" fill="{SUN}"/>'
+    p.append(f'<g class="phone" style="transform-origin:23px 20px"><rect x="13" y="4" width="20" height="32" rx="4" fill="{INK}"/><rect x="16" y="8" width="14" height="22" rx="1.5" fill="{SUN}"/>'
              f'<path d="M18.5 13h9M18.5 17h6M18.5 21h8" stroke="{INK}" stroke-width="1.8" stroke-linecap="round"/>'
              f'<path d="M6 8l-4-3M5 18H0M6 28l-4 3M40 8l4-3M41 18h5M40 28l4 3" stroke="{PAPER}" stroke-width="2.4" stroke-linecap="round"/>'
              f'<circle cx="33" cy="5" r="7" fill="{PINK}" stroke="{INK}" stroke-width="2"/><text x="33" y="7.6" text-anchor="middle" class="badge">99+</text></g>')
@@ -275,7 +295,8 @@ def owner(**attrs):
     p.append(f'<circle cx="48" cy="39" r="5" fill="{PAPER}" stroke="{INK}" stroke-width="2"/><circle cx="62" cy="39" r="5" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>'
              f'<circle cx="48.5" cy="39.5" r="1.8" fill="{INK}"/><circle cx="62.5" cy="39.5" r="1.8" fill="{INK}"/>'
              f'<path d="M43 31l9 1M58 32l9-1" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>'
-             f'<path d="M48 49q7 6 14 0" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>')
+             f'<path class="smile" d="M48 49q7 6 14 0" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>'
+             f'<path class="frown" opacity="0" d="M48 52q7-6 14 0" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>')
     p.append(f'<path d="M78 34q4 6 0 9q-4-3 0-9z" fill="{PAPER}" stroke="{INK}" stroke-width="1.6"/><path d="M84 22q3 5 0 7q-3-2 0-7z" fill="{PAPER}" stroke="{INK}" stroke-width="1.4"/>'
              f'<path d="M84 46l7 3M86 40l7 0" stroke="{PAPER}" stroke-width="2.2" stroke-linecap="round"/>')
     cls = ('owner ' + attrs.pop('cls', '')).strip()
@@ -286,7 +307,9 @@ def owner(**attrs):
 
 # ================================================================ comic bits
 def bubble(x, y, w, h, text, toward, rot=0, cls='bub'):
-    """A speech bubble at (x, y, w, h) whose tail points toward a point (the speaker)."""
+    """A speech bubble at (x, y, w, h) whose tail points toward a point (the speaker).
+    The outer group (class cls) has its transform-origin on the tail tip, so it can pop out of the speaker;
+    the tilt sits on an inner group."""
     bx, by = x + w / 2, y + h
     dx, dy = toward[0] - bx, toward[1] - by
     n = math.hypot(dx, dy) or 1
@@ -295,11 +318,14 @@ def bubble(x, y, w, h, text, toward, rot=0, cls='bub'):
     f1, f2 = (bx - 7.5, by - 4), (bx + 7.5, by - 4)
     tail = f'M{t1[0]:.1f} {t1[1]:.1f}L{tip[0]:.1f} {tip[1]:.1f}L{t2[0]:.1f} {t2[1]:.1f}Z'
     seam = f'M{f1[0]:.1f} {f1[1]:.1f}L{tip[0] - dx / n * 3:.1f} {tip[1] - dy / n * 3:.1f}L{f2[0]:.1f} {f2[1]:.1f}Z'
-    return (f'<g class="{cls}" transform="rotate({rot} {bx:.1f} {y + h / 2:.1f})">'
+    cx, cy, ra = bx, y + h / 2, math.radians(rot)
+    ox = cx + (tip[0] - cx) * math.cos(ra) - (tip[1] - cy) * math.sin(ra)
+    oy = cy + (tip[0] - cx) * math.sin(ra) + (tip[1] - cy) * math.cos(ra)
+    return (f'<g class="{cls}" style="transform-origin:{ox:.1f}px {oy:.1f}px"><g transform="rotate({rot} {cx:.1f} {cy:.1f})">'
             f'<path d="{tail}" fill="{PAPER}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h / 2:.1f}" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>'
             f'<path d="{seam}" fill="{PAPER}"/>'
-            f'<text x="{bx:.1f}" y="{y + h / 2 + 8:.1f}" text-anchor="middle" class="bt">{text}</text></g>')
+            f'<text x="{bx:.1f}" y="{y + h / 2 + 8:.1f}" text-anchor="middle" class="bt">{text}</text></g></g>')
 
 
 def burst(cx, cy, rx, ry, n=14, inner=.74, jitter=(1, .9, 1.06, .94)):
@@ -313,12 +339,13 @@ def burst(cx, cy, rx, ry, n=14, inner=.74, jitter=(1, .9, 1.06, .94)):
 
 
 def sfx(word, cx, cy, rx, ry, rot=-8, size=50, cls='sfx', fill=SUN, color=PINK):
-    """A comic sound-effect sticker: an ink-shadowed starburst with the word in Bangers."""
+    """A comic sound-effect sticker: an ink-shadowed starburst with the word in Bangers.
+    The outer group (class cls) has its transform-origin at the centre so it can slam in; the tilt sits on an inner group."""
     d = burst(cx, cy, rx, ry)
-    return (f'<g class="{cls}" transform="rotate({rot} {cx} {cy})">'
+    return (f'<g class="{cls}" style="transform-origin:{cx}px {cy}px"><g transform="rotate({rot} {cx} {cy})">'
             f'<path d="{d}" fill="{INK}" transform="translate(6 6)"/>'
             f'<path d="{d}" fill="{fill}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
-            f'<text x="{cx}" y="{cy + size * .36:.1f}" text-anchor="middle" class="sfx-t" font-size="{size}" fill="{color}">{word}</text></g>')
+            f'<text x="{cx}" y="{cy + size * .36:.1f}" text-anchor="middle" class="sfx-t" font-size="{size}" fill="{color}">{word}</text></g></g>')
 
 
 def star(x, y, r, color=PAPER):
@@ -339,6 +366,26 @@ def logo_inner(recolour=True):
     if recolour:
         inner = inner.replace('#FFC72C', SUN).replace('#1C1A17', INK)
     return inner
+
+
+def pigeon(x0, y0):
+    """A rooftop pigeon facing left, feet at (x0, y0). Off frame in the final frame; the gag walks it across the ledge.
+    .pigeon (walk), .pg-bob (body bob) and .pg-head (peck) carry no transform attributes, so the
+    script can move them in scene units; the drawing's own offset sits on inner groups."""
+    at = f'transform="translate({x0} {y0})"'
+    L = f'stroke="{INK}" stroke-linejoin="round" stroke-linecap="round"'
+    legs = (f'<g {at}><path d="M-3 -7L-5 0M5 -7L5 0M-10 0h8M1 0h8" fill="none" stroke="{INK}" stroke-width="4.6" stroke-linecap="round"/>'
+            f'<path d="M-3 -7L-5 0M5 -7L5 0M-10 0h8M1 0h8" fill="none" stroke="{PINK}" stroke-width="2.2" stroke-linecap="round"/></g>')
+    body = (f'<g {at}><path d="M12 -17L31 -23L29 -11L14 -8Z" fill="#6E78B8" {L} stroke-width="2.2"/>'
+            f'<path d="M-15 -17Q-15 -31 2 -29Q21 -27 19 -13Q15 -3 0 -4Q-15 -5 -15 -17Z" fill="#B7BDE3" {L} stroke-width="2.6"/>'
+            f'<path d="M-2 -23Q10 -27 19 -16Q12 -8 0 -12Q-7 -16 -2 -23Z" fill="#9098CC" {L} stroke-width="2"/>'
+            f'<path d="M4 -20l6 4M9 -22l6 4" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/></g>')
+    head = (f'<g {at}><path d="M-17 -22Q-15 -31 -9 -33L-4 -24Q-8 -18 -14 -16Z" fill="{MINT}" {L} stroke-width="1.6"/>'
+            f'<circle cx="-13" cy="-35" r="7.5" fill="#9AA3D6" {L} stroke-width="2.4"/>'
+            f'<path d="M-20 -36L-27.5 -33.5L-20 -31.5Z" fill="{SUN}" {L} stroke-width="1.5"/><circle cx="-20" cy="-35.8" r="1.4" fill="{PAPER}"/>'
+            f'<circle cx="-14.5" cy="-36.5" r="2.5" fill="{SUN}" stroke="{INK}" stroke-width="1.2"/><circle cx="-15" cy="-36.5" r="1.1" fill="{INK}"/></g>')
+    return (f'<g class="pigeon" style="transform-origin:{x0}px {y0 - 14}px">{legs}'
+            f'<g class="pg-bob">{body}<g class="pg-head" style="transform-origin:{x0 - 7}px {y0 - 23}px">{head}</g></g></g>')
 
 
 # ================================================================ the hero scene (final frame: SAVED)
@@ -362,10 +409,11 @@ def hero_scene():
     s.append('<g class="stars">' + ''.join(star(x, y, r, c) for x, y, r, c in [
         (40, 40, 6, PAPER), (150, 26, 4, SUN), (214, 110, 5, PAPER), (300, 30, 4, PAPER), (560, 20, 5, SUN), (668, 140, 4, PAPER),
         (24, 140, 4, SUN), (250, 168, 3.5, PAPER), (520, 236, 4, PAPER)]) + '</g>')
-    # the moon (winks later)
-    s.append(f'<g class="moon"><circle cx="618" cy="64" r="32" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>'
+    # the moon (winks later: the right eye shuts and .moon-lid, a closed-eye line hidden in the final frame, shows)
+    s.append(f'<g class="moon" style="transform-origin:618px 64px"><circle cx="618" cy="64" r="32" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>'
              f'<circle cx="604" cy="80" r="5" fill="#EFE3C2"/><circle cx="634" cy="48" r="4" fill="#EFE3C2"/>'
-             f'<g class="moon-eye moon-eye-l"><ellipse cx="608" cy="60" rx="3" ry="4" fill="{INK}"/></g><g class="moon-eye moon-eye-r"><ellipse cx="626" cy="60" rx="3" ry="4" fill="{INK}"/></g>'
+             f'<g class="moon-eye moon-eye-l"><ellipse cx="608" cy="60" rx="3" ry="4" fill="{INK}"/></g><g class="moon-eye moon-eye-r" style="transform-origin:626px 60px"><ellipse cx="626" cy="60" rx="3" ry="4" fill="{INK}"/></g>'
+             f'<path class="moon-lid" opacity="0" d="M621 61.5q5-5.5 10 0" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>'
              f'<path d="M607 72q10 8 20 0" fill="none" stroke="{INK}" stroke-width="2.8" stroke-linecap="round"/></g>')
     # the city: back row, antenna, front row with lit windows
     back = [(0, 62, 296), (56, 50, 262), (100, 72, 316), (164, 42, 284), (200, 66, 246), (260, 54, 304), (306, 82, 272), (382, 48, 232),
@@ -402,14 +450,17 @@ def hero_scene():
     beam = [(lens[0] - lr * nx, lens[1] - lr * ny), (SIGNAL[0] - sr * nx, SIGNAL[1] - sr * ny),
             (SIGNAL[0] + sr * nx, SIGNAL[1] + sr * ny), (lens[0] + lr * nx, lens[1] + lr * ny)]
     bd = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in beam) + 'Z'
-    s.append(f'<g class="beam"><linearGradient id="sg-beam" gradientUnits="userSpaceOnUse" x1="{lens[0]:.1f}" y1="{lens[1]:.1f}" x2="{SIGNAL[0]}" y2="{SIGNAL[1]}">'
-             f'<stop offset="0" stop-color="{SUN}" stop-opacity=".9"/><stop offset="1" stop-color="{SUN}" stop-opacity=".35"/></linearGradient>'
+    # the beam fades out at its far end (under the signal disc in the final frame), so it reads as light while it sweeps
+    s.append(f'<g class="beam" style="transform-origin:{piv[0]}px {piv[1]}px"><linearGradient id="sg-beam" gradientUnits="userSpaceOnUse" x1="{lens[0]:.1f}" y1="{lens[1]:.1f}" x2="{SIGNAL[0]}" y2="{SIGNAL[1]}">'
+             f'<stop offset="0" stop-color="{SUN}" stop-opacity=".9"/><stop offset=".78" stop-color="{SUN}" stop-opacity=".42"/><stop offset="1" stop-color="{SUN}" stop-opacity="0"/></linearGradient>'
+             f'<linearGradient id="sg-beam-line" gradientUnits="userSpaceOnUse" x1="{lens[0]:.1f}" y1="{lens[1]:.1f}" x2="{SIGNAL[0]}" y2="{SIGNAL[1]}">'
+             f'<stop offset=".7" stop-color="{PAPER}"/><stop offset="1" stop-color="{PAPER}" stop-opacity="0"/></linearGradient>'
              f'<path d="{bd}" fill="url(#sg-beam)"/>'
-             f'<path d="M{lens[0]:.1f} {lens[1]:.1f}L{SIGNAL[0]:.1f} {SIGNAL[1]:.1f}" stroke="{PAPER}" stroke-width="6" opacity=".35" stroke-linecap="round"/></g>')
+             f'<path d="M{lens[0]:.1f} {lens[1]:.1f}L{SIGNAL[0]:.1f} {SIGNAL[1]:.1f}" stroke="url(#sg-beam-line)" stroke-width="6" opacity=".35" stroke-linecap="round"/></g>')
     # the Cursor Signal: the logo projected on the clouds
     sx, sy = SIGNAL
     k = 2.3
-    s.append(f'<g class="signal"><circle cx="{sx}" cy="{sy}" r="{SIGNAL_R * 2}" fill="url(#sg-glow)"/>'
+    s.append(f'<g class="signal" style="transform-origin:{sx}px {sy}px"><circle class="glow" style="transform-origin:{sx}px {sy}px" cx="{sx}" cy="{sy}" r="{SIGNAL_R * 2}" fill="url(#sg-glow)"/>'
              f'<circle cx="{sx}" cy="{sy}" r="{SIGNAL_R}" fill="#FFF3C4" stroke="{SUN}" stroke-width="6"/>'
              f'<circle cx="{sx}" cy="{sy}" r="{SIGNAL_R - 7}" fill="none" stroke="{PAPER}" stroke-width="2" opacity=".8"/>'
              f'<g transform="translate({sx - 24 * k:.1f} {sy - 24 * k:.1f}) scale({k})">{logo_inner()}</g></g>')
@@ -423,23 +474,32 @@ def hero_scene():
     deg = math.degrees(ang)
     s.append(f'<g class="lamp"><path d="M{piv[0] - 26} {FLOOR}l10-26h32l10 26z" fill="#5A66A8" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
              f'<path d="M{piv[0] - 16} {FLOOR - 26}L{piv[0] - 18} {piv[1]}M{piv[0] + 16} {FLOOR - 26}L{piv[0] + 18} {piv[1]}" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
-             f'<g transform="translate({piv[0]} {piv[1]}) rotate({deg:.1f})">'
+             f'<g class="drum" style="transform-origin:{piv[0]}px {piv[1]}px"><g transform="translate({piv[0]} {piv[1]}) rotate({deg:.1f})">'
              f'<rect x="-24" y="-17" width="58" height="34" rx="6" fill="#7F8AC6" stroke="{INK}" stroke-width="3.5"/>'
              f'<path d="M-12 -17v34M0 -17v34" stroke="{INK}" stroke-width="2" opacity=".6"/>'
              f'<rect x="30" y="-21" width="10" height="42" rx="3" fill="{INK}"/><ellipse cx="40" cy="0" rx="5" ry="18" fill="{SUN}" stroke="{INK}" stroke-width="2.5"/></g>'
-             f'<circle cx="{piv[0]}" cy="{piv[1]}" r="6" fill="{SUN}" stroke="{INK}" stroke-width="3"/></g>')
+             f'<circle cx="{piv[0]}" cy="{piv[1]}" r="6" fill="{SUN}" stroke="{INK}" stroke-width="3"/></g></g>')
     # the big red switch, flipped ON
-    s.append(f'<g class="switch"><path d="M150 452L172 492" stroke="{INK}" stroke-width="10" stroke-linecap="round"/><path d="M150 452L172 492" stroke="#9AA3D6" stroke-width="5" stroke-linecap="round"/>'
-             f'<circle cx="148" cy="449" r="11" fill="{PINK}" stroke="{INK}" stroke-width="3.5"/><circle cx="145" cy="445" r="3.5" fill="{PAPER}" opacity=".8"/>'
+    s.append(f'<g class="switch"><g class="lever" style="transform-origin:172px 492px">'
+             f'<path d="M150 452L172 492" stroke="{INK}" stroke-width="10" stroke-linecap="round"/><path d="M150 452L172 492" stroke="#9AA3D6" stroke-width="5" stroke-linecap="round"/>'
+             f'<circle cx="148" cy="449" r="11" fill="{PINK}" stroke="{INK}" stroke-width="3.5"/><circle cx="145" cy="445" r="3.5" fill="{PAPER}" opacity=".8"/></g>'
              f'<rect x="148" y="486" width="56" height="44" rx="5" fill="{PINK}" stroke="{INK}" stroke-width="3.5"/>'
              f'<rect x="158" y="500" width="36" height="20" rx="3" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>'
              f'<text x="176" y="516" text-anchor="middle" class="on">ON</text>'
-             f'<path d="M162 436l9-7M156 428l3-11M166 450h11" stroke="{SUN}" stroke-width="4" stroke-linecap="round"/></g>')
+             f'<g class="off" opacity="0"><rect x="159.5" y="501.5" width="33" height="17" rx="2" fill="{NIGHT_MID}"/><text x="176" y="516" text-anchor="middle" class="on" style="fill:#9AA3D6">OFF</text></g>'
+             f'<path class="sparks" style="transform-origin:150px 450px" d="M162 436l9-7M156 428l3-11M166 450h11" stroke="{SUN}" stroke-width="4" stroke-linecap="round"/></g>')
     # the owner, then three heroes landed beside them (right to left so capes tuck behind)
-    s.append(owner(x=36, y=356, width=108, height=176, cls='who'))
-    s.append(hero('The Speedster', 'wave', 'flow', x=560, y=352, width=114, height=180, cls='lander', data_order='3'))
-    s.append(hero('Night Shift', 'snack', 'down', x=452, y=356, width=111, height=176, cls='lander', data_order='2'))
-    s.append(hero('Captain Pixel', 'hips', 'flow', x=344, y=350, width=116, height=183, cls='lander', data_order='1'))
+    s.append(f'<g class="who" style="transform-origin:90px {FLOOR}px">{owner(x=36, y=356, width=108, height=176)}</g>')
+
+    def lander(name, pose, cape, x, y, w, h, order):
+        fx, fy = x + w / 2, y + 186 * h / 190  # feet, bottom centre
+        return (f'<g class="lander" data-order="{order}" style="transform-origin:{fx:.0f}px {fy:.0f}px">'
+                f'<g class="squash" style="transform-origin:{fx:.0f}px {fy:.0f}px">{hero(name, pose, cape, x=x, y=y, width=w, height=h)}</g></g>')
+    s.append(lander('The Speedster', 'wave', 'flow', 560, 352, 114, 180, 3))
+    s.append(lander('Night Shift', 'snack', 'down', 452, 356, 111, 176, 2))
+    s.append(lander('Captain Pixel', 'hips', 'flow', 344, 350, 116, 183, 1))
+    # the rooftop pigeon waits off frame (left) for its walk
+    s.append(pigeon(-60, 547))
     # the phone's messages, all at once
     phone = (36 + 25 * 108 / 110, 356 + 4 * 176 / 180)
     s.append(bubble(18, 170, 116, 46, 'price??', phone, -5))
