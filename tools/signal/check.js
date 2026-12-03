@@ -141,7 +141,7 @@ const out = { viewport: which + (rm ? '-rm' : '') };
   const barState = () => page.evaluate(() => { const b = document.querySelector('.pbar'); if (!b) return null; const r = b.getBoundingClientRect(); const cs = getComputedStyle(b); return { show: b.classList.contains('show'), onScreen: cs.display !== 'none' && cs.visibility !== 'hidden' && r.height > 0 && r.top < innerHeight - 4, inert: b.hasAttribute('inert') }; });
   const settle = () => page.waitForTimeout(rm ? 150 : 450);
   if (info.bar) {
-    await page.evaluate(() => scrollTo(0, 0)); await settle();
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await settle();
     const atTop = await barState();
     ok(!atTop.onScreen, 'phone bar hidden while the hero buttons are on screen');
     // scroll the hero buttons out of view; pad the page only while it is too short for the form to be off screen there
@@ -150,17 +150,17 @@ const out = { viewport: which + (rm ? '-rm' : '') };
       const formTop = document.getElementById('signal').getBoundingClientRect().top + scrollY;
       const need = target + innerHeight + 120 - formTop;
       if (need > 0) { const pad = document.createElement('div'); pad.id = 'check-pad'; pad.style.height = need + 'px'; document.getElementById('villains').appendChild(pad); }
-      scrollTo(0, target);
+      scrollTo({ top: target, behavior: 'instant' });
     });
     await settle();
     const past = await barState();
     if (which === 'd') ok(!past.onScreen, 'no phone bar on desktop');
     else ok(past.show && past.onScreen && !past.inert, 'phone bar shown after the hero buttons scroll away');
-    await page.evaluate(() => { const f = document.getElementById('signal'); const r = f.getBoundingClientRect(); scrollTo(0, r.top + scrollY - innerHeight / 3); });
+    await page.evaluate(() => { const f = document.getElementById('signal'); const r = f.getBoundingClientRect(); scrollTo({ top: r.top + scrollY - innerHeight / 3, behavior: 'instant' }); });
     await settle();
     const overForm = await barState();
     ok(!overForm.onScreen, 'phone bar hidden over the form (#signal)');
-    await page.evaluate(() => { const p = document.getElementById('check-pad'); if (p) p.remove(); scrollTo(0, 0); });
+    await page.evaluate(() => { const p = document.getElementById('check-pad'); if (p) p.remove(); scrollTo({ top: 0, behavior: 'instant' }); });
     out.bar = { atTop: atTop.onScreen, past: past.onScreen, overForm: overForm.onScreen };
   }
 
@@ -249,6 +249,77 @@ const out = { viewport: which + (rm ? '-rm' : '') };
       ok(after.includes('signal') && after.includes('swoop') && after[after.length - 1] === 'saved', `scrolled into view, the hero plays and ends saved (got ${JSON.stringify(after)})`);
       await v.p.close();
     }
+  }
+
+  // ---- sections below the hero (tasks 3 to 6)
+  const instant = y => page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y);
+  {
+    // villains: five wanted posters, each defeated once it has been on screen (at once with reduced motion)
+    const ids = await page.$$eval('.villain', vs => vs.map(v => v.dataset.villain));
+    ok(JSON.stringify(ids) === JSON.stringify(['almost-done', 'dm-for-price', 'spinner', 'invisible', 'bounce']), `five villain posters in order (got ${JSON.stringify(ids)})`);
+    if (!rm) for (const id of ids) { await page.evaluate(id => { const v = document.querySelector(`.villain[data-villain="${id}"]`); scrollTo({ top: v.getBoundingClientRect().top + scrollY - innerHeight / 4, behavior: 'instant' }); }, id); await page.waitForTimeout(250); }
+    await page.waitForTimeout(rm ? 100 : 1600);
+    const defeated = await page.$$eval('.villain', vs => vs.filter(v => v.classList.contains('defeated')).length);
+    out.villains = { count: ids.length, defeated };
+    ok(defeated === 5, `all five villains defeated after scrolling past them (${defeated})`);
+    // the squad and the origin story
+    const squad = await page.$$eval('.hero-card', cs => cs.map(c => ({ name: c.querySelector('h3').textContent, power: !!(c.querySelector('.power') || {}).textContent, catch: !!(c.querySelector('.catch') || {}).textContent, gets: c.querySelectorAll('.gets li').length })));
+    ok(JSON.stringify(squad.map(c => c.name)) === JSON.stringify(['Captain Pixel', 'The Speedster', 'Night Shift', 'Map Magnet', 'Megaphone']), `five hero cards in order (got ${JSON.stringify(squad.map(c => c.name))})`);
+    ok(squad.every(c => c.power && c.catch && c.gets === 3), `every hero card has a power, a catchphrase and 3 "you get" items (${JSON.stringify(squad)})`);
+    const subs = await page.$$eval('.origin .panel', ps => ps.map(p => ((p.querySelector('.sub') || {}).textContent || '').trim()));
+    ok(subs.length === 4 && subs.every(Boolean), `four origin panels, each with a subtitle (got ${JSON.stringify(subs)})`);
+    // hire a hero: utility belt and FAQ
+    ok(await page.$$eval('.belt .pouch', x => x.length) === 4, 'utility belt has 4 pouches');
+    const faqN = await page.$$eval('#faq details', x => x.length);
+    ok(faqN >= 6, `FAQ has at least 6 entries (got ${faqN})`);
+    await page.evaluate(() => document.querySelector('#faq summary').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.click('#faq summary');
+    ok(await page.$eval('#faq details', d => d.open), 'an FAQ entry opens on click');
+    // plan buttons preselect the form budget
+    await page.evaluate(() => document.querySelector('[data-pack="feast"]').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.click('[data-pack="feast"]');
+    ok(await page.$eval('input[name=budget][value=feast]', i => i.checked), '"Hire the Full Squad" preselects the Full Squad plan in the form');
+    // the form: an empty send focuses the name and shows four errors
+    await page.evaluate(() => document.getElementById('quote').scrollIntoView({ block: 'start', behavior: 'instant' }));
+    await page.click('#send');
+    const empty = await page.evaluate(() => ({ focus: document.activeElement && document.activeElement.id, errs: [...document.querySelectorAll('#quote .err')].filter(e => e.textContent.trim()).length }));
+    ok(empty.focus === 'f-name' && empty.errs === 4, `empty send focuses #f-name and shows 4 errors (${JSON.stringify(empty)})`);
+    // a 40-character shop name wraps inside the signal banner and the sky
+    const longName = 'Rahman Brothers Electronics and Mobiles!';
+    await page.fill('#f-name', 'Sadia Islam'); await page.fill('#f-biz', longName);
+    const fit = await page.evaluate(() => { const b = document.getElementById('signName').getBoundingClientRect(), l = document.querySelector('.sig-label').getBoundingClientRect(), s = document.querySelector('.sky').getBoundingClientRect(); return { inLabel: b.right <= l.right + .5 && b.left >= l.left - .5, inSky: l.right <= s.right + .5 && l.left >= s.left - .5, text: document.getElementById('signName').textContent }; });
+    ok(longName.length === 40 && fit.text === longName && fit.inLabel && fit.inSky, `a 40-character shop name stays inside the signal banner (${JSON.stringify(fit)})`);
+    // keyboard: Tab from the last field reaches the send button with a visible focus ring
+    await page.focus('#f-note'); await page.keyboard.press('Tab');
+    const ring = await page.evaluate(() => { const a = document.activeElement, cs = getComputedStyle(a); return { id: a.id, fv: a.matches(':focus-visible'), style: cs.outlineStyle, width: parseFloat(cs.outlineWidth) }; });
+    ok(ring.id === 'send' && ring.fv && ring.style !== 'none' && ring.width >= 2, `Tab reaches the send button with a visible focus ring (${JSON.stringify(ring)})`);
+    // a valid send shows SIGNAL RECEIVED and a WhatsApp link that carries the shop name
+    await page.check('#needs input[value="Website"]'); await page.fill('#f-contact', '+44 7700 900123');
+    await page.click('#send'); await page.waitForTimeout(1300);
+    const done = await page.evaluate(() => { const d = document.getElementById('done'); return { shown: !d.hidden && d.getBoundingClientRect().height > 0, text: d.textContent, wa: (document.getElementById('doneWa') || {}).href || '' }; });
+    ok(done.shown && /signal received/i.test(done.text), 'a valid send shows the SIGNAL RECEIVED card');
+    ok(done.wa.includes('8801732508485') && decodeURIComponent(done.wa).includes(longName), `the WhatsApp link after sending carries the shop name (${done.wa})`);
+  }
+  // currency: guessed from the time zone, switchable, and still right when localStorage throws
+  {
+    const cur = async (tz, blockStorage) => {
+      const c = await browser.newContext({ viewport: VIEWPORTS[which], timezoneId: tz, reducedMotion: rm ? 'reduce' : 'no-preference' });
+      const p = await c.newPage(); const errs = [];
+      p.on('pageerror', e => errs.push(e.message));
+      if (blockStorage) await p.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
+      await p.route('http://local.test/', r => r.fulfill({ body: html, contentType: 'text/html; charset=utf-8' }));
+      await p.goto('http://local.test/'); await p.waitForTimeout(300);
+      const first = await p.$eval('.plans [data-price="starter"]', e => e.textContent);
+      let usd = null;
+      if (!blockStorage) { await p.evaluate(() => document.querySelector('[data-cur="USD"]').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.click('[data-cur="USD"]'); usd = await p.$eval('.plans [data-price="starter"]', e => e.textContent); }
+      await c.close();
+      return { first, usd, errs };
+    };
+    const london = await cur('Europe/London', false), blocked = await cur('Europe/London', true);
+    out.currency = { london, blocked };
+    ok(london.first === '£149', `with time zone Europe/London the first plan shows £149 (got ${london.first})`);
+    ok(london.usd === '$179', `clicking $ USD shows $179 (got ${london.usd})`);
+    ok(blocked.first === '£149' && blocked.errs.length === 0, `with localStorage blocked the guessed currency still shows and nothing errors (${JSON.stringify(blocked)})`);
   }
 
   if (errors.length) failed.push(`page errors: ${errors.join(' | ')}`);

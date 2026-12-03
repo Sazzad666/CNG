@@ -515,6 +515,202 @@ SCENE_LABEL = ('Comic panel. At night on a city rooftop, a frazzled shop owner h
                'sunflower cursor onto the clouds. Three caped heroes have landed beside them, one still holding a doughnut. SAVED!')
 
 
+# ================================================================ sections below the hero
+def esc(s):
+    return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def glove(color=PINK, cls='glove'):
+    """A hero's gloved fist punching to the left, <svg viewBox="0 0 150 90">; speed lines trail to the right."""
+    L = f'stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"'
+    return (f'<svg class="{cls}" viewBox="0 0 150 90" aria-hidden="true" overflow="visible">'
+            f'<path d="M104 24h40M110 46h34M104 68h40" stroke="{INK}" stroke-width="4" stroke-linecap="round" opacity=".55"/>'
+            f'<rect x="72" y="26" width="34" height="40" rx="6" fill="{SUN}" {L}/><path d="M82 26v40M94 26v40" stroke="{INK}" stroke-width="2" opacity=".5"/>'
+            f'<path d="M76 20Q76 8 60 8H26Q6 8 6 30v30Q6 82 28 82h34Q76 82 76 70Z" fill="{color}" {L}/>'
+            f'<path d="M14 30h26M12 46h28M14 62h26" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round" opacity=".6"/>'
+            f'<path d="M40 56q20-4 30 10" fill="none" {L}/><path d="M20 18q6-6 16-4" fill="none" stroke="{PAPER}" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg>')
+
+
+def pow_sticker(word='POW!', fill=SUN, color=PINK):
+    return (f'<svg class="pow" viewBox="0 0 160 110" aria-hidden="true" overflow="visible">'
+            f'{sfx(word, 80, 55, 74, 46, rot=-10, size=40, cls="sfx", fill=fill, color=color)}</svg>')
+
+
+VILLAIN_INFO = [
+    ('almost-done', 'Dr. <span class="nw">Almost-Done</span>', 'Your cousin. Promised you a free website two years ago. It is still 12% done. Last seen choosing a font.', 'Captain Pixel', PINK),
+    ('dm-for-price', 'Captain <span class="nw">DM-for-Price</span>', 'Hides every price so customers have to ask. Most of them don’t. They buy next door instead.', 'Night Shift', MINT),
+    ('spinner', 'The Loading Spinner', 'Makes your page load for nine seconds. Customers leave at three. He hasn’t noticed.', 'The Speedster', SUN),
+    ('invisible', 'The Invisible Shop', 'Not on Google. Not on Maps. Your best customer walked past it twice this week.', 'Map Magnet', NIGHT),
+    ('bounce', 'Baron Bounce', 'Visitors arrive, find nothing to do, and leave. Rich in clicks. Broke in sales.', 'Megaphone', PINK),
+]
+
+
+def villains_html():
+    cards = []
+    for i, (slug, name, bio, by, col) in enumerate(VILLAIN_INFO):
+        left = slug == 'bounce'
+        stamp = 'Gone' if left else 'Defeated'
+        note = '<p class="left-note">He left. Typical.</p>' if left else ''
+        cards.append(
+            f'<article class="villain defeated" data-villain="{slug}" style="--tilt:{(-2.2, 1.8, -1.4, 2.4, -2)[i]}deg">'
+            f'<p class="wanted" aria-hidden="true">Wanted</p>'
+            f'<div class="mug">{villain(slug)}<span class="stamp" aria-hidden="true">{stamp}</span>'
+            f'{pow_sticker("WHIFF!" if left else "POW!")}{glove(HEROES[by]["kit"] if HEROES[by]["kit"] != PAPER else PINK)}</div>'
+            f'<h3>{name}</h3><p class="bio">{bio}</p>{note}'
+            f'<p class="by">{"Chased off" if left else "Defeated"} by <b>{esc(by)}</b></p></article>')
+    return ('<div class="wrap"><div class="sec-h"><p class="caption">Most wanted</p><h2 id="t-villains">The villains ruining your sales</h2>'
+            '<p>Every small shop has fought at least two of these. Scroll down and watch the squad deal with them.</p></div>'
+            f'<div class="posters">{"".join(cards)}</div></div>')
+
+
+SQUAD = [
+    ('Captain Pixel', 'Design', 'hips', 'flow', 'Makes your shop look like the expensive one across the street.', 'Bigger logo? No.',
+     ['A look that fits your shop', 'Designs you click through before we build', 'Photos that don’t look like 2009']),
+    ('The Speedster', 'Fast websites', 'point', 'flow', 'Pages open before your customer finishes blinking.', 'Loaded. You were saying?',
+     ['A site that loads in under 2 seconds', 'Works on every phone, old ones too', 'Hosting and set-up done for you']),
+    ('Night Shift', 'Online shops', 'thumbs', 'down', 'Sells while you sleep, and never asks for a day off.', 'Order 47. It’s 3am. You’re welcome.',
+     ['Every product with its price', 'Card, mobile wallet or cash on delivery', 'Order alerts on WhatsApp']),
+    ('Map Magnet', 'Google and SEO', 'wave', 'flap', 'Pulls every “near me” search straight to your door.', 'Found you. So did everyone else.',
+     ['Your Google Business Profile, done right', 'A pin on Maps with your hours', 'Pages written to be found']),
+    ('Megaphone', 'Ads', 'cheer', 'flow', 'Tells the right people about your offer. Loudly. Only them.', 'Not everyone. Just buyers.',
+     ['Facebook and Instagram ads', 'Google ads for people ready to buy', 'A monthly report in plain words']),
+]
+
+
+def squad_html():
+    cards = []
+    for name, job, pose, cape, power, catch, gets in SQUAD:
+        slug = HEROES[name]['slug']
+        lis = ''.join(f'<li><svg aria-hidden="true"><use href="#tick"/></svg>{g}</li>' for g in gets)
+        cards.append(
+            f'<article class="hero-card" data-hero="{slug}" style="--c:{HEROES[name]["suit"]}">'
+            f'<div class="pic"><span class="achoo" aria-hidden="true">Achoo!</span>{hero(name, pose, cape)}</div>'
+            f'<div class="txt"><p class="job">{job}</p><h3>{esc(name)}</h3>'
+            f'<p class="power"><b>Power:</b> {power}</p><p class="catch">“{catch}”</p>'
+            f'<p class="get-h">You get</p><ul class="gets">{lis}</ul></div></article>')
+    return ('<div class="wrap"><div class="sec-h"><p class="caption">Assemble!</p><h2 id="t-squad">The squad</h2>'
+            '<p>Five heroes, one for each job. Hire one, or call the whole team. They all answer the same WhatsApp.</p></div>'
+            f'<div class="cards">{"".join(cards)}</div></div>')
+
+
+ORIGIN_SUBS = ['“Free” turned out to be the most expensive word of your year.', 'He chose Comic Sans. On purpose.',
+               '14 missed calls. 0 websites.', 'Your domain expired. A dentist in Ohio owns it now.']
+
+
+def origin_html():
+    import json
+    panels = json.loads((ASSETS / 'panels.json').read_text())
+    out = []
+    for p, sub in zip(panels, ORIGIN_SUBS):
+        p = re.sub(r'\s*\n\s*', '', p).replace('class="bub"', 'class="say"').replace('#FFC72C', SUN).replace('#1C1A17', INK)
+        out.append(p.replace('</figure>', f'<p class="sub">{sub}</p></figure>'))
+    return ('<div class="wrap"><div class="sec-h"><p class="caption">Origin story</p><h2 id="t-origin">How Dr. <span class="nw">Almost-Done</span> was born</h2>'
+            '<p>Every villain starts somewhere. This one started with “I’ll do it this weekend.”</p></div>'
+            f'<div class="strip">{"".join(out)}</div></div>')
+
+
+CURRENCIES = [('BDT', '৳ BDT'), ('GBP', '£ GBP'), ('AED', 'AED'), ('USD', '$ USD')]
+PRICES = {
+    'starter': {'BDT': '৳18,000', 'GBP': '£149', 'AED': 'AED 659', 'USD': '$179'},
+    'main': {'BDT': '৳35,000', 'GBP': '£279', 'AED': 'AED 1,279', 'USD': '$349'},
+    'feast': {'BDT': '৳65,000', 'GBP': '£519', 'AED': 'AED 2,379', 'USD': '$649'},
+}
+PLANS = [
+    ('starter', 'Sidekick', 'Night Shift', 'snack', 'A one-page site that answers “price??” for you.',
+     ['One page with prices and photos', 'WhatsApp button on every screen', 'Works on every phone', 'Live in 7 days']),
+    ('main', 'Hero', 'Captain Pixel', 'hips', 'A proper website or a small online shop.',
+     ['Up to 6 pages or 30 products', 'Online orders and payments', 'Google set-up included', 'Live in 14 days']),
+    ('feast', 'Full Squad', 'Megaphone', 'cheer', 'Shop, Google and ads. Everyone flies in.',
+     ['Online shop, up to 200 products', 'Maps and search set-up', 'First month of ads run by us', 'A monthly report in plain words']),
+]
+BELT = [('Logo tidy-up', 'Sharp on screens, signs and stickers.'), ('Google set-up', 'Your shop on Search and Maps.'),
+        ('Help after launch', '30 days of fixes and questions.'), ('Pay in parts', 'Split it. Nobody judges.')]
+
+
+def hire_html():
+    cur = ''.join(f'<button type="button" data-cur="{c}" aria-pressed="{str(c == "USD").lower()}">{label}</button>' for c, label in CURRENCIES)
+    plans = []
+    for key, name, who, pose, line, inc in PLANS:
+        pick = key == 'main'
+        lis = ''.join(f'<li><svg aria-hidden="true"><use href="#tick"/></svg>{x}</li>' for x in inc)
+        plans.append(
+            f'<article class="plan{" pick" if pick else ""}">{"<span class=pick-tag>Our pick</span>" if pick else ""}'
+            f'<div class="plan-top"><div><h3>{name}</h3><p class="line">{line}</p></div>{hero(who, pose, "down", cls="plan-fig")}</div>'
+            f'<p class="price"><small>from</small> <b data-price="{key}">{PRICES[key]["USD"]}</b> <small>one time</small></p>'
+            f'<ul>{lis}</ul><a class="btn{" btn--sun" if pick else ""}" href="#signal" data-pack="{key}">Hire the {name} {ARROW}</a></article>')
+    belt = ''.join(f'<li class="pouch"><b>{t}</b><span>{d}</span></li>' for t, d in BELT)
+    return ('<div class="wrap"><div class="sec-h"><p class="caption">Rates for heroes</p><h2 id="t-hire">Hire a hero</h2>'
+            '<p>A fixed price before any work starts. No payment until you say yes.</p></div>'
+            f'<div class="cur" role="group" aria-label="Show prices in">{cur}</div>'
+            f'<div class="plans">{"".join(plans)}</div>'
+            f'<div class="belt"><p class="belt-h"><b>Utility belt.</b> Free with every plan.</p><ul>{belt}</ul></div></div>')
+
+
+FAQ = [
+    ('Is the quote really free?', 'Yes. You get a fixed price and a plan within one working day. You pay nothing until you say yes.'),
+    ('The logo needs to be bigger.', 'It doesn’t. We’ll show you both, and you’ll pick the smaller one. Everyone does.'),
+    ('Will it work on my uncle’s Nokia?', 'If it has a browser, yes. If it only has Snake, he can still call us.'),
+    ('Can my cousin help?', 'Lovely. He can hold the torch. Just keep him away from the fonts.'),
+    ('How do I pay?', 'Card or bank transfer anywhere, bKash or Nagad in Bangladesh. You can split it into parts.'),
+    ('You’re in Dhaka. I’m in London, Dubai or New York.', 'Works fine. Calls in your hours, updates on WhatsApp or email, invoices in your currency.'),
+    ('What if I don’t like the design?', 'We change it before we build anything. You click through it first, then we build.'),
+]
+
+
+def faq_html():
+    items = ''.join(f'<details><summary><span class="q">{q}</span><span class="pl" aria-hidden="true"></span></summary><p class="a">{a}</p></details>' for q, a in FAQ)
+    return ('<div class="wrap faq-grid"><div class="sec-h"><p class="caption">Letters page</p><h2 id="t-faq">Questions from worried citizens</h2>'
+            '<p>Still unsure? Ask the hotline. A real person answers, usually within the hour.</p></div>'
+            f'<div class="qs">{items}</div></div>')
+
+
+def sky_html():
+    """The small night sky above the form: the Cursor Signal on a cloud, a beam from below, the shop's name on a banner."""
+    sx, sy, r = 150, 62, 40
+    s = [f'<rect width="300" height="170" fill="{NIGHT}"/>',
+         ''.join(star(x, y, rr, c) for x, y, rr, c in [(24, 24, 4, PAPER), (70, 54, 3, SUN), (240, 22, 4, PAPER), (276, 70, 3, SUN), (40, 96, 3, PAPER)]),
+         cloud([(96, 70, 18), (122, 56, 24), (150, 50, 28), (182, 56, 24), (206, 72, 18), (150, 82, 22)], cls='cloud'),
+         f'<path class="sky-beam" style="transform-origin:150px 190px" d="M140 190L{sx - r} {sy}L{sx + r} {sy}L160 190Z" fill="{SUN}" opacity=".35"/>',
+         f'<g class="sky-signal" style="transform-origin:{sx}px {sy}px"><circle cx="{sx}" cy="{sy}" r="{r}" fill="#FFF3C4" stroke="{SUN}" stroke-width="5"/>'
+         f'<g transform="translate({sx - 24 * 1.45:.1f} {sy - 24 * 1.45:.1f}) scale(1.45)">{logo_inner()}</g></g>']
+    return f'<svg viewBox="0 0 300 170" aria-hidden="true" preserveAspectRatio="xMidYMid slice">{"".join(s)}</svg>'
+
+
+def form_html():
+    budget = ''.join(f'<label><input type="radio" name="budget" value="{k}"{" checked" if k == "main" else ""}><span>{n}<small data-price="{k}">{PRICES[k]["USD"]}</small></span></label>'
+                     for k, n, *_ in PLANS) + '<label><input type="radio" name="budget" value="bigger"><span>Bigger<small>Let’s talk</small></span></label>'
+    needs = ''.join(f'<label><input type="checkbox" name="need" value="{v}"><span>{t}</span></label>' for v, t in [
+        ('Website', 'A website'), ('Online shop', 'An online shop'), ('Ads', 'Ads that sell'), ('Google and SEO', 'Google and SEO'), ('Not sure', 'Not sure yet')])
+    when = ''.join(f'<label><input type="radio" name="when" value="{v}"{" checked" if v == "Whenever" else ""}><span>{v}</span></label>' for v in ('Whenever', 'This month', 'Yesterday'))
+    return f'''<div class="wrap"><div class="sec-h"><p class="caption">Hotline open</p><h2 id="t-signal">Send the signal</h2><p>Fill in the blanks. A hero (also a designer) replies within one working day with a fixed price and a plan.</p></div>
+<div class="sig-grid">
+<div class="sky-col"><div class="sky">{sky_html()}<p class="sig-label"><small>Signal for</small><b id="signName">Your shop</b></p></div>
+<dl class="sum"><dt>Shop</dt><dd id="tBiz">Not named yet</dd><dt>Send</dt><dd id="tNeed">Pick a hero</dd><dt>Plan</dt><dd id="tBudget">Hero</dd><dt>When</dt><dd id="tWhen">Whenever</dd></dl></div>
+<form class="letter" id="quote" novalidate>
+<div id="formBody">
+<p class="ml-hello">Dear Click &amp; Grow,</p>
+<p class="ml-line"><label for="f-name">My name is</label> <span class="ml-in"><input id="f-name" autocomplete="name" placeholder="your name" aria-describedby="e-name"></span> <label for="f-biz">and I run</label> <span class="ml-in"><input id="f-biz" autocomplete="organization" maxlength="40" placeholder="shop name" aria-describedby="e-biz"></span><span class="ml-dot">.</span></p>
+<p class="err" id="e-name"></p><p class="err" id="e-biz"></p>
+<fieldset class="group"><legend>Please send <span class="opt">(pick any)</span></legend><div class="chips" id="needs">{needs}</div><p class="err" id="e-need"></p></fieldset>
+<fieldset class="group"><legend>Plan</legend><div class="chips" id="budget">{budget}</div></fieldset>
+<fieldset class="group"><legend>and I need it</legend><div class="chips" id="when">{when}</div></fieldset>
+<p class="ml-line"><label for="f-contact">Reach me at</label> <span class="ml-in wide"><input id="f-contact" autocomplete="email" placeholder="WhatsApp number or email" aria-describedby="e-contact"></span><span class="ml-dot">.</span></p>
+<p class="err" id="e-contact"></p>
+<p class="ml-line"><label for="f-note">PS:</label> <span class="ml-in wide"><input id="f-note" placeholder="my cousin started a site, please save it"></span></p>
+<div class="submit-row"><button class="btn btn--sun" type="submit" id="send">Send the signal {ARROW}</button><small>Free quote. No payment until you say yes.</small></div>
+</div>
+<div class="done" id="done" hidden>
+<div class="done-fig">{hero("The Speedster", "thumbs", "flow", cls="done-hero")}</div>
+<p class="stamp-big">Signal received</p>
+<h3 id="doneTitle">A hero is on the way.</h3>
+<p>A hero (also a designer) will reply within one working day. Want it faster? Send it on WhatsApp too.</p>
+<a class="btn" id="doneWa" href="{WA}" target="_blank" rel="noopener"><span class="wa">{WA_ICO}</span>Send it on WhatsApp</a>
+<p class="fine">This page is a preview, so the form itself sent nothing yet.</p>
+</div>
+<p class="sr" role="status" aria-live="polite" id="live"></p>
+</form></div></div>'''
+
+
 # ================================================================ build
 def build():
     tpl = (HERE / 'template.html').read_text()
@@ -528,6 +724,13 @@ def build():
         '%%ARROW%%': ARROW,
         '%%HERO_SCENE%%': hero_scene(),
         '%%SCENE_LABEL%%': SCENE_LABEL,
+        '%%VILLAINS%%': villains_html(),
+        '%%SQUAD%%': squad_html(),
+        '%%ORIGIN%%': origin_html(),
+        '%%HIRE%%': hire_html(),
+        '%%FAQ%%': faq_html(),
+        '%%FORM%%': form_html(),
+        '%%PRICES%%': __import__('json').dumps(PRICES, ensure_ascii=False),
     }
     html = tpl
     for k, v in tokens.items():
