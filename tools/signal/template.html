@@ -1,5 +1,6 @@
 <title>Click &amp; Grow: Stuck? Send the signal. We save you.</title>
 <meta name="description" content="Click & Grow builds websites, online shops and ads for small shops everywhere. Stuck? Send the signal and our squad flies in. Based in Dhaka. Free quote, no payment until you say yes.">
+<meta name="theme-color" content="#FFFBF2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Bangers&display=swap">
@@ -12,7 +13,7 @@
    stickers only. Finished frames are the default; motion only plays scenes into them.
    ===================================================================== */
 :root{
-  --sun:#FFD23F; --pink:#EE4266; --mint:#3BCEAC; --night:#101A4A; --ink:#14110F; --paper:#FFF8E7;
+  --sun:#FFC72C; --pink:#EE4266; --mint:#3BCEAC; --night:#101A4A; --ink:#1C1A17; --paper:#FFFBF2; --green:#006A4E; --green-d:#004D38; --pink-ink:#B3123A;
   --ink-2:#4A4038; --line:#E9DDBF; --white:#FFFFFF;
   --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --sfx:"Bangers","Archivo",system-ui,sans-serif;
@@ -50,7 +51,7 @@ main{overflow-x:clip}
 /* buttons: ink outline, hard comic shadow */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 22px;border-radius:10px;border:var(--b) solid var(--ink);background:var(--white);color:var(--ink);box-shadow:4px 4px 0 var(--ink);font:800 17px/1 var(--body);font-stretch:92%;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out),background-color 160ms}
 .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-@media (hover:hover) and (pointer:fine){.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}.btn--sun:hover{background:#FFDB5C}}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}.btn--sun:hover{background:#FFD45A}}
 .btn--sun{background:var(--sun)}
 .btn svg{width:22px;height:22px;flex:none}
 .btn .wa{color:#1E9E62}
@@ -60,7 +61,8 @@ main{overflow-x:clip}
 .head .wrap{height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:14px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--body);white-space:nowrap;min-height:44px}
 .logo svg{width:40px;height:40px;flex:none}
-.logo .amp{color:var(--pink)}
+.logo .amp{color:var(--green)}
+.foot .logo .amp{color:var(--sun)}
 .head nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
 .head nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-weight:700;font-stretch:90%;text-decoration:none;border-radius:8px}
 @media (hover:hover) and (pointer:fine){.head nav a:hover{background:var(--sun)}}
@@ -76,7 +78,7 @@ main{overflow-x:clip}
 .hero-top{grid-area:top;align-self:end;display:grid;gap:18px;justify-items:start}
 .hero h1{font-size:clamp(46px,6.3vw,98px);text-transform:uppercase;text-wrap:initial}
 .hero h1 span{display:block}
-.hero h1 .l3{color:var(--pink);text-shadow:3px 3px 0 var(--ink)}
+.hero h1 .l3{color:var(--green);text-shadow:3px 3px 0 var(--sun)}
 .hero-bottom{grid-area:bottom;align-self:start;display:grid;gap:18px}
 .lede{font-size:clamp(17px,1.45vw,20px);line-height:1.5;color:var(--ink-2);max-width:31em;text-wrap:pretty}
 .lede b{color:var(--ink)}
@@ -116,27 +118,26 @@ main{overflow-x:clip}
 .villain h3{font-size:27px;text-transform:uppercase}
 .villain .bio{font-size:15px;line-height:1.45;color:var(--ink-2)}
 .villain .by{font:700 14px/1.3 var(--body);border-top:2px dashed var(--ink);padding-top:8px;margin-top:2px}
-.villain .left-note{font:800 15px/1.3 var(--body);color:#B3123A}
-.stamp{position:absolute;left:50%;top:80%;padding:3px 10px;border:4px solid var(--pink);border-radius:6px;color:var(--pink);font:900 24px/1 var(--body);font-stretch:70%;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,248,231,.82);transform:translate(-50%,-50%) rotate(-14deg);opacity:0}
+.villain .left-note{font:800 15px/1.3 var(--body);color:var(--pink-ink)}
+.stamp{position:absolute;left:50%;top:80%;padding:3px 10px;border:4px solid var(--pink);border-radius:6px;color:var(--pink);font:900 24px/1 var(--body);font-stretch:70%;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,251,242,.82);transform:translate(-50%,-50%) rotate(-14deg);opacity:0}
 .villain.defeated .stamp{opacity:1}
 .villain .pow{position:absolute;width:46%;right:2%;top:4%;opacity:0;pointer-events:none}
 .villain[data-villain="bounce"].defeated .villain-fig{opacity:.28}
 .villain .glove{position:absolute;width:44%;right:-2%;top:30%;opacity:0;pointer-events:none}
 
 /* ===================================================================== THE SQUAD */
-.squad{background:var(--sun);border-bottom:var(--b) solid var(--ink)}
-.squad .sec-h p:not(.caption){color:var(--ink)}
-.squad .caption{background:var(--white)}
+.squad{background:var(--green);color:var(--paper);border-bottom:var(--b) solid var(--ink);background-image:radial-gradient(circle,rgba(255,251,242,.10) 1.4px,transparent 1.9px);background-size:12px 12px}
+.squad .sec-h p:not(.caption){color:var(--paper)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(214px,1fr));gap:18px}
-.hero-card{background:var(--paper);border:var(--b) solid var(--ink);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.hero-card{color:var(--ink);background:var(--paper);border:var(--b) solid var(--ink);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
 .hero-card .pic{position:relative;height:190px;display:grid;place-items:end center;padding-top:14px;background:var(--c);border-bottom:var(--b) solid var(--ink);background-image:radial-gradient(circle,rgba(20,17,15,.18) 1.4px,transparent 1.9px);background-size:9px 9px}
-.hero-card[data-hero="mapmagnet"] .pic{--dot:rgba(255,248,231,.3)}
+.hero-card[data-hero="mapmagnet"] .pic{--dot:rgba(255,251,242,.3)}
 .hero-card .hero-fig{height:172px;width:auto;overflow:visible}
 .hero-card .txt{padding:14px 16px 18px;display:grid;gap:7px;align-content:start}
 .hero-card .job{font:800 13px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 .hero-card h3{font-size:30px;text-transform:uppercase}
 .hero-card .power{font-size:15px;line-height:1.45}
-.hero-card .catch{font:800 italic 17px/1.3 var(--body);color:#C42B4D}
+.hero-card .catch{font:800 italic 17px/1.3 var(--body);color:var(--green)}
 .hero-card .get-h{font:800 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
 .gets,.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px;line-height:1.35}
 .gets li,.plan li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start}
@@ -148,7 +149,7 @@ main{overflow-x:clip}
 
 /* ===================================================================== ORIGIN STORY */
 .origin{background:var(--night);color:var(--paper)}
-.origin .sec-h p:not(.caption){color:rgba(255,248,231,.85)}
+.origin .sec-h p:not(.caption){color:rgba(255,251,242,.85)}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .panel{position:relative;margin:0;background:var(--bg,#FFF1C2);border:var(--b) solid var(--ink);box-shadow:5px 5px 0 #000;color:var(--ink);display:grid;grid-template-rows:auto auto 1fr;overflow:hidden}
 .panel svg{display:block;width:100%;height:auto}
@@ -162,14 +163,14 @@ main{overflow-x:clip}
 .cur button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
 .plan{position:relative;background:var(--white);border:var(--b) solid var(--ink);border-radius:12px;box-shadow:var(--shadow);padding:20px;display:grid;gap:14px;align-content:start;grid-template-rows:auto auto 1fr auto}
-.plan.pick{background:#FFF3C4;box-shadow:8px 8px 0 var(--pink)}
-.pick-tag{position:absolute;top:-15px;right:16px;background:var(--pink);color:var(--ink);border:var(--b) solid var(--ink);border-radius:999px;padding:5px 12px;font:800 13px/1 var(--body);text-transform:uppercase;letter-spacing:.06em}
+.plan.pick{background:#FFF1C9;box-shadow:8px 8px 0 var(--green)}
+.pick-tag{position:absolute;top:-15px;right:16px;background:var(--green);color:var(--paper);border:var(--b) solid var(--ink);border-radius:999px;padding:5px 12px;font:800 13px/1 var(--body);text-transform:uppercase;letter-spacing:.06em}
 .plan-top{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:10px;align-items:end}
 .plan h3{font-size:36px;text-transform:uppercase}
 .plan .line{font-size:15px;line-height:1.4;color:var(--ink-2);margin-top:6px}
 .plan-fig{width:74px;height:auto;overflow:visible}
 .price{border-block:2px dashed var(--ink);padding-block:10px}
-.price b{font:900 40px/1 var(--body);font-stretch:72%;white-space:nowrap}
+.price b{font:900 40px/1 var(--body);font-stretch:72%;white-space:nowrap;font-variant-numeric:tabular-nums}
 .price small{font-size:14px;font-weight:700;color:var(--ink-2)}
 .plan .btn{width:100%;white-space:normal;text-align:center}
 .belt{margin-top:28px;background:var(--ink);color:var(--paper);border-radius:12px;padding:16px;display:grid;gap:12px}
@@ -209,10 +210,11 @@ main{overflow-x:clip}
 .ml-in{display:inline-block;min-width:min(240px,100%);max-width:100%;vertical-align:baseline}
 .ml-in.wide{min-width:min(320px,100%)}
 .ml-in input{width:100%;font-size:18px;font-weight:700;border:0;border-bottom:3px solid var(--ink);background:transparent;padding:4px 2px;border-radius:0;min-height:44px}
-.ml-in input:focus{outline:none;border-bottom-color:var(--pink);background:#FFF3C4}
+.ml-in input:focus{outline:none;border-bottom-color:var(--pink);background:#FFF1C9}
 .ml-in input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .ml-in input[aria-invalid="true"]{border-bottom-color:var(--pink);background:#FDE3E9}
-.err{color:#B3123A;font:700 14px/1.3 var(--body)}.err:empty{display:none}
+.err-sum{margin:0 0 14px;padding:12px 14px;border:var(--b) solid var(--ink);border-radius:10px;background:#FDE3E9;color:var(--ink);font:600 15px/1.4 var(--body)}.err-sum ul{margin:6px 0 0;padding-left:18px}.err-sum a{color:var(--pink-ink);font-weight:800;text-decoration:underline}.err-sum:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.err{color:var(--pink-ink);font:700 14px/1.3 var(--body)}.err:empty{display:none}
 .group{border:0;padding:0;margin:14px 0 8px}
 .group legend{font-weight:800;font-size:17px;margin-bottom:8px;padding:0}
 .opt{font-weight:500;color:var(--ink-2)}
@@ -264,19 +266,97 @@ main{overflow-x:clip}
   .qs summary{font-size:16px}
 }
 
+/* ===================================================================== TICKER */
+.ticker{display:flex;align-items:stretch;background:var(--ink);color:var(--paper);border-block:var(--b) solid var(--ink);overflow:hidden;font:700 15px/1.3 var(--body)}
+.tk-tag{flex:none;display:flex;align-items:center;padding:0 14px;background:var(--sun);color:var(--ink);font:900 15px/1 var(--body);font-stretch:70%;letter-spacing:.08em;text-transform:uppercase}
+.tk-win{flex:1;min-width:0;overflow:hidden}
+.tk-list{display:flex;width:max-content;list-style:none;margin:0;padding:0}
+.tk-list li{padding:12px 28px 12px 0;white-space:nowrap}
+.tk-list li::after{content:"";display:inline-block;width:8px;height:8px;margin-left:28px;border-radius:50%;background:var(--sun);vertical-align:middle}
+@media (prefers-reduced-motion:no-preference){.tk-list.run{animation:tk 70s linear infinite}.ticker:hover .tk-list{animation-play-state:paused}}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk-win{overflow-x:auto}}
+
+/* ===================================================================== HONEST COMPARISON */
+.compare{background:var(--paper)}
+.cmp{border:var(--b) solid var(--ink);border-radius:12px;overflow:hidden;background:var(--white);box-shadow:var(--shadow)}
+.cmp-row{display:grid;grid-template-columns:minmax(0,.7fr) repeat(3,minmax(0,1fr));border-top:2px solid var(--line)}
+.cmp-row:first-child{border-top:0}
+.cmp-row>span{padding:14px 16px;font-size:16px;line-height:1.35}
+.cmp-row>span:first-child{font-weight:800}
+.cmp-head>span{font:900 22px/1 var(--body);font-stretch:70%;text-transform:uppercase;background:var(--paper);border-bottom:var(--b) solid var(--ink)}
+.cmp .us{background:#E3F2EC;font-weight:700;color:var(--green-d)}
+.cmp-head .us{background:var(--green);color:var(--paper)}
+.cmp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px}
+.txt-link{font-weight:800;color:var(--green);text-decoration:underline;text-decoration-thickness:2px;min-height:44px;display:inline-flex;align-items:center}
+.note a{font-weight:800;color:var(--green)}
+
+/* ===================================================================== HOW A RESCUE WORKS */
+.steps{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:start;background:var(--white);border:var(--b) solid var(--ink);border-radius:10px;padding:14px}
+.steps .n{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;font:900 22px/1 var(--body)}
+.steps b{font-size:18px}.steps li>span:last-child{font-size:15px;line-height:1.4;color:var(--ink-2)}
+.hero-card .alias{font-size:14px;line-height:1.4;font-style:italic;color:var(--ink-2)}
+.hero-card .weak{font-size:15px;line-height:1.45}
+@media (max-width:1000px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+  .cmp-head{display:none}
+  .cmp-row{grid-template-columns:repeat(3,minmax(0,1fr));border-top:var(--b) solid var(--ink)}
+  .cmp-row:nth-child(2){border-top:0}
+  .cmp-row>span{padding:8px 10px;font-size:14px}
+  .cmp-row>span:first-child{grid-column:1/-1;background:var(--ink);color:var(--paper);padding:6px 10px;font-size:14px}
+  .cmp-row>span[data-l]::before{content:attr(data-l);display:block;font:800 11px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px}
+  .cmp-row>span.us::before{color:var(--green-d)}
+  .steps li{padding:10px 12px}.steps b{font-size:16px}
+  .hero-card .alias{font-size:13px}.hero-card .weak{font-size:14px}
+}
+
+/* ===================================================================== PHONE: tighter rhythm so the longer story still reads fast */
+@media (max-width:600px){
+  .sec{padding-block:40px}
+  .sec-h{margin-bottom:18px;gap:8px}
+  .sec-h h2{font-size:clamp(36px,11vw,48px)}
+  .villain .wanted{display:none}
+  .villain .mug{grid-row:span 3}
+  .gets{display:block;font-size:14px;line-height:1.45}
+  .gets li{display:inline}
+  .gets li svg{display:none}
+  .gets li+li::before{content:" · ";font-weight:800;color:var(--green)}
+  .hero-card .get-h{margin-top:2px}
+  .plan-fig{width:54px}.plan-top{grid-template-columns:minmax(0,1fr) 54px}
+  .plan ul{gap:4px;font-size:14px}
+  .plan .line{margin-top:4px;font-size:14px}
+  .steps{gap:8px;margin-bottom:18px}
+  .steps li{grid-template-columns:34px minmax(0,1fr)}
+  .steps .n{width:34px;height:34px;font-size:18px}
+  .belt{margin-top:20px;padding:12px}
+  .qs summary{min-height:48px;padding:10px 14px}
+  .group{margin:10px 0 6px}
+  .ml-line{line-height:2.1}
+}
+
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--sun);color:var(--ink);border:var(--b) solid var(--ink);border-radius:8px;padding:10px 14px;font-weight:800}
+.skip:focus{top:12px}
+.btn,.cur button,.chips span,.replay,.qs summary,.tk-pause{touch-action:manipulation}
+@media (hover:hover) and (pointer:fine){.chips span:hover{background:#FFF1C9}.cur button:not([aria-pressed="true"]):hover{background:var(--sun)}}
+.tk-pause{flex:none;min-width:44px;min-height:44px;border:0;border-left:2px solid rgba(255,251,242,.3);background:var(--ink);color:var(--paper);font:800 13px/1 var(--body);cursor:pointer;padding:0 12px}
+.ticker.paused .tk-list{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.tk-pause{display:none}}
+
 /* ===================================================================== FOOTER */
-.foot{background:var(--night);color:var(--paper);padding-block:44px 48px;border-top:var(--b) solid var(--ink)}
+.foot{background:var(--green-d);color:var(--paper);padding-block:44px 48px;border-top:var(--b) solid var(--ink)}
 .foot .wrap{display:grid;gap:22px}
 .foot .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
 .foot .logo{color:var(--paper)}
 .foot .say{font:900 clamp(26px,3.4vw,40px)/1 var(--body);font-stretch:68%;text-transform:uppercase;max-width:20em}
 .foot .say em{font-style:normal;color:var(--sun)}
-.foot .row{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;border-top:2px dashed rgba(255,248,231,.35);padding-top:16px}
+.foot .row{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;border-top:2px dashed rgba(255,251,242,.35);padding-top:16px}
 .foot nav{display:flex;flex-wrap:wrap;gap:0 20px}
 .foot nav a,.foot .wa-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:none}
 .foot .wa-link svg{width:20px;height:20px;color:var(--mint)}
 @media (hover:hover) and (pointer:fine){.foot nav a:hover,.foot .wa-link:hover{color:var(--sun)}}
-.foot .credits{font-size:14px;color:rgba(255,248,231,.78)}
+.foot .fact{font:700 16px/1.4 var(--body);color:var(--sun)}
+.foot .credits{font-size:14px;color:rgba(255,251,242,.78)}
 .foot .credits b{color:var(--paper)}
 
 /* ===================================================================== PHONE BAR */
@@ -292,21 +372,22 @@ main{overflow-x:clip}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>%%SYMBOLS%%</defs></svg>
 %%CZ%%
 
+<a class="skip" href="#main">Skip to content</a>
 <!-- ===== HEADER ===== -->
 <header class="head">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Click and Grow, back to the top">%%LOGO%%<span>Click<span class="amp">&amp;</span>Grow</span></a>
+    <a class="logo" href="#top" aria-label="Click and Grow, back to the top">%%LOGO%%<span translate="no">Click<span class="amp">&amp;</span>Grow</span></a>
     <nav aria-label="Main"><ul><li><a href="#villains">Villains</a></li><li><a href="#squad">The squad</a></li><li><a href="#hire">Hire a hero</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
     <a class="btn btn--sun" href="#signal">Send the signal</a>
   </div>
 </header>
 
-<main>
+<main id="main">
   <!-- ===== HERO: the rooftop, the signal, SAVED! (Task 2 plays the sequence into this final frame) ===== -->
   <section class="hero" id="top" data-state="saved" aria-labelledby="t-hero">
     <div class="wrap hero-grid">
       <div class="hero-top">
-        <p class="caption">Meanwhile, on a rooftop near you...</p>
+        <p class="caption">Meanwhile, on a rooftop near you…</p>
         <h1 id="t-hero"><span class="l1">Stuck?</span> <span class="l2">Send the signal.</span> <span class="l3">We save you.</span></h1>
       </div>
       <div class="stage">
@@ -314,12 +395,12 @@ main{overflow-x:clip}
         <button type="button" class="replay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M4 3.5V8h4.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay<span class="sr"> the rescue</span></button>
       </div>
       <div class="hero-bottom">
-        <p class="lede">Website stuck at 12%? Customers asking “price??” all day? Flip the switch. Our squad builds <b>websites, online shops and ads</b> for small shops everywhere. Based in Dhaka.</p>
+        <p class="lede">Website stuck at 12% since your cousin “got busy”? Customers asking “price??” forty times a day? Flip the switch. Five slightly tired heroes build <b>websites, online shops and ads</b> for small shops everywhere. Based in Dhaka. Powered by tea.</p>
         <div class="acts">
           <a class="btn btn--sun" href="#signal">Send the signal %%ARROW%%</a>
           <a class="btn" href="%%WA%%" target="_blank" rel="noopener"><span class="wa">%%WA_ICO%%</span>Call the hotline</a>
         </div>
-        <p class="note"><b>Free quote.</b> No payment until you say yes.</p>
+        <p class="note"><b>Free quote.</b> No payment until you say yes. Not ready? <a href="#signal" data-checkup>Get a free website check-up</a>.</p>
       </div>
     </div>
   </section>
@@ -459,21 +540,25 @@ main{overflow-x:clip}
   })();
   </script>
 
+
+
+
+
+
+  <!-- ===== BREAKING NEWS TICKER (random order each visit) ===== -->
+  %%TICKER%%
   <!-- ===== VILLAINS: wanted posters (Task 3) ===== -->
   <section class="sec villains" id="villains" aria-labelledby="t-villains">%%VILLAINS%%</section>
-
-  <!-- ===== THE SQUAD: five heroes, one per service (Task 4) ===== -->
-  <section class="sec squad" id="squad" aria-labelledby="t-squad">%%SQUAD%%</section>
-
   <!-- ===== ORIGIN STORY: the cousin comic (Task 4) ===== -->
   <section class="sec origin" id="origin" aria-labelledby="t-origin">%%ORIGIN%%</section>
-
+  <!-- ===== THE HONEST COMPARISON ===== -->
+  <section class="sec compare" id="compare" aria-labelledby="t-compare">%%COMPARE%%</section>
+  <!-- ===== THE SQUAD: five heroes, one per service (Task 4) ===== -->
+  <section class="sec squad" id="squad" aria-labelledby="t-squad">%%SQUAD%%</section>
   <!-- ===== HIRE A HERO: plans and the utility belt (Task 5) ===== -->
   <section class="sec hire" id="hire" aria-labelledby="t-hire">%%HIRE%%</section>
-
   <!-- ===== FAQ: questions from worried citizens (Task 5) ===== -->
   <section class="sec faq" id="faq" aria-labelledby="t-faq">%%FAQ%%</section>
-
   <!-- ===== SEND THE SIGNAL: the form (Task 6) ===== -->
   <section class="sec signal-form" id="signal" aria-labelledby="t-signal">%%FORM%%</section>
 </main>
@@ -482,7 +567,7 @@ main{overflow-x:clip}
 <footer class="foot">
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="#top" aria-label="Click and Grow, back to the top">%%LOGO%%<span>Click<span class="amp">&amp;</span>Grow</span></a>
+      <a class="logo" href="#top" aria-label="Click and Grow, back to the top">%%LOGO%%<span translate="no">Click<span class="amp">&amp;</span>Grow</span></a>
       <p class="say">Stuck? <em>Send the signal.</em></p>
     </div>
     <div class="row">
@@ -490,6 +575,7 @@ main{overflow-x:clip}
       <a class="wa-link" href="%%WA%%" target="_blank" rel="noopener">%%WA_ICO%%WhatsApp: +880 1732-508485</a>
       <nav aria-label="Footer"><a href="#villains">Villains</a><a href="#squad">The squad</a><a href="#hire">Hire a hero</a><a href="#faq">FAQ</a></nav>
     </div>
+    <p class="fact" id="fact" hidden></p>
     <p class="credits"><b>No cousins were harmed. Dr. Almost-Done remains at large.</b> © 2026 Click &amp; Grow.</p>
   </div>
 </footer>
@@ -512,6 +598,21 @@ main{overflow-x:clip}
     io.observe(el);
   };
   const below = el => el.getBoundingClientRect().top > innerHeight;
+
+  /* ===== TICKER: shuffled every visit, duplicated once so the loop is seamless ===== */
+  const tk = $('.tk-list');
+  if (tk) {
+    const items = $$('li', tk);
+    while (items.length) tk.appendChild(items.splice(Math.floor(Math.random() * items.length), 1)[0]);
+    if (!reduce) { $$('li', tk).forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); tk.appendChild(c); }); tk.classList.add('run'); }
+  }
+  const tkBtn = $('.tk-pause');
+  if (tkBtn) tkBtn.addEventListener('click', () => { const p = $('.ticker').classList.toggle('paused'); tkBtn.textContent = p ? 'Play' : 'Pause'; tkBtn.setAttribute('aria-pressed', String(p)); });
+  /* ===== FOOTER: one random hero fact per visit ===== */
+  const FACTS = ['Hero fact: Night Shift has never seen the sun. He says it “looks overrated”.', 'Hero fact: Captain Pixel once fixed the spacing on a wedding menu. Uninvited.',
+    'Hero fact: The Speedster read this sentence before it was written.', 'Hero fact: Megaphone’s whisper registers on earthquake sensors.',
+    'Hero fact: Map Magnet knows where your cousin is. She’s not telling.', 'Hero fact: the pigeon on our roof has a desk now.'];
+  const fact = $('#fact'); if (fact) { fact.textContent = FACTS[Math.floor(Math.random() * FACTS.length)]; fact.hidden = false; }
 
   /* ===== VILLAINS: posters below the fold wait un-punched; on view a glove punches in, POW, the poster tilts and gets stamped.
      Baron Bounce leaves before the punch lands. The markup is the finished frame (every poster .defeated). ===== */
@@ -583,6 +684,7 @@ main{overflow-x:clip}
   }
   if (qf) {
     qf.addEventListener('input', ticket); qf.addEventListener('change', ticket);
+    $$('[data-checkup]').forEach(a => a.addEventListener('click', () => { const c = $('#needs input[value="Free check-up"]'); if (c) { c.checked = true; ticket(); } }));
     $$('[data-pack]').forEach(a => a.addEventListener('click', () => { const r = $(`input[name=budget][value="${a.dataset.pack}"]`); if (r) { r.checked = true; ticket(); } }));
     const okContact = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || /^\+?\d{8,15}$/.test(v.trim().replace(/[\s()-]/g, ''));
     const fieldErr = { 'f-name': '#e-name', 'f-biz': '#e-biz', 'f-contact': '#e-contact' };
@@ -597,7 +699,10 @@ main{overflow-x:clip}
         [ct, '#e-contact', okContact(ct.value) ? '' : 'Add a WhatsApp number or an email we can reply to.']];
       let first = null;
       errs.forEach(([el, eid, msg]) => { $(eid).textContent = msg; if (el.type !== 'checkbox') el.setAttribute('aria-invalid', String(!!msg)); if (msg && !first) first = el; });
-      if (first) { first.focus(); live.textContent = 'Please check the highlighted fields.'; if (!reduce) A(qf, [{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 320 }); return; }
+      const sum = $('#errSum'), bad = errs.filter(x => x[2]);
+      sum.hidden = !bad.length; $('ul', sum).innerHTML = '';
+      bad.forEach(([el, , msg]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + (el.id || 'needs'); a.textContent = msg; a.addEventListener('click', ev => { ev.preventDefault(); el.focus(); }); li.appendChild(a); $('ul', sum).appendChild(li); });
+      if (first) { sum.focus(); live.textContent = 'Please check the highlighted fields.'; if (!reduce) A(qf, [{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 320 }); return; }
       const btn = $('#send'); btn.disabled = true; btn.firstChild.textContent = 'Sending the signal… ';
       if (!reduce) {
         A($('.sky-beam'), [{ transform: 'rotate(-35deg)', opacity: .1 }, { transform: 'rotate(12deg)', opacity: .6, offset: .6 }, { transform: 'rotate(0)', opacity: .35 }], { duration: 800, easing: OUT });

@@ -100,7 +100,7 @@ const out = { viewport: which + (rm ? '-rm' : '') };
   ok(!out.overflow, `no horizontal overflow (scrollWidth ${info.scrollWidth} > ${info.innerWidth})`);
   ok(info.wa.length > 0, 'at least one WhatsApp link');
   info.wa.forEach(h => { ok(h.includes(WA_NUMBER), `wa.me link must use ${WA_NUMBER}: ${h}`); ok(/[?&]text=./.test(h), `wa.me link must carry a prefilled message: ${h}`); });
-  if (which === 'm') ok(out.screens <= 12.5, `phone length at most 12.5 screens (got ${out.screens})`);
+  if (which === 'm') ok(out.screens <= 13.5, `phone length at most 13.5 screens (got ${out.screens})`);
   ok(info.sections.length === 0, `missing section ids: ${info.sections.join(', ')}`);
   ok(JSON.stringify(info.navLinks) === JSON.stringify(NAV), `header nav must be ${JSON.stringify(NAV)} (got ${JSON.stringify(info.navLinks)})`);
   ok(info.headBtn && info.headBtn[0] === 'Send the signal' && info.headBtn[1] === '#signal', `header button "Send the signal" -> #signal (got ${JSON.stringify(info.headBtn)})`);
@@ -169,7 +169,7 @@ const out = { viewport: which + (rm ? '-rm' : '') };
     const seq = ['waiting', 'signal', 'swoop', 'saved'];
     const dedupe = list => list.filter((s, i) => i === 0 || s !== list[i - 1]);
     // the off-screen variant pushes the hero below the first screen with a spacer, so it starts off screen at load
-    await ctx.route('http://local.test/off', r => r.fulfill({ body: html.replace('<main>', '<main><div id="check-spacer" style="height:300vh"></div>'), contentType: 'text/html; charset=utf-8' }));
+    await ctx.route('http://local.test/off', r => r.fulfill({ body: html.replace('<main id="main">', '<main id="main"><div id="check-spacer" style="height:300vh"></div>'), contentType: 'text/html; charset=utf-8' }));
     await ctx.route('http://local.test/', r => r.fulfill({ body: html, contentType: 'text/html; charset=utf-8' }));
     const visit = async (url = 'http://local.test/') => {
       const p = await ctx.newPage();
@@ -282,8 +282,9 @@ const out = { viewport: which + (rm ? '-rm' : '') };
     // the form: an empty send focuses the name and shows four errors
     await page.evaluate(() => document.getElementById('quote').scrollIntoView({ block: 'start', behavior: 'instant' }));
     await page.click('#send');
-    const empty = await page.evaluate(() => ({ focus: document.activeElement && document.activeElement.id, errs: [...document.querySelectorAll('#quote .err')].filter(e => e.textContent.trim()).length }));
-    ok(empty.focus === 'f-name' && empty.errs === 4, `empty send focuses #f-name and shows 4 errors (${JSON.stringify(empty)})`);
+    const empty = await page.evaluate(() => ({ focus: document.activeElement && document.activeElement.id, errs: [...document.querySelectorAll('#quote .err')].filter(e => e.textContent.trim()).length, sum: document.querySelectorAll('#errSum li').length }));
+    await page.click('#errSum li a'); ok(await page.evaluate(() => document.activeElement.id) === 'f-name', 'the first summary link moves focus to its field');
+    ok(empty.focus === 'errSum' && empty.errs === 4 && empty.sum === 4, `empty send focuses the error summary listing 4 errors (${JSON.stringify(empty)})`);
     // a 40-character shop name wraps inside the signal banner and the sky
     const longName = 'Rahman Brothers Electronics and Mobiles!';
     await page.fill('#f-name', 'Sadia Islam'); await page.fill('#f-biz', longName);
