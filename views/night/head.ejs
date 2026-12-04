@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-cg-city="<%= city %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title><%= meta.title %></title>
+  <meta name="description" content="<%= meta.description %>">
+  <link rel="canonical" href="<%= baseUrl + path %>">
+  <meta name="theme-color" content="#FFFBF2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Click & Grow">
+  <meta property="og:title" content="<%= meta.title %>">
+  <meta property="og:description" content="<%= meta.description %>">
+  <meta property="og:url" content="<%= baseUrl + path %>">
+  <meta property="og:image" content="<%= baseUrl %>/brand/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/night.css">
+  <% if (typeof jsonLd !== 'undefined' && jsonLd) { %><script type="application/ld+json"><%- JSON.stringify(jsonLd).replace(/</g, '\\u003c') %></script><% } %>
+  <script type="application/json" id="cg-prices"><%- JSON.stringify(settings.prices).replace(/</g, '\\u003c') %></script>
+  <script src="/js/cta-track.js" defer></script>
+  <% if (tracking.ga4) { %><script src="https://www.googletagmanager.com/gtag/js?id=<%= tracking.ga4 %>" async></script><script src="/js/tracking.js" data-ga4="<%= tracking.ga4 %>" data-pixel="<%= tracking.metaPixel %>" defer></script><% } else if (tracking.metaPixel) { %><script src="/js/tracking.js" data-pixel="<%= tracking.metaPixel %>" defer></script><% } %>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="wa-ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z" fill="currentColor"/></symbol>
+  <symbol id="pin" viewBox="0 0 20 20"><path d="M10 1c-4 0-7 3-7 7 0 5 7 11 7 11s7-6 7-11c0-4-3-7-7-7z" fill="currentColor"/><circle cx="10" cy="8" r="2.6" fill="#fff"/></symbol>
+</defs></svg>
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Click & Grow, home">Click <span class="amp">&amp;</span> Grow</a>
+    <div class="acts">
+      <a class="btn btn--sm wa" href="<%= waHref %>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#wa-ico"/></svg><span class="hide-sm">WhatsApp</span></a>
+      <a class="btn btn--sm btn--green" href="#quote">Free quote</a>
+    </div>
+  </div>
+</header>

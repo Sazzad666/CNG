@@ -1,0 +1,33 @@
+<%
+  var CITY_NAME = { dhaka: 'Dhaka', london: 'London', dubai: 'Dubai', ny: 'New York' };
+  var PIN = { dhaka: '#006A4E', london: '#E8283F', dubai: '#13A8A0', ny: '#C79100' };
+%>
+<section class="hero" id="hero" aria-labelledby="t-hero" data-enter="off">
+  <div class="wrap hero-grid">
+    <div class="hero-top">
+      <p class="eyebrow">Websites, online shops and ads for <span data-city-name><%= CITY_NAME[city] %></span> businesses</p>
+      <h1 id="t-hero">Websites that <span class="u">take orders</span> after you pull the shutter down.</h1>
+    </div>
+    <div class="hero-bot">
+      <p class="lede">You close at 9. Your website keeps taking orders and payments till morning.</p>
+      <div class="hero-cta">
+        <a class="btn btn--green" href="#quote" data-cta="hero_quote" data-pulse>Get my free quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn wa" href="<%= waHref %>" target="_blank" rel="noopener" data-cta="hero_whatsapp"><svg aria-hidden="true"><use href="#wa-ico"/></svg>Chat on WhatsApp</a>
+      </div>
+      <p class="hero-fact"><span>Websites from <b data-price="web"><%= money(settings.prices[currency].web) %></b></span><span class="dot" aria-hidden="true">·</span><span>most live in about 14 days</span><span class="dot" aria-hidden="true">·</span><a href="#seats" class="hero-seats"><%= seatsLeft ? seatsLeft + (seatsLeft === 1 ? ' seat' : ' seats') + ' left this month' : 'Fully booked this month' %></a></p>
+      <div class="city" role="group" aria-labelledby="city-lbl">
+        <span id="city-lbl">Where’s your shop?</span>
+        <div class="city-btns">
+          <% Object.keys(CITY_NAME).forEach(function (c) { %><button type="button" data-city="<%= c %>" aria-pressed="<%= c === city %>"><svg aria-hidden="true" style="color:<%= PIN[c] %>"><use href="#pin"/></svg><%= CITY_NAME[c] %></button>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+    <div class="hero-art" data-scene="hero-day" data-big-scene>
+      <div class="hp-scene"><%- include('hero-street', { final: true }) %></div>
+      <template id="hero-start"><%- include('hero-street', { final: false }) %></template>
+      <button type="button" class="hp-replay replay" aria-label="Replay the shop’s day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay the day</span></button>
+      <p class="hp-cap" aria-live="polite"><span></span></p>
+    </div>
+  </div>
+</section>

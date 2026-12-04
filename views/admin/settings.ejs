@@ -1,0 +1,63 @@
+<%- include('_top', { title: 'Shop settings', nav: 'settings' }) %>
+<h1 class="text-3xl font-bold">Shop settings</h1>
+<p class="mt-2 text-sage">Seats, prices and contact details shown on the homepage.</p>
+<% if (saved) { %><p class="mt-4 rounded-xl border border-lime/40 bg-ink-2 px-4 py-3 text-lime" role="status">Saved</p><% } %>
+<% if (Object.keys(errors).length) { %><p class="mt-4 rounded-xl border border-red-400/50 bg-ink-2 px-4 py-3 text-red-300" role="alert">Fix the fields marked below. Nothing was saved.</p><% } %>
+<form method="post" action="/admin/settings" class="mt-8 grid gap-6" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+  <section class="rounded-2xl border border-cream/10 bg-ink-2 p-5">
+    <h2 class="font-sans text-lg font-semibold">Seats</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      <% [['seats_total', 'Total seats'], ['seats_taken', 'Taken seats']].forEach(function (f) { %>
+      <div class="field"><label for="<%= f[0] %>"><%= f[1] %></label>
+        <input class="input" id="<%= f[0] %>" name="<%= f[0] %>" type="number" inputmode="numeric" min="0" max="50" step="1" value="<%= v[f[0]] %>"<%- errors[f[0]] ? ' aria-invalid="true" aria-describedby="' + f[0] + '-err"' : '' %>>
+        <% if (errors[f[0]]) { %><p id="<%= f[0] %>-err" class="text-sm text-red-300"><%= errors[f[0]] %></p><% } %></div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="rounded-2xl border border-cream/10 bg-ink-2 p-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h2 class="font-sans text-lg font-semibold">Prices</h2>
+      <button type="button" id="fill-from-bdt" class="btn border border-cream/15 px-4 hover:border-cream/40" style="min-height:44px">Fill from BDT</button>
+    </div>
+    <p class="mt-1 text-sm text-sage">Whole numbers above 0. Fill from BDT suggests the other columns; check them before saving.</p>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full min-w-[640px] text-left">
+        <thead class="text-xs uppercase tracking-wider text-sage"><tr><th class="py-2 pr-3 font-medium">Item</th><% CURRENCIES.forEach(function (c) { %><th class="px-1.5 py-2 font-medium"><%= c.toUpperCase() %></th><% }) %></tr></thead>
+        <tbody>
+          <% ITEMS.forEach(function (i) { %>
+          <tr class="border-t border-cream/10 align-top">
+            <th scope="row" class="py-2 pr-3 pt-4 font-normal"><%= ITEM_LABELS[i] %></th>
+            <% CURRENCIES.forEach(function (c) { var f = 'price_' + c + '_' + i; %>
+            <td class="px-1.5 py-2">
+              <input class="input" name="<%= f %>" type="text" inputmode="numeric" aria-label="<%= ITEM_LABELS[i] %> in <%= c.toUpperCase() %>" value="<%= v[f] %>"<%- errors[f] ? ' aria-invalid="true" aria-describedby="' + f + '-err"' : '' %>>
+              <% if (errors[f]) { %><p id="<%= f %>-err" class="mt-1 text-xs text-red-300"><%= errors[f] %></p><% } %>
+            </td>
+            <% }) %>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rounded-2xl border border-cream/10 bg-ink-2 p-5">
+    <h2 class="font-sans text-lg font-semibold">Contact</h2>
+    <div class="mt-4 grid gap-4">
+      <div class="field"><label for="whatsapp">WhatsApp number</label>
+        <input class="input" id="whatsapp" name="whatsapp" type="tel" placeholder="+8801711111111" value="<%= v.whatsapp %>"<%- errors.whatsapp ? ' aria-invalid="true" aria-describedby="whatsapp-err"' : '' %>>
+        <p class="hint">Optional. Digits with an optional + at the start.</p>
+        <% if (errors.whatsapp) { %><p id="whatsapp-err" class="text-sm text-red-300"><%= errors.whatsapp %></p><% } %></div>
+      <div class="field"><label for="banner">Banner text</label>
+        <input class="input" id="banner" name="banner" type="text" maxlength="200" value="<%= v.banner %>"<%- errors.banner ? ' aria-invalid="true" aria-describedby="banner-err"' : '' %>>
+        <p class="hint">Optional. Up to 140 characters.</p>
+        <% if (errors.banner) { %><p id="banner-err" class="text-sm text-red-300"><%= errors.banner %></p><% } %></div>
+    </div>
+  </section>
+
+  <div><button class="btn btn-lime">Save settings</button></div>
+</form>
+<script src="/js/admin-settings.js" defer></script>
+<%- include('_bottom') %>
