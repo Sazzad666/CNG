@@ -1,0 +1,12 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <symbol id="cz" viewBox="0 0 90 150">
+        <path d="M33 106v38M57 106v38" stroke="#1C1A17" stroke-width="8" stroke-linecap="round"/>
+        <path d="M17 110c0-42 10-60 28-60s28 18 28 60z" fill="#FFC72C" stroke="#1C1A17" stroke-width="3.5"/>
+        <path d="M37 76l8 8 8-8" fill="none" stroke="#1C1A17" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="45" cy="30" r="20" fill="#C98B5E" stroke="#1C1A17" stroke-width="3.5"/>
+        <path d="M24 27c0-17 10-24 21-24s23 7 21 24l-6-9-5 8-5-10-5 9-5-9-5 10z" fill="#1C1A17"/>
+        <circle cx="37" cy="32" r="6.5" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle cx="54" cy="32" r="6.5" fill="#fff" stroke="#1C1A17" stroke-width="3"/>
+        <circle cx="38" cy="33" r="2" fill="#1C1A17"/><circle cx="55" cy="33" r="2" fill="#1C1A17"/><path d="M43.5 32h4" stroke="#1C1A17" stroke-width="3"/>
+        <path d="M37 42q8 7 16 0" fill="none" stroke="#1C1A17" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+    </defs></svg>
