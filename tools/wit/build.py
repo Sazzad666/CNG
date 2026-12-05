@@ -55,8 +55,8 @@ PRICES = {
 # ------------------------------------------------------------------ the owner (our only recurring character)
 FACES = {
     'what': (f'<path d="M57 64l15-7M89 60l15 5" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>'
-             f'<circle cx="66" cy="83" r="5.5" fill="#fff" stroke="{INK}" stroke-width="2.5"/><circle cx="66" cy="84" r="2.4" fill="{INK}"/>'
-             f'<circle cx="96" cy="83" r="5.5" fill="#fff" stroke="{INK}" stroke-width="2.5"/><circle cx="96" cy="84" r="2.4" fill="{INK}"/>'
+             f'<circle cx="66" cy="83" r="5.5" fill="#fff" stroke="{INK}" stroke-width="2.5"/><circle class="pupil" cx="66" cy="84" r="2.4" fill="{INK}"/>'
+             f'<circle cx="96" cy="83" r="5.5" fill="#fff" stroke="{INK}" stroke-width="2.5"/><circle class="pupil" cx="96" cy="84" r="2.4" fill="{INK}"/>'
              f'<ellipse cx="82" cy="104" rx="5.5" ry="7.5" fill="{INK}"/>'),
     'happy': (f'<path d="M58 66q7-6 15-1M89 65q8-5 15 1" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>'
               f'<path d="M60 86q6-7 12 0M90 86q6-7 12 0" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>'
@@ -346,6 +346,8 @@ FAQ = [
     ('How much does it cost?', 'The plans above show where prices start. Your fixed quote comes after a short chat, and once you say yes it doesn’t change.'),
     ('How long does it take?', 'A one-page site takes about a week. A full shop takes about two. Your quote has the actual date in it.'),
     ('I’m not in Bangladesh. Is that a problem?', 'Not at all. We work remotely with businesses in the UK, Europe, the Gulf, North America and Australia. Everything happens on WhatsApp, email and video calls.'),
+    ('Do you use templates?', 'No. Templates are how every bakery in town ends up with the same croissant photo. Yours gets designed for your business.'),
+    ('What if I hate the design?', 'You see it before we build anything, so you can hate it early, while it’s cheap to change. Then we change it.'),
     ('How do I pay?', 'Card, bank transfer or PayPal. bKash or Nagad if you’re in Bangladesh. You can split it into parts.'),
 ]
 
@@ -367,6 +369,7 @@ def form_html():
             f'<fieldset class="fld" id="needs"><legend>What do you need? <span class="opt">(pick any)</span></legend><div class="chips">{chips}</div><p class="err" id="e-need"></p></fieldset>'
             f'<div class="fld"><label for="f-contact">WhatsApp number or email</label><input id="f-contact" name="contact" autocomplete="email" spellcheck="false" autocapitalize="off" placeholder="So we can reply…"><p class="err" id="e-contact"></p></div>'
             f'<div class="fld"><label for="f-site">Current website <span class="opt">(optional, for the roast)</span></label><input id="f-site" name="site" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://…"></div>'
+            f'<div class="fld"><label for="f-how">How did you find us? <span class="opt">(optional, for our curiosity)</span></label><select id="f-how" name="how"><option value="">Pick one, or don’t</option><option>Google</option><option>A friend told me</option><option>Social media</option><option>My cousin gave up</option><option>Honestly, no idea</option></select></div>'
             f'<button class="btn btn-y big" type="submit" id="send" data-alt="Let’s fix it">{ARROW}<span>Get my fixed quote</span></button>'
             f'<p class="fine">Price agreed before we start. Free roast if you just want an honest look.</p></div>'
             f'<div class="done" id="done" hidden tabindex="-1">{owner(("happy",), arm="point", cls="done-owner")}'
@@ -375,9 +378,140 @@ def form_html():
             f'</form>')
 
 
+# ------------------------------------------------------------------ the gang: original blob characters with googly eyes
+BODIES = {
+    'round': 'M28 148C10 118 18 44 80 40c62 4 70 78 52 108z',
+    'tall': 'M40 150C30 110 34 22 80 20c46 2 50 90 40 130z',
+    'square': 'M26 150C22 112 24 52 40 46c26-8 54-8 80 0 16 6 18 66 14 104z',
+}
+
+
+def eyes(y=78, gap=34, r=14, cx=80):
+    out = ''
+    for x in (cx - gap / 2, cx + gap / 2):
+        out += (f'<g class="eye"><circle cx="{x}" cy="{y}" r="{r}" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+                f'<circle class="pupil" cx="{x}" cy="{y + 2}" r="{r * .42:.1f}" fill="{INK}"/></g>')
+    return out
+
+
+ACCESSORIES = {
+    'pencil': (f'<g transform="rotate(28 136 96)"><rect x="128" y="56" width="16" height="74" rx="3" fill="{SUN}" stroke="{INK}" stroke-width="3"/>'
+               f'<path d="M128 130l8 16 8-16z" fill="#F4D7B0" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><rect x="128" y="50" width="16" height="12" rx="3" fill="{PINK}" stroke="{INK}" stroke-width="3"/></g>'),
+    'laptop': (f'<path d="M44 118h72l10 30H34z" fill="#C9C2B4" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+               f'<path d="M50 96h60v22H50z" fill="#3A3F4B" stroke="{INK}" stroke-width="3"/><path d="M58 104h12M58 110h24" stroke="#3BD16F" stroke-width="3" stroke-linecap="round"/>'),
+    'magnifier': (f'<path d="M136 120l14 22" stroke="{INK}" stroke-width="9" stroke-linecap="round"/><circle cx="128" cy="106" r="17" fill="#CDEBFF" fill-opacity=".7" stroke="{INK}" stroke-width="4"/>'),
+    'megaphone': (f'<path d="M118 104l30-16v40l-30-16z" fill="{PINK}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><rect x="110" y="100" width="12" height="16" rx="3" fill="{SUN}" stroke="{INK}" stroke-width="3"/>'
+                  f'<path d="M154 96l8-5M156 108h9M154 120l8 5" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'),
+    'phone': (f'<rect x="120" y="86" width="28" height="48" rx="6" fill="{INK}"/><rect x="124" y="92" width="20" height="34" rx="3" fill="#fff"/>'
+              f'<rect x="126" y="98" width="14" height="7" rx="3.5" fill="#3BD16F"/><rect x="128" y="109" width="12" height="7" rx="3.5" fill="#E9E6DD"/>'),
+    'cap': (f'<path d="M50 50c4-22 56-26 62-2z" fill="#2F6FD6" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M50 50c-14 0-24 4-24 8 10 2 22 0 30-4z" fill="#2F6FD6" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'),
+    'tie': (f'<path d="M80 104l-7 7 7 30 7-30z" fill="{PINK}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M74 100h12l-6 6z" fill="{PINK}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<path d="M58 66h44" stroke="{INK}" stroke-width="3"/>'),
+    'cursor': (f'<path d="M80 40V18" stroke="{INK}" stroke-width="3"/><path d="M74 2v20l5-5 4 8 4-2-4-8h7z" fill="{SUN}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'),
+}
+MOUTHS = {
+    'grin': f'<path d="M64 104q16 16 32 0z" fill="#7A2B2B" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>',
+    'flat': f'<path d="M68 106h24" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>',
+    'o': f'<ellipse cx="80" cy="106" rx="6" ry="7" fill="{INK}"/>',
+    'smirk': f'<path d="M66 104q14 8 28-4" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>',
+    'wobble': f'<path d="M64 106q6-5 11 0t11 0 11 0" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>',
+}
+
+
+def blob(color, body='round', acc=None, mouth='grin', label='', cls='blob'):
+    return (f'<svg class="{cls}" viewBox="0 0 170 170" role="img" aria-label="{label}"><g class="bob">'
+            f'<ellipse cx="62" cy="152" rx="15" ry="7" fill="{INK}"/><ellipse cx="100" cy="152" rx="15" ry="7" fill="{INK}"/>'
+            f'<path d="{BODIES[body]}" fill="{color}" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"/>'
+            f'<path d="M44 90q-4 30 10 50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>'
+            f'{eyes()}{MOUTHS[mouth]}{ACCESSORIES.get(acc, "")}</g></svg>')
+
+
+def pigeon(cls='blob'):
+    return (f'<svg class="{cls}" viewBox="0 0 170 170" role="img" aria-label="Biscuit, the office pigeon"><g class="bob">'
+            f'<path d="M66 150l-4 8M98 150l4 8" stroke="#E07A2E" stroke-width="5" stroke-linecap="round"/>'
+            f'<path d="M30 118c0-36 26-58 54-58 14-24 46-22 52 2 2 10-2 18-8 24 10 14 10 50-14 64-26 14-84 8-84-32z" fill="#9AA3B5" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"/>'
+            f'<path d="M100 92q14-6 26 2" fill="none" stroke="#5BC0A0" stroke-width="6" stroke-linecap="round"/>'
+            f'<path d="M46 118q20 18 50 6" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+            f'<path d="M134 64l18 6-18 5z" fill="#E0A030" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
+            f'<g class="eye"><circle cx="118" cy="62" r="11" fill="#fff" stroke="{INK}" stroke-width="3"/><circle class="pupil" cx="118" cy="63" r="4.6" fill="{INK}"/></g>'
+            f'<path d="M86 36q4-12 12-8M96 34q6-10 12-4" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round"/></g></svg>')
+
+
+GANG = [
+    ('The Pixel Pushers', 'Design', blob('#FF9EC4', 'round', 'pencil', 'grin', 'A pink blob holding a giant pencil'),
+     'Spend an hour moving one icon two pixels left. Then right. Then lunch.', 'Is it centred? It’s not centred.'),
+    ('The Code Goblins', 'Development', blob('#7FD6B5', 'square', 'laptop', 'smirk', 'A green blob typing on a laptop'),
+     'Speak mostly in error messages. Make your site fast anyway.', 'It works on my machine. And on yours.'),
+    ('The Google Whisperer', 'Search and SEO', blob('#FFD15C', 'tall', 'magnifier', 'o', 'A tall yellow blob with a magnifying glass'),
+     'Talks to search engines in a low, soothing voice. They listen. Mostly.', 'Shh. Google is thinking.'),
+    ('The Ad Gremlin', 'Ads', blob('#FF8A65', 'round', 'megaphone', 'wobble', 'An orange blob shouting into a megaphone'),
+     'Turns small ad budgets into actual customers. Counts every penny twice.', 'SPEND LESS. SELL MORE. Sorry, too loud?'),
+    ('The Reply Squad', 'Support', blob('#8FB6E8', 'square', 'phone', 'grin', 'A blue blob holding a phone'),
+     'Answers your WhatsApp while your cousin is still “looking into it”.', 'Typing… (for real this time)'),
+    ('Biscuit', 'Head of morale', pigeon(), 'Office pigeon. Unpaid. Very loud. Attends every meeting uninvited.', 'Coo. (That means yes.)'),
+]
+
+
+def gang_html():
+    cards = ''.join(f'<li class="mate" tabindex="0"><div class="mate-art">{art}<p class="mate-say" aria-hidden="true">{say}</p></div>'
+                    f'<p class="mate-role">{role}</p><h3>{name}</h3><p class="mate-bio">{bio}</p></li>'
+                    for name, role, art, bio, say in GANG)
+    stats = [('0', 'spinning globes on our websites'), ('1', 'office pigeon (see above)'), ('∞', 'cups of tea, roughly'), ('A few', 'projects a month, so each gets proper care')]
+    st = ''.join(f'<li><b data-count="{n}">{n}</b><span>{t}</span></li>' for n, t in stats)
+    return f'<ul class="gang">{cards}</ul><div class="stats"><p class="stats-h">Numbers we’re allowed to share</p><ul>{st}</ul></div>'
+
+
+# ------------------------------------------------------------------ your options, ranked honestly
+CMP_ROWS = [
+    ('Price', 'Free. Then you buy him dinner for three years.', 'A lot. Plus “small extras”.', 'Fixed, and agreed before we start.'),
+    ('Speed', 'Somewhere between “this weekend” and never.', 'Six meetings before the first draft.', 'A page in about a week. A shop in about two.'),
+    ('Looks', 'Like a wedding card designed in a spreadsheet.', 'Fine. Same as their other 400 clients.', 'Like your business. Not a template.'),
+    ('After launch', 'Moved abroad. New number.', '“Please raise a ticket.”', 'Free help after launch.'),
+    ('Paying', 'In samosas, forever.', 'All up front, please.', 'Pay in parts if you like.'),
+]
+
+
+def compare_html():
+    heads = [('Your cousin', blob('#9AD0F5', 'round', 'cap', 'smirk', 'The cousin: a blob in a backwards cap', 'cmp-blob')),
+             ('A random agency', blob('#D9D2C3', 'square', 'tie', 'flat', 'The agency: a beige blob in a tie', 'cmp-blob')),
+             ('Click & Grow', blob(GREEN, 'round', 'cursor', 'grin', 'Us: a green blob with a cursor antenna', 'cmp-blob'))]
+    h = '<div class="cmp-row cmp-head" role="row"><span role="columnheader"><span class="sr">Compare</span></span>' + ''.join(
+        f'<span role="columnheader" class="{"us" if i == 2 else ""}">{art}<b>{name}</b></span>' for i, (name, art) in enumerate(heads)) + '</div>'
+    rows = ''.join(f'<div class="cmp-row" role="row"><span role="rowheader">{k}</span><span role="cell" data-l="Your cousin" class="bad">{a}</span>'
+                   f'<span role="cell" data-l="A random agency" class="meh">{b}</span><span role="cell" data-l="Click &amp; Grow" class="us">{TICK}{c}</span></div>'
+                   for k, a, b, c in CMP_ROWS)
+    return f'<div class="cmp" role="table" aria-label="Your cousin, a random agency and Click and Grow compared">{h}{rows}</div>'
+
+
+# ------------------------------------------------------------------ word band and doodles
+BAND = ['Websites', 'Online shops', 'Google set-up', 'Ads', 'Logos', 'Fewer headaches', 'Zero spinning globes']
+
+
+def band_html():
+    row = lambda cls: f'<div class="band-row {cls}"><div class="band-in">' + ''.join(f'<span>{w}</span><i aria-hidden="true">✳</i>' for w in BAND * 2) + '</div></div>'
+    return f'<div class="band" aria-label="What we make: {", ".join(BAND)}" role="img">{row("r1")}{row("r2")}</div>'
+
+
+DOODLES = {
+    'star': 'M30 4l7 17 18 2-14 12 4 18-15-10-15 10 4-18L5 23l18-2z',
+    'arrow': 'M6 50C20 20 44 14 58 26M48 18l11 8-12 6',
+    'squiggle': 'M4 30q8-20 16 0t16 0 16 0 16 0',
+    'bolt': 'M34 2L12 34h16l-6 24 24-34H30z',
+    'heart': 'M32 54C8 38 4 20 16 12c8-5 14 0 16 6 2-6 8-11 16-6 12 8 8 26-16 42z',
+    'spiral': 'M32 32m-4 0a4 4 0 1 1 8 0a10 10 0 1 1-20 0a16 16 0 1 1 32 0a22 22 0 1 1-44 0',
+}
+
+
+def doodle(kind, color=PINK, cls=''):
+    return (f'<svg class="doodle {cls}" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="{DOODLES[kind]}" fill="none" stroke="{color}" '
+            f'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
 FACTS = ['No websites were harmed in the making of this page. Several were roasted.', 'This page has zero spinning globes. We checked twice.',
          'Our designer once fixed the spacing on a restaurant menu while eating there. Uninvited.', 'Comic Sans was considered for this footer, then politely declined.',
-         'Somewhere, a visitor counter just hit 18. Congratulations to everyone involved.']
+         'Somewhere, a visitor counter just hit 18. Congratulations to everyone involved.',
+         'Office rule 4: whoever breaks the website buys the samosas.', 'Office rule 7: nobody says “make it pop” after 6 pm.',
+         'Biscuit the pigeon has approved this footer. He approves everything.']
 
 
 def build():
@@ -385,7 +519,8 @@ def build():
     rep = {
         'LOGO': LOGO, 'WA': WA, 'WA_ROAST': WA_ROAST, 'WA_ICO': WA_ICO, 'ARROW': ARROW,
         'HERO_SCENE': hero_scene(), 'TICKER': ticker_html(), 'EVR': evr_html(), 'CHAT': chat_html(),
-        'EXCUSES': excuses_html(), 'PLANS': plans_html(), 'AR': ar_html(), 'STEPS': steps_html(),
+        'EXCUSES': excuses_html(), 'PLANS': plans_html(), 'AR': ar_html(), 'GANG': gang_html(), 'COMPARE': compare_html(), 'BAND': band_html(),
+        'D_STAR': doodle('star', SUN), 'D_ARROW': doodle('arrow', PINK), 'D_SQUIG': doodle('squiggle', GREEN), 'D_BOLT': doodle('bolt', SUN), 'D_HEART': doodle('heart', PINK), 'D_SPIRAL': doodle('spiral', GREEN), 'STEPS': steps_html(),
         'FAQ': faq_html(), 'FORM': form_html(), 'PRICES': json.dumps(PRICES, ensure_ascii=False), 'FACTS': json.dumps(FACTS, ensure_ascii=False),
     }
     for k, v in rep.items():

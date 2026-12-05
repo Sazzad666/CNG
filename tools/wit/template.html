@@ -379,6 +379,68 @@ button{font:inherit;color:inherit}
 .pbar .btn{flex:1;justify-content:center;min-height:50px;padding-inline:12px;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
 .pbar .btn svg{order:0}
 
+
+/* ---------------------------------------------------------------- doodles, sticker, sparkle, toast */
+.sec-h{position:relative}
+.doodle{position:absolute;right:-96px;top:-34px;width:76px;height:76px;overflow:visible;transform:rotate(-8deg)}
+.doodle path{stroke-dasharray:1;stroke-dashoffset:0}
+.eq{position:absolute;left:-4%;top:-64px;z-index:3;background:var(--pink);color:var(--white);border:var(--b) solid var(--ink);border-radius:12px;padding:8px 14px;font:800 15px/1.2 var(--body);box-shadow:3px 3px 0 var(--ink);transform:rotate(-5deg);max-width:240px}
+.eq i{font-style:normal;color:var(--sun);font-weight:900}
+.hero-art{position:relative}
+.spark{position:fixed;left:0;top:0;width:14px;height:14px;pointer-events:none;z-index:95;margin:-7px 0 0 -7px}
+.toast{position:fixed;left:50%;bottom:28px;z-index:96;transform:translateX(-50%);background:var(--ink);color:var(--paper);border:var(--b) solid var(--ink);border-radius:14px;padding:12px 18px;font:700 16px/1.3 var(--body);box-shadow:4px 4px 0 var(--sun);max-width:min(440px,90vw);text-align:center}
+.h-owner,.site [data-k="counter"]{cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- word band */
+.band{background:var(--paper);border-block:var(--b) solid var(--ink);padding:18px 0;overflow:hidden;display:grid;gap:4px}
+.band-row{overflow:hidden;white-space:nowrap}
+.band-in{display:inline-flex;align-items:center;gap:28px;will-change:transform}
+.band span{font:900 clamp(44px,7vw,96px)/1 var(--body);font-stretch:120%;letter-spacing:-.01em}
+.band .r1 span:nth-child(4n+1){color:var(--green)}
+.band .r2 span{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.band .r2 span:nth-child(4n+3){color:var(--sun);-webkit-text-stroke:2px var(--ink)}
+.band i{font-style:normal;font-size:clamp(28px,4vw,52px);color:var(--pink)}
+
+/* ---------------------------------------------------------------- the gang */
+.gang-sec{background:var(--paper)}
+.gang{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
+.mate{background:var(--white);border:var(--b) solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:18px 20px 22px;cursor:pointer;transition:transform .25s var(--out),box-shadow .25s var(--out);outline-offset:4px}
+@media (hover:hover){.mate:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:9px 9px 0 var(--ink)}}
+.mate:nth-child(3n+2){--tint:var(--sun-l)}.mate:nth-child(3n+1){--tint:#FFE3EE}.mate:nth-child(3n){--tint:var(--green-l)}
+.mate-art{position:relative;background:var(--tint);border:2px solid var(--ink);border-radius:16px;height:200px;display:grid;place-items:end center;margin-bottom:16px}
+.blob{width:170px;height:170px;overflow:visible;margin-bottom:6px}
+.mate-say{position:absolute;left:12px;right:12px;top:10px;background:var(--white);border:var(--b) solid var(--ink);border-radius:14px;padding:6px 10px;font:700 19px/1.15 var(--hand);text-align:center;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .2s,transform .3s var(--spring);pointer-events:none}
+.mate.talk .mate-say{opacity:1;transform:none}
+.mate-role{font:800 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--pink-ink)}
+.mate h3{font-size:clamp(24px,2.2vw,30px);font-stretch:110%;margin:6px 0 8px}
+.mate-bio{color:var(--ink-2);font-size:16px}
+.stats{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;border:var(--b) dashed var(--ink);border-radius:20px;padding:22px 26px}
+.stats-h{font:700 30px/1 var(--hand);max-width:7em}
+.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stats li{display:grid;gap:4px}
+.stats b{font:900 clamp(36px,4vw,54px)/1 var(--body);font-stretch:95%;color:var(--green)}
+.stats span{font-size:14px;line-height:1.35;color:var(--ink-2)}
+
+/* ---------------------------------------------------------------- comparison */
+.cmp-sec{background:var(--white)}
+.cmp{border:var(--b) solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--sh);background:var(--paper)}
+.cmp-row{display:grid;grid-template-columns:minmax(0,.62fr) repeat(3,minmax(0,1fr));border-top:2px solid var(--line)}
+.cmp-row>span{padding:16px 18px;font-size:16px;line-height:1.4;display:flex;gap:8px;align-items:flex-start}
+.cmp-row>span:first-child{font-weight:900;font-size:18px}
+.cmp-head{border-top:0;background:var(--white);border-bottom:var(--b) solid var(--ink)}
+.cmp-head>span{flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:6px;padding-top:20px}
+.cmp-head b{font:900 20px/1 var(--body);font-stretch:110%}
+.cmp-blob{width:110px;height:110px;overflow:visible}
+.cmp .us{background:var(--green-l);color:var(--green-d);font-weight:700}
+.cmp-head .us{background:var(--green);color:var(--paper)}
+.cmp .us svg:not(.cmp-blob){width:20px;height:20px;flex:none;margin-top:1px;color:var(--green)}
+.cmp .bad,.cmp .meh{color:var(--ink-2)}
+.cmp-cta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:32px}
+
+/* ---------------------------------------------------------------- select */
+.fld select{width:100%;min-height:54px;padding:12px 16px;border:var(--b) solid var(--ink);border-radius:14px;background:var(--paper);font:500 17px var(--body);color:var(--ink);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+
 /* ---------------------------------------------------------------- responsive (after the base rules) */
 @media (max-width:1000px){
   .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
@@ -388,7 +450,12 @@ button{font:inherit;color:inherit}
   .extras{grid-template-columns:minmax(0,1fr)}
   .extras ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .faq .wrap,.close .wrap{grid-template-columns:minmax(0,1fr)}
-  .faq .sec-h{position:static}
+  .faq .sec-h{position:relative;top:auto}
+  .gang{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stats ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doodle{right:0;top:-48px;width:56px;height:56px}
+  .eq{left:0;top:-30px}
   .chat-grid{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
 }
 @media (max-width:760px){
@@ -444,6 +511,18 @@ button{font:inherit;color:inherit}
   .extras{padding:18px}
   .extras ul{grid-template-columns:minmax(0,1fr)}
   .foot .wrap{grid-template-columns:minmax(0,1fr)}
+  .gang{grid-template-columns:minmax(0,1fr)}
+  .mate-art{height:180px}
+  .cmp-head{display:none}
+  .cmp-row{grid-template-columns:minmax(0,1fr);border-top:var(--b) solid var(--ink)}
+  .cmp-row:nth-child(2){border-top:0}
+  .cmp-row>span{padding:10px 14px;font-size:15px}
+  .cmp-row>span:first-child{background:var(--ink);color:var(--paper);font-size:16px}
+  .cmp-row>span[data-l]{display:block}
+  .cmp-row>span[data-l]::before{content:attr(data-l);display:block;font:800 11px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:3px}
+  .cmp .us svg:not(.cmp-blob){display:none}
+  .band span{font-size:40px}
+  .eq{font-size:13px;max-width:200px;top:-22px}
   .foot-links{justify-items:start}
   .foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 }
@@ -457,7 +536,7 @@ button{font:inherit;color:inherit}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Click and Grow, home">%%LOGO%%<span translate="no">Click<span class="amp">&amp;</span>Grow</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#evr">Why us</a><a href="#plans">Prices</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+      <a href="#gang">The gang</a><a href="#compare">Why us</a><a href="#plans">Prices</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-ink" href="%%WA%%" target="_blank" rel="noopener" data-alt="We’re nice">%%WA_ICO%%<span>WhatsApp us</span></a>
   </div>
@@ -481,6 +560,7 @@ button{font:inherit;color:inherit}
         </ul>
       </div>
       <div class="hero-art">
+        <p class="eq" aria-hidden="true">Your shop <i>+</i> a proper website <i>=</i> fewer “price?” DMs</p>
         %%HERO_SCENE%%
       </div>
     </div>
@@ -492,7 +572,7 @@ button{font:inherit;color:inherit}
   <!-- ===== EXPECTATION VS REALITY ===== -->
   <section class="sec" id="evr" aria-labelledby="t-evr">
     <div class="wrap">
-      <div class="sec-h"><h2 id="t-evr" data-split>Expectation vs reality</h2>
+      <div class="sec-h">%%D_STAR%%<h2 id="t-evr" data-split>Expectation vs reality</h2>
         <p>Every business owner has a folder of these. Here’s what each one is quietly costing you.</p></div>
       <div class="evrs">%%EVR%%</div>
     </div>
@@ -503,30 +583,43 @@ button{font:inherit;color:inherit}
     %%CHAT%%
   </section>
 
+  <!-- ===== WORD BAND (moves faster when you scroll faster) ===== -->
+  %%BAND%%
+
   <!-- ===== THINGS YOU'VE HEARD (a deck of excuses) ===== -->
   <section class="sec excuses" id="excuses" aria-labelledby="t-ex">
     <div class="wrap">
-      <div class="sec-h"><h2 id="t-ex" data-split>Things you’ve actually heard from web people</h2>
+      <div class="sec-h">%%D_BOLT%%<h2 id="t-ex" data-split>Things you’ve actually heard from web people</h2>
         <p>Seven classics. Collect them all. Or skip the collection and hire people who don’t say them.</p></div>
       %%EXCUSES%%
+    </div>
+  </section>
+
+  <!-- ===== MEET THE GANG (eyes follow the cursor; tap a character) ===== -->
+  <section class="sec gang-sec" id="gang" aria-labelledby="t-gang">
+    <div class="wrap">
+      <div class="sec-h">%%D_HEART%%<h2 id="t-gang" data-split>Meet the gang</h2>
+        <p>A small remote team in Dhaka. Slightly weird. Very good at websites. Tap anyone to hear their catchphrase.</p></div>
+      %%GANG%%
+    </div>
+  </section>
+
+  <!-- ===== YOUR OPTIONS, RANKED HONESTLY ===== -->
+  <section class="sec cmp-sec" id="compare" aria-labelledby="t-cmp">
+    <div class="wrap">
+      <div class="sec-h">%%D_ARROW%%<h2 id="t-cmp" data-split>Your options, ranked honestly</h2>
+        <p>We asked three web people the same five questions. One of them is us. Guess which.</p></div>
+      %%COMPARE%%
+      <div class="cmp-cta"><a class="btn btn-y big" href="#quote" data-alt="Obviously this one">%%ARROW%%<span>Get my fixed quote</span></a><a class="link" href="#quote" data-roast>Or get a free roast first</a></div>
     </div>
   </section>
 
   <!-- ===== PLANS ===== -->
   <section class="sec" id="plans" aria-labelledby="t-plans">
     <div class="wrap">
-      <div class="plans-head"><div class="sec-h"><h2 id="t-plans" data-split>Pick a plan. The price stays put.</h2>
+      <div class="plans-head"><div class="sec-h">%%D_SQUIG%%<h2 id="t-plans" data-split>Pick a plan. The price stays put.</h2>
         <p>Prices start here. Your fixed quote comes after a short chat, and once you say yes, it doesn’t move.</p></div></div>
       %%PLANS%%
-    </div>
-  </section>
-
-  <!-- ===== NO THANKS / YES PLEASE ===== -->
-  <section class="sec ar-sec" id="why" aria-labelledby="t-ar">
-    <div class="wrap">
-      <div class="sec-h"><h2 id="t-ar" data-split>Two ways to hire a web person</h2>
-        <p>You’ve probably tried the first one. Most people have.</p></div>
-      %%AR%%
     </div>
   </section>
 
@@ -543,7 +636,7 @@ button{font:inherit;color:inherit}
   <!-- ===== FAQ ===== -->
   <section class="sec faq" id="faq" aria-labelledby="t-faq">
     <div class="wrap">
-      <div class="sec-h"><h2 id="t-faq" data-split>Questions people ask</h2>
+      <div class="sec-h">%%D_SPIRAL%%<h2 id="t-faq" data-split>Questions people ask</h2>
         <p>And one they probably shouldn’t. Can’t find yours? <a class="link" href="%%WA%%" target="_blank" rel="noopener">Ask on WhatsApp</a></p></div>
       <div class="qas">%%FAQ%%</div>
     </div>
@@ -836,17 +929,6 @@ button{font:inherit;color:inherit}
   $$('[data-plan]').forEach(a => a.addEventListener('click', () => checkNeeds(PLAN_NEEDS[a.dataset.plan] || [])));
   $$('[data-roast]').forEach(a => a.addEventListener('click', () => checkNeeds(['Free roast'])));
 
-  /* ===== no thanks / yes please: crossed out, then ticked ===== */
-  if (G) {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '.ar', start: 'top 70%', once: true } });
-    tl.from('.nope .ar-owner', { x: -120, rotation: -12, duration: .7, ease: 'back.out(1.6)' })
-      .from('.nope li', { x: 30, opacity: 0, duration: .4, stagger: .08, ease: 'power3.out' }, '-=.4')
-      .fromTo('.nope li span', { backgroundSize: '0% 4px' }, { backgroundSize: '100% 4px', duration: .4, stagger: .14, ease: 'power2.inOut' }, '+=.1')
-      .from('.yes .ar-owner', { y: 160, duration: .7, ease: 'back.out(1.8)' }, '-=.1')
-      .from('.yes li', { x: 30, opacity: 0, duration: .4, stagger: .09, ease: 'power3.out' }, '-=.4')
-      .from('.yes li svg', { scale: 0, rotation: -90, duration: .45, stagger: .09, ease: 'back.out(3)' }, '<');
-  }
-
   /* ===== how it started: a line draws, the cursor rides it, each step lights up ===== */
   if (G) {
     const stEls = $$('.st'), fill = $('.st-fill'), cursor = $('.st-cur');
@@ -895,7 +977,8 @@ button{font:inherit;color:inherit}
       bad.forEach(([el, , msg]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + (el.id || 'needs'); a.textContent = msg; a.addEventListener('click', ev => { ev.preventDefault(); el.focus(); }); li.append(a); $('ul', sum).append(li); });
       if (first) { sum.focus(); live.textContent = 'Please check the highlighted fields.'; if (G) gsap.fromTo(qf, { x: 0 }, { x: 8, duration: .06, yoyo: true, repeat: 5, ease: 'none', clearProps: 'x' }); return; }
       const site = $('#f-site').value.trim();
-      const msg = `Hi Click & Grow! I'm ${name.value.trim()} from ${biz.value.trim()}. I need: ${needs.join(', ')}.${site ? ' My current site: ' + site : ''} Reach me at ${ct.value.trim()}.`;
+      const how = $('#f-how').value;
+      const msg = `Hi Click & Grow! I'm ${name.value.trim()} from ${biz.value.trim()}. I need: ${needs.join(', ')}.${site ? ' My current site: ' + site : ''}${how ? ' Found you via: ' + how + '.' : ''} Reach me at ${ct.value.trim()}.`;
       $('#doneWa').href = 'https://wa.me/8801732508485?text=' + encodeURIComponent(msg);
       $('#doneT').textContent = `Message ready, ${name.value.trim().split(/\s+/)[0]}.`;
       $('#qfBody').hidden = true; const done = $('#done'); done.hidden = false; done.focus();
@@ -919,6 +1002,128 @@ button{font:inherit;color:inherit}
     const upd = () => pbar.classList.toggle('show', pastHero && !atForm);
     new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; upd(); }).observe($('.hero'));
     new IntersectionObserver(([e]) => { atForm = e.isIntersecting; upd(); }, { threshold: .15 }).observe($('#quote'));
+  }
+
+  /* ===== googly eyes: every pupil on the page looks at the pointer ===== */
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const pupils = $$('.pupil').map(el => ({ el, cx: +el.getAttribute('cx'), cy: +el.getAttribute('cy'), svg: el.ownerSVGElement }));
+  if (!reduce) {
+    let px = innerWidth / 2, py = innerHeight / 3, queued = false;
+    const look = () => {
+      queued = false;
+      pupils.forEach(p => {
+        const r = p.svg.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+        const vb = p.svg.viewBox.baseVal, k = r.width / vb.width;
+        const ex = r.left + (p.cx - vb.x) * k, ey = r.top + (p.cy - vb.y) * k, a = Math.atan2(py - ey, px - ex);
+        const d = Math.min(1, Math.hypot(px - ex, py - ey) / 300) * (p.el.getAttribute('r') > 3 ? 5 : 2.4);
+        p.el.setAttribute('transform', `translate(${(Math.cos(a) * d).toFixed(2)} ${(Math.sin(a) * d).toFixed(2)})`);
+      });
+    };
+    addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(look); } }, { passive: true });
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(look); } }, { passive: true });
+    // blinking, at random, one eye pair at a time
+    if (G) {
+      const pairs = $$('svg').filter(sv => sv.querySelector('.eye')).map(sv => $$('.eye', sv));
+      const blink = () => { const pr = pick(pairs); gsap.fromTo(pr, { scaleY: 1 }, { scaleY: .1, duration: .07, yoyo: true, repeat: 1, transformOrigin: '50% 50%', ease: 'none' }); gsap.delayedCall(rand(.6, 2.2), blink); };
+      if (pairs.length) gsap.delayedCall(1.5, blink);
+    }
+  }
+
+  /* ===== hero easter eggs: tap the owner for a quip, tap the visitor counter to add yourself ===== */
+  const QUIPS = ['Is that… Comic Sans?', 'Why is it spinning?', 'My cousin said “two days”.', 'Who chose this font?', 'I can hear the dial-up.', 'Is the hamster load-bearing?'];
+  const ownerEl = $('.h-owner'), sayBad = $('.s-bad');
+  ownerEl.addEventListener('click', () => {
+    if (scene.classList.contains('is-fixed')) { $('.s-good').textContent = pick(['Oh. Oh, that’s nice.', 'Customers will love this.', 'Finally, prices!', 'I could cry.']); }
+    else sayBad.textContent = pick(QUIPS);
+    if (G) { gsap.fromTo('.say', { scale: .6, rotation: -6 }, { scale: 1, rotation: 0, duration: .45, ease: 'back.out(2.6)' }); gsap.fromTo(ownerEl, { y: 0 }, { y: -16, duration: .16, yoyo: true, repeat: 1 }); }
+  });
+  const digits = $('.site .digits'); let visits = 17;
+  $('.site [data-k="counter"]').addEventListener('click', () => {
+    visits++; digits.textContent = String(visits).padStart(6, '0');
+    if (visits === 20) toast('Visitor number 20. You win nothing. Congratulations.');
+    if (G) gsap.fromTo(digits, { scale: 1.3 }, { scale: 1, duration: .3, transformOrigin: '50% 50%', ease: 'back.out(3)' });
+  });
+  if (G) loops.push(gsap.to('.eq', { rotation: -2, y: -4, yoyo: true, repeat: -1, duration: 1.4, ease: 'sine.inOut' }));
+
+  /* ===== a little toast, used by the easter eggs ===== */
+  let toastT;
+  function toast(msg) {
+    let t = $('.toast'); if (!t) { t = document.createElement('p'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+    t.textContent = msg; t.hidden = false; clearTimeout(toastT);
+    if (G) gsap.fromTo(t, { y: 30, opacity: 0, xPercent: -50, x: 0 }, { y: 0, opacity: 1, duration: .4, ease: 'back.out(2)' });
+    toastT = setTimeout(() => { t.hidden = true; }, 3400);
+  }
+  /* type "price" anywhere (outside a field) */
+  let typed = '';
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea,select')) return;
+    typed = (typed + e.key.toLowerCase()).slice(-5);
+    if (typed === 'price') { toast('No need to DM. The prices are written on this page, like a proper shop.'); $('#plans').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+  });
+
+  /* ===== sparkle trail on desktop pointers ===== */
+  if (fine && G) {
+    let last = 0; const cols = ['#FFC72C', '#EE4266', '#006A4E', '#5AB8F0'];
+    addEventListener('pointermove', e => {
+      const now = performance.now(); if (now - last < 45 || e.target.closest('input,select,.qf')) return; last = now;
+      const sp = document.createElement('i'); sp.className = 'spark';
+      sp.innerHTML = `<svg viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="${pick(cols)}"/></svg>`;
+      document.body.append(sp);
+      gsap.fromTo(sp, { x: e.clientX, y: e.clientY, scale: rand(.5, 1), rotation: 0, opacity: 1 },
+        { x: `+=${rand(-24, 24)}`, y: `+=${rand(10, 40)}`, rotation: rand(-180, 180), scale: 0, opacity: 0, duration: rand(.6, .9), ease: 'power2.out', onComplete: () => sp.remove() });
+    }, { passive: true });
+  }
+
+  /* ===== magnetic big buttons ===== */
+  if (fine && G) $$('.btn.big, .fix').forEach(b => {
+    const xTo = gsap.quickTo(b, 'x', { duration: .4, ease: 'power3.out' }), yTo = gsap.quickTo(b, 'y', { duration: .4, ease: 'power3.out' });
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .22); yTo((e.clientY - r.top - r.height / 2) * .35); });
+    b.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
+  });
+
+  /* ===== doodles draw themselves next to the headings ===== */
+  if (G) $$('.doodle path').forEach(d => gsap.fromTo(d, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', scrollTrigger: { trigger: d.closest('.sec-h'), start: 'top 85%', once: true } }));
+
+  /* ===== word band: drifts on its own, speeds up and leans with the scroll ===== */
+  const bands = $$('.band-in');
+  if (G && bands.length) {
+    const st = bands.map((el, i) => ({ el, x: i ? -el.scrollWidth / 2 : 0, dir: i ? 1 : -1, w: el.scrollWidth / 2 }));
+    let vel = 0, skew = 0;
+    ScrollTrigger.create({ trigger: '.band', start: 'top bottom', end: 'bottom top', onUpdate: s => { vel = s.getVelocity(); } });
+    gsap.ticker.add(() => {
+      const boost = 1 + Math.min(Math.abs(vel) / 180, 12);
+      skew += ((Math.max(-12, Math.min(12, vel / 140))) - skew) * .12; vel *= .9;
+      st.forEach(b => { b.x += b.dir * .6 * boost; if (b.x <= -b.w) b.x += b.w; if (b.x > 0) b.x -= b.w; b.el.style.transform = `translate3d(${b.x}px,0,0) skewX(${(-skew * b.dir).toFixed(2)}deg)`; });
+    });
+  }
+
+  /* ===== the gang: bob, jump on hover, say their line on tap ===== */
+  $$('.mate').forEach((m, i) => {
+    const art = $('.bob', m);
+    if (G) {
+      loops.push(gsap.to(art, { y: -6, yoyo: true, repeat: -1, duration: rand(1.1, 1.6), ease: 'sine.inOut', delay: i * .15 }));
+      m.addEventListener('pointerenter', () => gsap.fromTo($('.blob', m), { y: 0, scaleY: 1 }, { keyframes: [{ scaleY: .86, y: 6, duration: .1 }, { scaleY: 1.08, y: -26, duration: .2, ease: 'power2.out' }, { scaleY: 1, y: 0, duration: .45, ease: 'bounce.out' }], transformOrigin: '50% 100%' }));
+    }
+    const talk = () => { $$('.mate.talk').forEach(o => o !== m && o.classList.remove('talk')); m.classList.toggle('talk'); };
+    m.addEventListener('click', talk);
+    m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); talk(); } });
+    if (fine) m.addEventListener('pointerleave', () => m.classList.remove('talk'));
+  });
+  if (G) {
+    gsap.from('.mate', { y: 80, rotation: () => rand(-5, 5), opacity: 0, duration: .8, ease: 'back.out(1.5)', stagger: .09, scrollTrigger: { trigger: '.gang', start: 'top 85%', once: true } });
+    gsap.from('.stats li', { y: 30, opacity: 0, duration: .5, stagger: .1, ease: 'back.out(2)', scrollTrigger: { trigger: '.stats', start: 'top 88%', once: true,
+      onEnter: () => $$('.stats b').forEach(b => { if (!/^\d+$/.test(b.dataset.count)) return; const o = { v: 0 }, t = +b.dataset.count; gsap.to(o, { v: t, duration: 1, onUpdate: () => { b.textContent = Math.round(o.v); } }); }) } });
+  }
+
+  /* ===== comparison: rows land, the losing answers wobble, ours lights up ===== */
+  if (G) {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.cmp', start: 'top 72%', once: true } });
+    tl.from('.cmp-head .cmp-blob', { y: 60, scale: .6, duration: .6, ease: 'back.out(2)', stagger: .12 })
+      .from('.cmp-row:not(.cmp-head)', { x: -30, opacity: 0, duration: .45, ease: 'power3.out', stagger: .1 }, '-=.2')
+      .from('.cmp .bad, .cmp .meh', { rotation: () => rand(-2.5, 2.5), duration: .3, ease: 'back.out(3)', stagger: .03 }, '-=.3')
+      .fromTo('.cmp .us:not(.cmp-head .us)', { backgroundColor: 'rgba(255,199,44,.9)' }, { backgroundColor: '#E3F2EC', duration: .6, stagger: .08, clearProps: 'backgroundColor' }, '-=.2')
+      .from('.cmp .us svg:not(.cmp-blob)', { scale: 0, rotation: -90, duration: .4, ease: 'back.out(3)', stagger: .08 }, '<');
+    loops.push(gsap.to('.cmp-head .us .bob', { y: -5, yoyo: true, repeat: -1, duration: .9, ease: 'sine.inOut' }));
   }
 
   /* ===== footer: one random fact per visit ===== */
