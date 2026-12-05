@@ -1,659 +1,370 @@
-<title>Click &amp; Grow: You asked for a website. You got… this.</title>
-<meta name="description" content="Click & Grow builds websites, online shops and ads for small businesses. They look like what you asked for, and the price is agreed before we start. Free logo, free Google set-up, pay in parts.">
-<meta name="theme-color" content="#FFFBF2">
-<meta property="og:title" content="You asked for a website. You got… this.">
-<meta property="og:description" content="Websites, online shops and ads that look like what you asked for. One fixed price.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='11' fill='%23006A4E'/%3E%3Cpath d='M17.6 11.4v23.9l5.7-5.5 4.1 8.6 4.2-2-4.1-8.5h7.9z' fill='%23FFFBF2'/%3E%3C/svg%3E">
+<title>Click &amp; Grow: Open for business. Even online. Even at 2am.</title>
+<meta name="description" content="Click & Grow builds websites, online shops, Google set-ups and ads for small businesses. A fixed price agreed before we start. Free logo, free Google set-up, pay in parts.">
+<meta name="theme-color" content="#FFF6EC">
+<meta property="og:title" content="Open for business. Even online. Even at 2am.">
+<meta property="og:description" content="Websites and online shops for small businesses. Fixed price, agreed before we start.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='11' fill='%23E8452C'/%3E%3Cpath d='M17.6 11.4v23.9l5.7-5.5 4.1 8.6 4.2-2-4.1-8.5h7.9z' fill='%23FFF6EC'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600;700&family=Comic+Neue:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..900,50..100&family=DM+Sans:opsz,wght@9..40,400..800&display=swap">
 <script>
-  /* Hide the hero's moving parts for a moment so the entrance doesn't flash. Removed by the page script, or after 2.5 s if GSAP never loads. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('pending'); setTimeout(() => document.documentElement.classList.remove('pending'), 2500); }
 </script>
 <style>
 /* =====================================================================
-   CLICK & GROW: WHAT IS THIS?
-   Every business owner has stared at something they paid for and said "what is this?".
-   Each section borrows a meme format everyone knows, redrawn with our own shop owner.
-   Archivo for everything (wide and heavy for headlines), Caveat for scribbled notes,
-   Comic Neue only inside the cursed website. Finished frames are the default: motion
-   plays scenes into them, and reduced motion shows them as they are.
+   CLICK & GROW: OPEN SIGN
+   One idea: your business, open online around the clock. A striped awning, a hanging
+   sign that flips from CLOSED to OPEN, and a calm page underneath.
+   Fraunces (soft, warm serif) for headlines and the sign; DM Sans for everything else.
+   Cream + tomato red. Bright tomato only on large shapes and type; the deeper red on
+   buttons and small text, for contrast.
    ===================================================================== */
 :root{
-  --green:#006A4E; --green-d:#004D38; --green-l:#E3F2EC; --sun:#FFC72C; --sun-l:#FFF1C9; --ink:#1C1A17; --ink-2:#4A4038; --paper:#FFFBF2; --white:#fff;
-  --pink:#EE4266; --pink-ink:#B3123A; --line:#E9DDBF;
-  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif; --hand:"Caveat","Comic Sans MS",cursive;
+  --cream:#FFF6EC; --sand:#F3E3CF; --sand-2:#EAD6BC; --red:#E8452C; --red-ink:#C8361F; --red-d:#A82A16; --ink:#1B1B1B; --ink-2:#5A4E44; --white:#FFFFFF; --green:#2BB673;
+  --serif:"Fraunces",Georgia,serif; --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --out:cubic-bezier(.23,1,.32,1); --spring:cubic-bezier(.34,1.56,.64,1);
-  --head:68px; --b:3px; --sh:6px 6px 0 var(--ink); --r:16px;
+  --head:72px; --r:20px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:calc(var(--head) + 12px);-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
-::selection{background:var(--sun);color:var(--ink)}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--red);color:var(--white)}
 a{color:inherit}
-img,svg{display:block;max-width:100%}
-h1,h2,h3{margin:0;font-weight:900;line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+svg{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:800;font-variation-settings:"SOFT" 100,"opsz" 144;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
 p{margin:0}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
-.sec{padding-block:clamp(72px,10vw,128px)}
-.sec-h{max-width:760px;margin-bottom:clamp(32px,5vw,56px)}
-.sec-h h2{font-size:clamp(40px,6.2vw,80px);font-stretch:112%}
-.sec-h p{margin-top:16px;font-size:clamp(18px,1.6vw,21px);color:var(--ink-2);max-width:56ch}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.w>span{display:inline-block}
-.hand{font-family:var(--hand);font-weight:700}
-.mark{background:linear-gradient(transparent 58%,var(--sun) 58% 92%,transparent 92%);padding-inline:.06em}
-.nw{white-space:nowrap}
-.skip{position:absolute;left:12px;top:-80px;z-index:200;background:var(--sun);border:var(--b) solid var(--ink);border-radius:10px;padding:10px 14px;font-weight:800}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+.sec{padding-block:clamp(80px,11vw,140px)}
+.eyebrowless{}
+.sec-h{max-width:720px;margin-bottom:clamp(36px,5vw,60px)}
+.sec-h h2{font-size:clamp(38px,5.2vw,66px)}
+.sec-h p{margin-top:16px;font-size:clamp(18px,1.6vw,20px);color:var(--ink-2);max-width:54ch}
+.sec-h.center{margin-inline:auto;text-align:center}
+.sec-h.center p{margin-inline:auto}
+.skip{position:absolute;left:12px;top:-80px;z-index:200;background:var(--ink);color:var(--cream);border-radius:10px;padding:10px 14px;font-weight:700}
 .skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------------------------------------------------------------- buttons (text rolls to a second line on hover) */
-.btn{--bg:var(--ink);--fg:var(--paper);display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 22px;border:var(--b) solid var(--ink);border-radius:999px;
-  background:var(--bg);color:var(--fg);font:800 17px/1 var(--body);text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);
-  transition:transform .18s var(--out),box-shadow .18s var(--out),background-color .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+/* ---------------------------------------------------------------- buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:999px;border:2px solid var(--ink);
+  font:700 17px/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform .2s var(--out),background-color .2s,color .2s,box-shadow .2s var(--out)}
 .btn>svg{width:20px;height:20px;flex:none;order:2;transition:transform .25s var(--out)}
-.btn-y{--bg:var(--sun);--fg:var(--ink)}
-.btn-ink{--bg:var(--ink);--fg:var(--paper)}
-.btn-ghost{--bg:var(--paper);--fg:var(--ink)}
-.btn-g{--bg:var(--green);--fg:var(--paper)}
-.btn.big{min-height:60px;font-size:19px;padding-inline:28px}
-.roll{display:inline-grid;overflow:hidden;line-height:1.15}
+.btn-red{background:var(--red-ink);border-color:var(--red-ink);color:var(--white);box-shadow:0 6px 0 var(--red-d)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.btn.big{min-height:60px;font-size:18px;padding-inline:30px}
+.roll{display:inline-grid;overflow:hidden;line-height:1.2}
 .roll>span{grid-area:1/1;transition:transform .32s var(--out)}
-.roll>span+span{transform:translateY(110%)}
+.roll>span+span{transform:translateY(115%)}
 @media (hover:hover) and (pointer:fine){
-  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-red:hover{box-shadow:0 8px 0 var(--red-d)}
+  .btn-line:hover{background:var(--ink);color:var(--cream)}
   .btn:hover>svg{transform:translateX(3px)}
-  .btn:hover .roll>span{transform:translateY(-110%)}
-  .btn:hover .roll>span+span{transform:translateY(0)}
+  .btn:hover .roll>span{transform:translateY(-115%)}
+  .btn:hover .roll>span+span{transform:none}
 }
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);transition-duration:.06s}
-.link{font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.btn:active{transform:translateY(3px);transition-duration:.06s}
+.btn-red:active{box-shadow:0 2px 0 var(--red-d)}
+.link{font-weight:700;color:var(--red-ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 
 /* ---------------------------------------------------------------- header */
-.prog{position:fixed;inset:0 0 auto;height:4px;background:var(--green);transform-origin:0 50%;transform:scaleX(0);z-index:60}
-.head{position:sticky;top:0;z-index:50;height:var(--head);background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid transparent;transition:border-color .2s}
-.head.scrolled{border-bottom-color:var(--ink)}
-.head .wrap{height:100%;display:flex;align-items:center;gap:24px}
-.brand{display:flex;align-items:center;gap:10px;font:900 21px/1 var(--body);font-stretch:105%;text-decoration:none;min-height:44px}
-.brand svg{width:38px;height:38px;overflow:visible}
-.brand .cur,.brand .clk{transition:transform .25s var(--spring);transform-box:fill-box}
-@media (hover:hover){.brand:hover .cur{transform:translate(-2px,-2px) scale(.92)}.brand:hover .clk{transform:scale(1.25)}}
-.amp{color:var(--green)}
-.nav{display:flex;gap:4px;margin-left:auto}
-.nav a{position:relative;padding:10px 12px;font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}
-.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--out)}
-@media (hover:hover){.nav a:hover::after{transform:scaleX(1);transform-origin:left}}
-.head .btn{min-height:44px;padding:8px 16px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
-.head .btn svg{width:18px;height:18px;order:0}
+.head{position:sticky;top:0;z-index:50;height:var(--head);background:color-mix(in srgb,var(--cream) 90%,transparent);backdrop-filter:blur(10px);transition:box-shadow .25s}
+.head.scrolled{box-shadow:0 1px 0 var(--sand-2)}
+.head .wrap{height:100%;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px/1 var(--serif);font-variation-settings:"SOFT" 100;text-decoration:none;min-height:44px;letter-spacing:-.01em}
+.brand svg{width:36px;height:36px;transition:transform .35s var(--spring)}
+@media (hover:hover){.brand:hover svg{transform:rotate(-8deg) scale(1.06)}}
+.amp{color:var(--red)}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{position:relative;padding:10px 14px;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center;color:var(--ink-2);transition:color .2s}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--out)}
+@media (hover:hover){.nav a:hover{color:var(--ink)}.nav a:hover::after{transform:scaleX(1);transform-origin:left}}
+.head .btn{min-height:46px;padding:10px 20px;font-size:16px;box-shadow:0 4px 0 var(--red-d)}
 
 /* ---------------------------------------------------------------- hero */
-.hero{position:relative;padding-block:clamp(28px,5vw,64px) clamp(56px,7vw,96px);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:calc(100svh - var(--head) - 96px)}
-.hero h1{font-size:clamp(42px,5vw,78px);font-stretch:116%;line-height:.95}
-.hero h1 .l2{display:block;margin-top:.12em}
-.hero h1 .this{position:relative;display:inline-block;color:var(--green)}
-.hero h1 .this::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.04em;height:.2em;background:var(--sun);z-index:-1;transform-origin:0 50%}
-.lede{margin-top:24px;font-size:clamp(18px,1.7vw,22px);max-width:34ch;color:var(--ink-2)}
-.lede b{color:var(--ink)}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.perks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 0;padding:0;list-style:none;font-weight:700;font-size:15px}
-.perks li{display:flex;align-items:center;gap:7px}
-.perks svg{width:18px;height:18px;color:var(--green)}
-.scene{position:relative;padding-bottom:64px}
-.site{width:100%;height:auto;overflow:visible;filter:drop-shadow(8px 8px 0 var(--ink))}
-.site text{font-family:var(--body)}
-.site .url{font:600 12px var(--body);fill:var(--ink-2)}
-.site .wordart{font:700 37px "Comic Neue","Comic Sans MS",cursive;letter-spacing:.5px}
-.site .mq-t{font:700 15px "Comic Neue","Comic Sans MS",cursive;fill:var(--pink-ink)}
-.site .tiny,.evr .tiny{font:600 11px var(--body);fill:#777}
-.site .uc{font:900 15px var(--body);font-stretch:80%;fill:var(--ink);letter-spacing:.06em}
-.site .lorem{font:400 15px Georgia,serif;fill:#333}.site .lorem.it{font-style:italic;fill:#C00}
-.site .digits{font:700 22px ui-monospace,Menlo,monospace;fill:#3BFF6A;letter-spacing:3px}
-.site .ch{font:700 18px "Comic Neue","Comic Sans MS",cursive;fill:#fff;stroke:var(--ink);stroke-width:.6}
-.site .new{font:900 10px var(--body);fill:#fff}
-.site .fl{font:900 17px var(--body);fill:var(--ink)}.site .fn{font:600 13px var(--body);fill:var(--ink-2)}
-.site .fh{font:900 26px var(--body);font-stretch:110%;fill:var(--paper)}.site .fh.sun{fill:var(--sun)}
-.site .pn{font:700 14px var(--body);fill:var(--ink)}.site .pp{font:900 19px var(--body);fill:var(--ink)}
-.site .pb{font:800 12px var(--body);fill:#fff}.site .pb.ink{fill:var(--ink)}
-.u-good,.s-good,.l-good{display:none}
-.scene.is-fixed .u-bad,.scene.is-fixed .s-bad,.scene.is-fixed .l-bad{display:none}
-.scene.is-fixed .u-good,.scene.is-fixed .s-good,.scene.is-fixed .l-good{display:inline}
-.scene .fixed{opacity:0}
-.scene.is-fixed .fixed{opacity:1}
-.scene.is-fixed .cursed{opacity:0}
-.h-owner .f-happy{opacity:0}
-.scene.is-fixed .h-owner .f-happy{opacity:1}
-.scene.is-fixed .h-owner .f-what{opacity:0}
-.h-who{position:absolute;right:-3%;bottom:30px;width:25%;max-width:170px}
-.h-owner{width:100%;height:auto;overflow:visible}
-.say{position:absolute;right:62%;bottom:88%;background:var(--white);border:var(--b) solid var(--ink);border-radius:18px;padding:8px 14px;font:700 22px/1.1 var(--hand);white-space:nowrap;box-shadow:3px 3px 0 var(--ink);transform-origin:90% 100%}
-.say::after{content:"";position:absolute;right:16px;bottom:-11px;width:16px;height:16px;background:var(--white);border:solid var(--ink);border-width:0 var(--b) var(--b) 0;transform:rotate(35deg) skew(-10deg)}
-.fix-row{position:absolute;left:4%;bottom:0;display:flex;align-items:center;gap:14px}
-.fix{white-space:nowrap;display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px 6px 8px;border:var(--b) solid var(--ink);border-radius:999px;background:var(--white);cursor:pointer;box-shadow:4px 4px 0 var(--ink);font:800 17px/1 var(--body);touch-action:manipulation;transition:transform .18s var(--out),box-shadow .18s var(--out)}
-@media (hover:hover){.fix:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}}
-.fix:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.fix-track{position:relative;width:58px;height:34px;border-radius:999px;background:var(--line);border:2px solid var(--ink);transition:background-color .3s}
-.fix-knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--white);border:2px solid var(--ink);transition:transform .35s var(--spring)}
-.scene.is-fixed .fix-track{background:var(--green)}
-.scene.is-fixed .fix-knob{transform:translateX(24px);background:var(--sun)}
-.fix-hint{font:700 22px/1 var(--hand);color:var(--ink-2);display:flex;align-items:center;gap:4px;pointer-events:none}
-.fix-hint svg{width:44px;height:26px;transform:scaleX(-1)}
-.scene.is-fixed .fix-hint{opacity:0;transition:opacity .3s}
-.note{position:absolute;right:2%;top:-58px;font:700 20px/1.05 var(--hand);color:var(--ink-2);transform:rotate(3deg);text-align:right;max-width:200px}
-.pending .hero h1 .w>span,.pending .lede,.pending .cta,.pending .perks,.pending .scene{opacity:0}
+.hero{position:relative;overflow:hidden}
+.awning{position:relative;height:56px;background:repeating-linear-gradient(90deg,var(--red) 0 60px,var(--cream) 60px 120px);border-top:2px solid var(--ink);transform-origin:50% 0}
+.awning::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;
+  background:radial-gradient(circle at 30px 0,var(--red) 29px,transparent 30px) 0 0/120px 30px repeat-x,
+             radial-gradient(circle at 90px 0,var(--cream) 29px,transparent 30px) 0 0/120px 30px repeat-x;
+  filter:drop-shadow(0 2px 0 var(--ink))}
+.awning::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),transparent 60%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - var(--head) - 56px);padding-block:clamp(40px,6vw,72px) clamp(48px,6vw,80px)}
+.hero h1{font-size:clamp(46px,6.4vw,92px)}
+.hero h1 em{font-style:italic;color:var(--red);font-weight:800}
+.hero h1 .ln{display:block}
+.lede{margin-top:24px;font-size:clamp(18px,1.7vw,21px);color:var(--ink-2);max-width:36ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.perks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:30px 0 0;padding:0;list-style:none;font-weight:600;font-size:15px;color:var(--ink-2)}
+.perks li{display:flex;align-items:center;gap:8px}
+.perks svg{width:18px;height:18px;color:var(--red-ink)}
+.sign-wrap{position:relative;align-self:start;margin-top:-56px}
+.sign{width:100%;height:auto;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sign:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:24px}
+.sign-word{font:900 112px/1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;fill:var(--cream);letter-spacing:.02em}
+.closed-w{font-size:84px;fill:var(--ink)}
+.sign-sub{font:600 17px var(--sans);fill:var(--cream);letter-spacing:.02em}
+.closed-s{fill:var(--ink-2);font-size:15px}
+.plate-t{font:700 17px var(--sans);fill:var(--ink)}
+.face.closed{display:none}
+.sign.is-closed .face.closed{display:inline}
+.sign.is-closed .face.open{display:none}
+.sign-tip{position:absolute;right:6%;bottom:-6px;font:italic 600 16px/1.3 var(--serif);color:var(--ink-2);text-align:right}
+.pending .hero h1 .ln,.pending .lede,.pending .cta,.pending .perks,.pending .sign-wrap,.pending .awning{opacity:0}
 
-/* ---------------------------------------------------------------- ticker */
-.ticker{display:flex;align-items:stretch;background:var(--ink);color:var(--paper);overflow:hidden;font:700 17px/1.3 var(--body)}
-.tk-tag{flex:none;display:flex;align-items:center;padding:0 18px;background:var(--sun);color:var(--ink);font:900 15px/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
-.tk-win{flex:1;min-width:0;overflow:hidden}
-.tk-list{display:flex;width:max-content;list-style:none;margin:0;padding:0}
-.tk-list li{padding:16px 0;white-space:nowrap}
-.tk-list li::after{content:"";display:inline-block;width:9px;height:9px;margin:0 30px;border-radius:50%;background:var(--sun);vertical-align:middle}
-@media (prefers-reduced-motion:no-preference){.tk-list.run{animation:tk 80s linear infinite}.ticker:hover .tk-list{animation-play-state:paused}}
-.ticker.paused .tk-list{animation-play-state:paused!important}
-@keyframes tk{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.tk-win{overflow-x:auto}}
-.tk-pause{flex:none;min-width:56px;min-height:48px;border:0;border-left:2px solid rgba(255,251,242,.25);background:var(--ink);color:var(--paper);font:800 14px/1 var(--body);cursor:pointer;touch-action:manipulation}
-@media (prefers-reduced-motion:reduce){.tk-pause{display:none}}
+/* ---------------------------------------------------------------- strip */
+.strip{background:var(--ink);color:var(--cream)}
+.strip ul{list-style:none;margin:0;padding:22px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
+.strip li{display:flex;align-items:center;gap:10px;font-weight:600}
+.strip li svg{width:22px;height:22px;padding:4px;border-radius:50%;background:var(--red);color:var(--white)}
 
-/* ---------------------------------------------------------------- expectation vs reality */
-.evrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
-.evr{background:var(--white);border:var(--b) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;gap:14px;transition:transform .25s var(--out),box-shadow .25s var(--out)}
-@media (hover:hover){.evr:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}}
-.evr-top{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.evr h3{font-size:26px;font-stretch:110%}
-.evr-tabs{display:flex;border:2px solid var(--ink);border-radius:999px;padding:3px;background:var(--paper)}
-.evr-tabs button{border:0;background:none;border-radius:999px;padding:8px 12px;min-height:40px;font:800 13px/1 var(--body);cursor:pointer;touch-action:manipulation;transition:background-color .2s,color .2s}
-.evr-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.evr-art{position:relative;border:2px solid var(--ink);border-radius:10px;overflow:hidden;aspect-ratio:300/190;background:#eee}
-.evr-art svg{position:absolute;inset:0;width:100%;height:100%}
-.ev-rea{clip-path:inset(0 0 0 0)}
-.evr[data-state="expectation"] .ev-rea{clip-path:inset(0 100% 0 0)}
-.evr-line{position:absolute;top:0;bottom:0;left:100%;width:4px;margin-left:-2px;background:var(--ink);opacity:0}
-.evr-stamp{position:absolute;right:10px;top:10px;padding:4px 10px;border:3px solid var(--pink-ink);color:var(--pink-ink);border-radius:6px;font:900 16px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;transform:rotate(8deg);background:rgba(255,255,255,.85)}
-.evr[data-state="expectation"] .evr-stamp{opacity:0}
-.evr .ev-mono{font:900 34px var(--body);fill:var(--paper)}.evr .ev-word{font:900 30px var(--body);font-stretch:110%;fill:var(--ink)}
-.evr .ev-sub{font:700 13px var(--body);fill:var(--ink-2)}
-.evr .comic{font:700 17px "Comic Neue","Comic Sans MS",cursive;fill:#333}
-.evr .wordart.sm{font:700 36px "Comic Neue","Comic Sans MS",cursive}
-.evr-cost{font-weight:700;font-size:17px;line-height:1.4}
-.evr-cost::before{content:"The cost: ";color:var(--pink-ink);font-weight:900}
+/* ---------------------------------------------------------------- services */
+.svcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.svc{background:var(--white);border:2px solid var(--ink);border-radius:var(--r);padding:28px 24px;transition:transform .25s var(--out),box-shadow .25s var(--out)}
+@media (hover:hover){.svc:hover{transform:translateY(-4px);box-shadow:0 10px 0 var(--ink)}.svc:hover .svc-ico{transform:rotate(-6deg) scale(1.06)}}
+.svc-ico{width:64px;height:64px;margin-bottom:22px;transition:transform .35s var(--spring)}
+.svc h3{font-size:26px;margin-bottom:10px}
+.svc p{color:var(--ink-2);font-size:16px}
 
-/* ---------------------------------------------------------------- 2am scroll scene */
-.chat{background:var(--green);color:var(--paper)}
-.chat-stage{padding-block:clamp(64px,8vw,104px)}
-.chat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.chat h2{font-size:clamp(40px,5.6vw,76px);font-stretch:112%}
-.chat h2 .nobody{display:block;color:var(--sun);font-size:.6em;margin-bottom:.2em}
-.ch-caps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;counter-reset:c}
-.ch-caps li{font-size:clamp(18px,1.6vw,21px);line-height:1.4;padding:14px 16px;border-radius:12px;background:rgba(0,0,0,.18);border:2px solid transparent;transition:opacity .3s,background-color .3s,border-color .3s,transform .3s var(--out)}
-.ch-caps b{color:var(--sun)}
-.ch-bar{margin-top:20px;height:6px;border-radius:9px;background:rgba(0,0,0,.25);overflow:hidden}
-.ch-bar span{display:block;height:100%;background:var(--sun);transform-origin:0 50%;transform:scaleX(1)}
-.chat-phone{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0}
-.phone{position:relative;width:min(300px,100%);aspect-ratio:300/600;max-height:72svh;background:var(--ink);border-radius:42px;padding:12px;box-shadow:10px 10px 0 rgba(0,0,0,.3)}
-.ph-top{position:absolute;top:22px;left:34px;right:34px;display:flex;justify-content:space-between;align-items:center;font:800 14px/1 var(--body);color:var(--ink);z-index:3}
-.ph-isl{width:80px;height:24px;border-radius:20px;background:var(--ink)}
-.ph-screen{position:relative;height:100%;border-radius:32px;background:var(--paper);overflow:hidden;color:var(--ink)}
-.ph-chat,.ph-shop{position:absolute;inset:0;padding:56px 14px 16px}
-.ph-name{display:flex;align-items:center;gap:8px;font:800 13px/1 var(--body);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.av{width:26px;height:26px;border-radius:50%;background:#8FB6E8}
-.msgs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:84%;padding:9px 13px;border-radius:18px;font:600 15px/1.25 var(--body)}
-.msg.in{align-self:flex-start;background:#E9E6DD;border-bottom-left-radius:6px}
-.msg.out{align-self:flex-end;background:var(--green);color:var(--paper);border-bottom-right-radius:6px}
-.msg.seen{align-self:flex-end;background:none;padding:0 4px;font-size:11px;color:var(--ink-2)}
-.ph-shop{background:var(--white);transform:translateX(0)}
-.ph-url{font:700 12px/1 var(--body);color:var(--ink-2);text-align:center;background:var(--paper);border-radius:9px;padding:8px;margin-bottom:12px}
-.ph-prod{display:grid;gap:8px;border:2px solid var(--ink);border-radius:16px;padding:12px}
-.ph-img{height:130px;border-radius:10px;background:radial-gradient(circle at 50% 60%,#2F6FD6 0 34%,transparent 35%),#E3ECFA}
-.ph-prod b{font-size:19px}
-.ph-price{font:900 30px/1 var(--body)}
-.ph-order{display:block;text-align:center;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:12px;font-weight:800}
-.ph-toast{position:absolute;left:10px;right:10px;top:52px;background:var(--ink);color:var(--paper);border-radius:14px;padding:12px 14px;font:600 14px/1.3 var(--body);box-shadow:0 8px 20px rgba(0,0,0,.25)}
-.ph-toast b{display:block;color:var(--sun)}
-.bed{position:absolute;left:-10px;bottom:-14px;width:150px}
-.sleeper{width:100%;height:auto;overflow:visible;background:var(--paper);border:var(--b) solid var(--ink);border-radius:50% 50% 18px 18px;transform:rotate(-8deg)}
-.zz{position:absolute;right:6px;top:-30px;font:700 30px/1 var(--hand);color:var(--sun)}
-.zz i{font-style:normal;display:inline-block;font-size:.8em;transform:translateY(-8px)}
-.ding{position:absolute;left:96px;top:-26px;background:var(--sun);color:var(--ink);border:var(--b) solid var(--ink);border-radius:999px;padding:4px 10px;font:900 15px/1 var(--body);opacity:0}
-.chat-cta{display:flex;align-items:center;flex-wrap:wrap;gap:16px 22px;padding-bottom:clamp(64px,8vw,104px)}
-.chat-cta p{font:700 26px/1 var(--hand);color:var(--sun)}
-/* scroll-driven version: a tall track, the stage sticks while the story plays */
-.g .chat-track{height:430vh}
-.g .chat-stage{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding-block:calc(var(--head) + 16px) 24px}
-.g .ch-caps li{opacity:.5}
-.g .ch-caps li[aria-current="true"]{opacity:1;background:rgba(0,0,0,.28);border-color:var(--sun);transform:translateX(6px)}
-.g .chat-cta{padding-top:8px}
-
-/* ---------------------------------------------------------------- excuses deck */
-.excuses{background:var(--sun)}
-.excuses .sec-h p{color:var(--ink)}
-.deck-wrap{max-width:720px;margin-inline:auto}
-.deck{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.xc{background:var(--white);border:var(--b) solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.xc-q{font:900 clamp(30px,4.6vw,54px)/1.02 var(--body);font-stretch:108%}
-.xc-a{font-size:clamp(17px,1.6vw,20px);padding-top:16px;border-top:2px dashed var(--ink)}
-.xc-a b{color:var(--green)}
-.deck-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:32px}
-.deck-n{font:800 16px/1 var(--body);font-variant-numeric:tabular-nums}
-.deck-hint{text-align:center;margin-top:14px;font:700 22px/1 var(--hand)}
-.deck-ctl,.deck-hint{display:none}
-.js .deck-ctl{display:flex}.js .deck-hint{display:block}
-.js .deck{position:relative;display:block;height:clamp(300px,40vw,360px);touch-action:pan-y}
-.js .xc{position:absolute;inset:0;transition:transform .5s var(--spring),opacity .35s;will-change:transform;user-select:none;cursor:grab}
-.js .xc.drag{transition:none;cursor:grabbing}
+/* ---------------------------------------------------------------- after hours */
+.after{background:var(--sand)}
+.chs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);position:relative}
+.ch{position:relative;background:var(--cream);border-radius:var(--r);padding:30px 26px;border:2px solid var(--ink)}
+.ch-t{display:inline-block;font:800 15px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 14px;margin-bottom:22px}
+.ch:last-child .ch-t{background:var(--red-ink)}
+.ch h3{font-size:clamp(24px,2.3vw,30px);margin-bottom:10px}
+.ch p:last-child{color:var(--ink-2)}
+.moon{position:absolute;right:20px;top:24px;width:34px;height:34px;border-radius:50%;box-shadow:inset -9px -3px 0 0 var(--ink);transform:rotate(-20deg);opacity:.85}
+.after-cta{margin-top:clamp(36px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.after-cta p{font:italic 600 21px/1.3 var(--serif)}
 
 /* ---------------------------------------------------------------- plans */
-.plans-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.cur{display:flex;width:fit-content;border:var(--b) solid var(--ink);border-radius:999px;padding:4px;background:var(--white);margin-bottom:28px}
-.cur button{border:0;background:none;border-radius:999px;min-width:56px;min-height:42px;font:800 14px/1 var(--body);cursor:pointer;touch-action:manipulation;transition:background-color .2s,color .2s}
-.cur button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-@media (hover:hover){.cur button:not([aria-pressed="true"]):hover{background:var(--sun-l)}}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);align-items:stretch}
-.plan{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--white);border:var(--b) solid var(--ink);border-radius:20px;padding:28px 24px 24px;box-shadow:var(--sh);transition:transform .25s var(--out),box-shadow .25s var(--out)}
-@media (hover:hover){.plan:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}}
-.plan.best{background:var(--green);color:var(--paper)}
-.best-tag{position:absolute;top:-16px;left:22px;background:var(--sun);color:var(--ink);border:var(--b) solid var(--ink);border-radius:999px;padding:6px 14px;font:900 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-3deg)}
-.plan h3{font-size:32px;font-stretch:112%}
-.pick{font:700 22px/1.15 var(--hand);min-height:2.3em}
-.plan.best .pick{color:var(--sun)}
-.price{display:flex;align-items:baseline;gap:8px}
-.from{font-weight:700;font-size:15px}
-.price b{font:900 52px/1 var(--body);font-stretch:90%;font-variant-numeric:tabular-nums;display:inline-block}
-.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1}
-.plan li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.35}
-.plan li svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--green)}
-.plan.best li svg{color:var(--sun)}
-.plan .btn{justify-content:center;margin-top:8px}
-.extras{margin-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--ink);color:var(--paper);border-radius:20px;padding:22px 26px}
-.ex-h{font:700 30px/1 var(--hand);color:var(--sun);max-width:7em}
-.extras ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.extras li{background:rgba(255,251,242,.08);border:2px solid rgba(255,251,242,.2);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
-.extras li b{color:var(--sun);font-size:17px}.extras li span{font-size:14px;line-height:1.35;opacity:.9}
-.slots{margin-top:18px;font-weight:700;color:var(--ink-2)}
+.plans-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,48px)}
+.plans-top .sec-h{margin-bottom:0}
+.cur{display:flex;width:fit-content;border:2px solid var(--ink);border-radius:999px;padding:4px;background:var(--white)}
+.cur button{border:0;background:none;border-radius:999px;min-width:58px;min-height:42px;font:700 14px/1 var(--sans);cursor:pointer;touch-action:manipulation;transition:background-color .2s,color .2s}
+.cur button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+@media (hover:hover){.cur button:not([aria-pressed="true"]):hover{background:var(--sand)}}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--white);border:2px solid var(--ink);border-radius:24px;padding:32px 28px 28px;transition:transform .25s var(--out),box-shadow .25s var(--out)}
+@media (hover:hover){.plan:hover{transform:translateY(-4px);box-shadow:0 10px 0 var(--ink)}}
+.plan.best{background:var(--ink);color:var(--cream)}
+.tag{position:absolute;top:-15px;left:26px;background:var(--red);color:var(--white);border-radius:999px;padding:7px 14px;font:800 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.plan h3{font-size:34px}
+.plan-d{color:var(--ink-2);min-height:3.2em}
+.plan.best .plan-d{color:#D9CEC2}
+.price{display:flex;align-items:baseline;gap:8px;font-weight:600}
+.price b{font:800 54px/1 var(--serif);font-variation-settings:"SOFT" 100;font-variant-numeric:tabular-nums}
+.plan ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4}
+.plan li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--red-ink)}
+.plan.best li svg{color:var(--red)}
+.plan.best .btn-red{box-shadow:0 6px 0 #000}
+.plan .btn{margin-top:10px}
+.plans-note{margin-top:26px;color:var(--ink-2);font-weight:600}
 
-/* ---------------------------------------------------------------- reject / approve */
-.ar-sec{background:var(--white)}
-.ar{border:var(--b) solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--sh)}
-.ar-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:260px}
-.ar-row+.ar-row{border-top:var(--b) solid var(--ink)}
-.ar-pic{display:grid;place-items:end center;background:#F4EFE2;border-right:var(--b) solid var(--ink);padding-top:24px;overflow:hidden}
-.ar-row.yes .ar-pic{background:var(--sun)}
-.ar-owner{width:min(220px,80%);height:auto;overflow:visible}
-.ar-list{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:16px}
-.ar-k{font:900 14px/1 var(--body);letter-spacing:.1em;text-transform:uppercase}
-.nope .ar-k{color:var(--pink-ink)}.yes .ar-k{color:var(--green)}
-.ar-list ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.ar-list li{position:relative;display:flex;gap:12px;align-items:center;font:800 clamp(20px,2.2vw,28px)/1.15 var(--body);font-stretch:105%}
-.nope li{width:fit-content;color:var(--ink-2)}
-.nope li span{background:linear-gradient(var(--pink),var(--pink)) 0 58%/100% 4px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.strike{display:none}
-.yes li svg{width:30px;height:30px;flex:none;padding:5px;border-radius:50%;background:var(--green);color:var(--paper)}
-
-/* ---------------------------------------------------------------- how it started */
-.steps-sec{background:var(--green);color:var(--paper)}
-.steps-sec .sec-h p{color:rgba(255,251,242,.85)}
-.steps-wrap{position:relative}
-.st-line{position:absolute;left:calc(16.66% - 0px);right:16.66%;top:30px;height:6px;border-radius:6px;background:rgba(0,0,0,.25)}
-.st-fill{position:absolute;inset:0;background:var(--sun);border-radius:6px;transform-origin:0 50%}
-.st-cur{position:absolute;top:-8px;left:100%;width:30px;height:34px;margin-left:-6px;filter:drop-shadow(2px 2px 0 var(--ink))}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);position:relative}
-.st{text-align:center;display:grid;justify-items:center;align-content:start;gap:8px}
-.st-n{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--ink);border:var(--b) solid var(--ink);font:900 28px/1 var(--body);transition:background-color .3s,transform .4s var(--spring)}
-.g .st:not(.on) .st-n{background:var(--green-d);color:var(--paper)}
-.st.on .st-n{transform:scale(1.08)}
-.st-k{font:700 24px/1 var(--hand);color:var(--sun);margin-top:8px}
-.st h3{font-size:clamp(24px,2.4vw,30px);font-stretch:108%}
-.st p:last-child{max-width:28ch;opacity:.9}
-.steps-cta{margin-top:clamp(36px,5vw,56px);display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+/* ---------------------------------------------------------------- steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:26px}
+.step .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:var(--white);font:800 24px/1 var(--serif);margin-bottom:20px}
+.step h3{font-size:clamp(24px,2.3vw,30px);margin-bottom:10px}
+.step p{color:var(--ink-2)}
 
 /* ---------------------------------------------------------------- FAQ */
+.faq{background:var(--white)}
 .faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
-.faq .sec-h{position:sticky;top:calc(var(--head) + 24px)}
-.qa{border-bottom:var(--b) solid var(--ink)}
-.qa:first-child{border-top:var(--b) solid var(--ink)}
-.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;padding:14px 4px;cursor:pointer;font:800 clamp(19px,1.8vw,23px)/1.2 var(--body);touch-action:manipulation}
+.qa{border-bottom:2px solid var(--ink)}
+.qa:first-child{border-top:2px solid var(--ink)}
+.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:74px;padding:16px 2px;cursor:pointer;font:700 clamp(19px,1.8vw,22px)/1.25 var(--serif);font-variation-settings:"SOFT" 100;touch-action:manipulation}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary i{position:relative;flex:none;width:36px;height:36px;border:var(--b) solid var(--ink);border-radius:50%;transition:transform .35s var(--spring),background-color .2s}
-.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:3px;margin:-1.5px 0 0 -7px;background:var(--ink);border-radius:2px}
+.qa summary i{position:relative;flex:none;width:38px;height:38px;border-radius:50%;background:var(--sand);transition:transform .35s var(--spring),background-color .2s}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;margin:-1.25px 0 0 -7px;background:var(--ink);border-radius:2px}
 .qa summary i::after{transform:rotate(90deg)}
-.qa[open] summary i{transform:rotate(135deg);background:var(--sun)}
-@media (hover:hover){.qa summary:hover i{background:var(--sun-l)}}
+.qa[open] summary i{transform:rotate(135deg);background:var(--red);}
+.qa[open] summary i::before,.qa[open] summary i::after{background:var(--white)}
 .qa-a{overflow:hidden}
-.qa-a p{padding:0 4px 22px;font-size:18px;max-width:60ch;color:var(--ink-2)}
+.qa-a p{padding:0 2px 24px;color:var(--ink-2);max-width:60ch}
 
-/* ---------------------------------------------------------------- close and form */
-.close{background:var(--sun);border-top:var(--b) solid var(--ink)}
-.close .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.close h2{font-size:clamp(42px,6vw,84px);font-stretch:115%}
-.close .lede{color:var(--ink);max-width:30ch}
-.close-alt{margin-top:28px;display:grid;gap:12px;justify-items:start}
-.close-alt .hand{font-size:26px}
-.qf{background:var(--white);border:var(--b) solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:clamp(20px,3vw,34px)}
+/* ---------------------------------------------------------------- quote */
+.quote{background:var(--red-ink);color:var(--white);position:relative}
+.quote .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.quote h2{font-size:clamp(40px,5.4vw,72px)}
+.quote .lede{color:#FFF1EA;max-width:30ch}
+.q-alt{margin-top:30px;display:grid;gap:12px;justify-items:start}
+.q-alt p{font:italic 600 20px var(--serif)}
+.qf{background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:26px;padding:clamp(22px,3vw,36px);box-shadow:0 12px 0 var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .fld{margin:0 0 18px;padding:0;border:0;min-width:0}
-.fld label,.fld legend{display:block;font-weight:800;margin-bottom:8px;padding:0}
+.fld label,.fld legend{display:block;font-weight:700;margin-bottom:8px;padding:0}
 .opt{font-weight:500;color:var(--ink-2)}
-.fld input{width:100%;min-height:54px;padding:12px 16px;border:var(--b) solid var(--ink);border-radius:14px;background:var(--paper);font:500 17px var(--body);color:var(--ink);transition:box-shadow .2s,background-color .2s}
-.fld input:focus{outline:none;background:var(--white);box-shadow:4px 4px 0 var(--green)}
+.fld input{width:100%;min-height:54px;padding:12px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--white);font:500 17px var(--sans);color:var(--ink);transition:box-shadow .2s}
+.fld input:focus{outline:none;box-shadow:0 0 0 4px rgba(232,69,44,.25)}
 .fld input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.fld input[aria-invalid="true"]{border-color:var(--pink-ink);background:#FDE3E9}
+.fld input[aria-invalid="true"]{border-color:var(--red-ink);background:#FDE7E2}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);font-weight:700;font-size:15px;transition:background-color .2s,transform .25s var(--spring)}
-.chip input:checked+span{background:var(--green);color:var(--paper);transform:scale(1.04)}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--white);font-weight:600;font-size:15px;transition:background-color .2s,color .2s,transform .25s var(--spring)}
+.chip input:checked+span{background:var(--ink);color:var(--cream);transform:scale(1.04)}
 .chip input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
-@media (hover:hover){.chip input:not(:checked):hover+span{background:var(--sun-l)}}
-.err{color:var(--pink-ink);font:700 14px/1.3 var(--body);margin-top:6px}.err:empty{display:none}
-.err-sum{margin:0 0 18px;padding:14px 16px;border:var(--b) solid var(--ink);border-radius:14px;background:#FDE3E9;font-size:15px}
+@media (hover:hover){.chip input:not(:checked):hover+span{background:var(--sand)}}
+.err{color:var(--red-ink);font:700 14px/1.3 var(--sans);margin-top:6px}.err:empty{display:none}
+.err-sum{margin:0 0 18px;padding:14px 16px;border:2px solid var(--red-ink);border-radius:14px;background:#FDE7E2;font-size:15px}
 .err-sum ul{margin:6px 0 0;padding-left:18px}
-.err-sum a{color:var(--pink-ink);font-weight:800}
-.qf .btn{width:100%;justify-content:center}
+.err-sum a{color:var(--red-ink);font-weight:700}
+.qf .btn{width:100%}
 .fine{margin-top:12px;font-size:14px;color:var(--ink-2);text-align:center}
-.done{text-align:center;display:grid;justify-items:center;gap:14px;padding:12px 0;outline:none}
-.done-owner{width:140px;height:auto;overflow:visible}
-.done h3{font-size:34px;font-stretch:112%}
-.done .btn{width:auto}
-.confetti{position:fixed;width:10px;height:14px;border-radius:2px;pointer-events:none;z-index:90;top:0;left:0}
+.done{text-align:center;display:grid;justify-items:center;gap:14px;padding:10px 0;outline:none}
+.done-sign{font:900 46px/1 var(--serif);color:var(--white);background:var(--red);border:3px solid var(--ink);border-radius:16px;padding:10px 26px;transform:rotate(-3deg)}
+.done h3{font-size:32px}
 
-/* ---------------------------------------------------------------- footer and phone bar */
-.foot{background:var(--ink);color:var(--paper);padding:56px 0 calc(40px + env(safe-area-inset-bottom))}
+/* ---------------------------------------------------------------- footer, phone bar */
+.foot{background:var(--ink);color:var(--cream);padding:56px 0 calc(40px + env(safe-area-inset-bottom))}
 .foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
-.foot .brand{color:var(--paper)}
-.foot .amp{color:var(--sun)}
-.foot .say-big{font:900 clamp(28px,3.4vw,44px)/1 var(--body);font-stretch:112%;margin-top:18px;max-width:18ch}
-.fact{margin-top:16px;font:700 22px/1.2 var(--hand);color:var(--sun);max-width:40ch}
-.foot-links{display:grid;gap:4px;justify-items:end;font-weight:700}
+.foot .brand{color:var(--cream)}
+.foot .big{font:800 clamp(28px,3.4vw,44px)/1.05 var(--serif);font-variation-settings:"SOFT" 100;margin-top:18px;max-width:16ch}
+.foot .big em{color:var(--red);font-style:italic}
+.fact{margin-top:14px;color:#CFC3B6;font-style:italic}
+.foot-links{display:grid;gap:2px;justify-items:end;font-weight:600}
 .foot-links a{min-height:44px;display:flex;align-items:center;text-decoration:none}
-@media (hover:hover){.foot-links a:hover{color:var(--sun)}}
-.credits{grid-column:1/-1;font-size:14px;opacity:.7;border-top:1px solid rgba(255,251,242,.2);padding-top:18px}
-.pbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:var(--b) solid var(--ink);transform:translateY(110%);transition:transform .35s var(--out)}
+@media (hover:hover){.foot-links a:hover{color:var(--red)}}
+.credits{grid-column:1/-1;font-size:14px;opacity:.65;border-top:1px solid rgba(255,246,236,.18);padding-top:18px}
+.pbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--cream);border-top:2px solid var(--ink);transform:translateY(110%);transition:transform .35s var(--out)}
 .pbar.show{transform:none}
-.pbar .btn{flex:1;justify-content:center;min-height:50px;padding-inline:12px;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
+.pbar .btn{flex:1;min-height:50px;padding-inline:12px;font-size:16px;box-shadow:none}
 .pbar .btn svg{order:0}
 
-
-/* ---------------------------------------------------------------- doodles, sticker, sparkle, toast */
-.sec-h{position:relative}
-.doodle{position:absolute;right:-96px;top:-34px;width:76px;height:76px;overflow:visible;transform:rotate(-8deg)}
-.doodle path{stroke-dasharray:1;stroke-dashoffset:0}
-.eq{position:absolute;left:-4%;top:-64px;z-index:3;background:var(--pink);color:var(--white);border:var(--b) solid var(--ink);border-radius:12px;padding:8px 14px;font:800 15px/1.2 var(--body);box-shadow:3px 3px 0 var(--ink);transform:rotate(-5deg);max-width:240px}
-.eq i{font-style:normal;color:var(--sun);font-weight:900}
-.hero-art{position:relative}
-.spark{position:fixed;left:0;top:0;width:14px;height:14px;pointer-events:none;z-index:95;margin:-7px 0 0 -7px}
-.toast{position:fixed;left:50%;bottom:28px;z-index:96;transform:translateX(-50%);background:var(--ink);color:var(--paper);border:var(--b) solid var(--ink);border-radius:14px;padding:12px 18px;font:700 16px/1.3 var(--body);box-shadow:4px 4px 0 var(--sun);max-width:min(440px,90vw);text-align:center}
-.h-owner,.site [data-k="counter"]{cursor:pointer}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* ---------------------------------------------------------------- word band */
-.band{background:var(--paper);border-block:var(--b) solid var(--ink);padding:18px 0;overflow:hidden;display:grid;gap:4px}
-.band-row{overflow:hidden;white-space:nowrap}
-.band-in{display:inline-flex;align-items:center;gap:28px;will-change:transform}
-.band span{font:900 clamp(44px,7vw,96px)/1 var(--body);font-stretch:120%;letter-spacing:-.01em}
-.band .r1 span:nth-child(4n+1){color:var(--green)}
-.band .r2 span{color:transparent;-webkit-text-stroke:2px var(--ink)}
-.band .r2 span:nth-child(4n+3){color:var(--sun);-webkit-text-stroke:2px var(--ink)}
-.band i{font-style:normal;font-size:clamp(28px,4vw,52px);color:var(--pink)}
-
-/* ---------------------------------------------------------------- the gang */
-.gang-sec{background:var(--paper)}
-.gang{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
-.mate{background:var(--white);border:var(--b) solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:18px 20px 22px;cursor:pointer;transition:transform .25s var(--out),box-shadow .25s var(--out);outline-offset:4px}
-@media (hover:hover){.mate:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:9px 9px 0 var(--ink)}}
-.mate:nth-child(3n+2){--tint:var(--sun-l)}.mate:nth-child(3n+1){--tint:#FFE3EE}.mate:nth-child(3n){--tint:var(--green-l)}
-.mate-art{position:relative;background:var(--tint);border:2px solid var(--ink);border-radius:16px;height:200px;display:grid;place-items:end center;margin-bottom:16px}
-.blob{width:170px;height:170px;overflow:visible;margin-bottom:6px}
-.mate-say{position:absolute;left:12px;right:12px;top:10px;background:var(--white);border:var(--b) solid var(--ink);border-radius:14px;padding:6px 10px;font:700 19px/1.15 var(--hand);text-align:center;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .2s,transform .3s var(--spring);pointer-events:none}
-.mate.talk .mate-say{opacity:1;transform:none}
-.mate-role{font:800 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--pink-ink)}
-.mate h3{font-size:clamp(24px,2.2vw,30px);font-stretch:110%;margin:6px 0 8px}
-.mate-bio{color:var(--ink-2);font-size:16px}
-.stats{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;border:var(--b) dashed var(--ink);border-radius:20px;padding:22px 26px}
-.stats-h{font:700 30px/1 var(--hand);max-width:7em}
-.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.stats li{display:grid;gap:4px}
-.stats b{font:900 clamp(36px,4vw,54px)/1 var(--body);font-stretch:95%;color:var(--green)}
-.stats span{font-size:14px;line-height:1.35;color:var(--ink-2)}
-
-/* ---------------------------------------------------------------- comparison */
-.cmp-sec{background:var(--white)}
-.cmp{border:var(--b) solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:var(--sh);background:var(--paper)}
-.cmp-row{display:grid;grid-template-columns:minmax(0,.62fr) repeat(3,minmax(0,1fr));border-top:2px solid var(--line)}
-.cmp-row>span{padding:16px 18px;font-size:16px;line-height:1.4;display:flex;gap:8px;align-items:flex-start}
-.cmp-row>span:first-child{font-weight:900;font-size:18px}
-.cmp-head{border-top:0;background:var(--white);border-bottom:var(--b) solid var(--ink)}
-.cmp-head>span{flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:6px;padding-top:20px}
-.cmp-head b{font:900 20px/1 var(--body);font-stretch:110%}
-.cmp-blob{width:110px;height:110px;overflow:visible}
-.cmp .us{background:var(--green-l);color:var(--green-d);font-weight:700}
-.cmp-head .us{background:var(--green);color:var(--paper)}
-.cmp .us svg:not(.cmp-blob){width:20px;height:20px;flex:none;margin-top:1px;color:var(--green)}
-.cmp .bad,.cmp .meh{color:var(--ink-2)}
-.cmp-cta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:32px}
-
-/* ---------------------------------------------------------------- select */
-.fld select{width:100%;min-height:54px;padding:12px 16px;border:var(--b) solid var(--ink);border-radius:14px;background:var(--paper);font:500 17px var(--body);color:var(--ink);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
-
-/* ---------------------------------------------------------------- responsive (after the base rules) */
+/* ---------------------------------------------------------------- responsive */
 @media (max-width:1000px){
-  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
-  .scene{max-width:640px;margin-inline:auto;width:100%}
-  .evrs{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}
-  .plans{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}
-  .extras{grid-template-columns:minmax(0,1fr)}
-  .extras ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .faq .wrap,.close .wrap{grid-template-columns:minmax(0,1fr)}
-  .faq .sec-h{position:relative;top:auto}
-  .gang{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stats{grid-template-columns:minmax(0,1fr)}
-  .stats ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .doodle{right:0;top:-48px;width:56px;height:56px}
-  .eq{left:0;top:-30px}
-  .chat-grid{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:12px}
+  .sign-wrap{order:-1;max-width:460px;width:100%;margin:-48px auto 0}
+  .hero-copy{text-align:center}
+  .lede{margin-inline:auto}
+  .cta,.perks{justify-content:center}
+  .svcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chs,.plans{grid-template-columns:minmax(0,1fr)}
+  .plans{max-width:520px;margin-inline:auto}
+  .faq .wrap,.quote .wrap{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){
-  :root{--head:60px}
+  :root{--head:62px}
   body{font-size:16px}
-  .wrap{width:min(1200px,100% - 32px)}
+  .wrap{width:min(1160px,100% - 32px)}
   .nav{display:none}
-  .head .btn{margin-left:auto}
-  .head .btn .roll{display:none}
-  .head .btn::after{content:"Chat"}
-  .pbar{display:flex}
-  .hero{padding-top:20px}
-  .lede{margin-top:16px}
+  .head .btn{margin-left:auto;min-height:44px;padding:8px 16px}
+  .awning{height:40px;background-size:auto}
+  .sign-wrap{max-width:360px;margin-top:-40px}
+  .sign-tip{display:none}
   .cta{flex-direction:column;align-items:stretch}
-  .cta .btn{justify-content:center}
-  .note{display:none}
-  .fix-row{left:0}
-  .fix-hint{font-size:19px}
-  .h-who{right:-2%;width:27%}
-  .say{font-size:18px;padding:6px 10px}
-  .chat-grid{grid-template-columns:minmax(0,1fr);gap:14px}
-  .chat h2{font-size:34px}
-  .ch-caps{margin-top:14px}
-  .g .chat-stage{align-items:flex-start;padding-top:calc(var(--head) + 14px)}
-  .g .ch-caps li{display:none;transform:none}
-  .g .ch-caps li[aria-current="true"]{display:block}
-  .ch-bar{margin-top:10px}
-  .phone{width:auto;height:min(54svh,470px);max-height:none;border-radius:34px;padding:9px}
-  .ph-screen{border-radius:26px}
-  .ph-chat,.ph-shop{padding:46px 10px 12px}
-  .ph-top{top:17px;left:26px;right:26px;font-size:12px}
-  .ph-isl{width:60px;height:18px}
-  .msg{font-size:13px;padding:7px 11px}
-  .msgs{gap:6px}
-  .ph-img{height:90px}
-  .ph-price{font-size:24px}
-  .bed{width:98px;left:0;bottom:-8px}
-  .zz{font-size:22px;top:-22px}
-  .ding{left:62px}
-  .chat-cta p{font-size:22px}
-  .js .deck{height:330px}
-  .deck-ctl .btn{padding-inline:16px}
-  .ar-row{grid-template-columns:minmax(0,1fr);min-height:0}
-  .ar-pic{border-right:0;border-bottom:var(--b) solid var(--ink);height:170px;place-items:end center}
-  .ar-owner{width:150px}
-  .st-line{left:31px;right:auto;top:20px;bottom:20px;width:6px;height:auto}
-  .st-fill{transform-origin:50% 0}
-  .st-cur{left:-6px;top:100%;margin:-10px 0 0}
-  .steps{grid-template-columns:minmax(0,1fr);gap:28px}
-  .st{grid-template-columns:66px minmax(0,1fr);text-align:left;justify-items:start;column-gap:18px;row-gap:4px}
-  .st-n{grid-row:span 3}
-  .st-k{margin-top:0}
-  .extras{padding:18px}
-  .extras ul{grid-template-columns:minmax(0,1fr)}
+  .strip ul{justify-content:flex-start;display:grid;grid-template-columns:1fr 1fr;padding:18px 0}
+  .strip li{font-size:14px}
+  .svcs,.steps{grid-template-columns:minmax(0,1fr)}
+  .svc{padding:22px 20px;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px}
+  .svc-ico{width:56px;height:56px;grid-row:span 2;margin:0}
+  .svc h3{font-size:23px;margin-bottom:4px}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .pbar{display:flex}
   .foot .wrap{grid-template-columns:minmax(0,1fr)}
-  .gang{grid-template-columns:minmax(0,1fr)}
-  .mate-art{height:180px}
-  .cmp-head{display:none}
-  .cmp-row{grid-template-columns:minmax(0,1fr);border-top:var(--b) solid var(--ink)}
-  .cmp-row:nth-child(2){border-top:0}
-  .cmp-row>span{padding:10px 14px;font-size:15px}
-  .cmp-row>span:first-child{background:var(--ink);color:var(--paper);font-size:16px}
-  .cmp-row>span[data-l]{display:block}
-  .cmp-row>span[data-l]::before{content:attr(data-l);display:block;font:800 11px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:3px}
-  .cmp .us svg:not(.cmp-blob){display:none}
-  .band span{font-size:40px}
-  .eq{font-size:13px;max-width:200px;top:-22px}
   .foot-links{justify-items:start}
   .foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 }
-@media (max-width:380px){.fix-hint{display:none}.evr-tabs button{padding:8px 9px}}
 </style>
 
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="prog" aria-hidden="true"></div>
 <header class="head">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Click and Grow, home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#006A4E"/><g class="clk"><path d="M13.6 11.2h-4M14.3 7.4l-2.9-2.9M17.6 7.1V3.4" fill="none" stroke="#FFC72C" stroke-width="2.6" stroke-linecap="round"/></g><path class="cur" d="M17.6 11.4v23.9l5.7-5.5 4.1 8.6 4.2-2-4.1-8.5h7.9z" fill="#FFFBF2" stroke="#FFFBF2" stroke-width="1.2" stroke-linejoin="round"/></svg><span translate="no">Click<span class="amp">&amp;</span>Grow</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#gang">The gang</a><a href="#compare">Why us</a><a href="#plans">Prices</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn btn-ink" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20My%20website%20is%20a%20%22what%20is%20this%3F%22.%20Can%20you%20help%3F" target="_blank" rel="noopener" data-alt="We’re nice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z" fill="currentColor"/></svg><span>WhatsApp us</span></a>
+    <a class="brand" href="#top" aria-label="Click and Grow, home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#E8452C"/><path d="M13.6 11.2h-4M14.3 7.4l-2.9-2.9M17.6 7.1V3.4" fill="none" stroke="#1B1B1B" stroke-width="2.6" stroke-linecap="round"/><path d="M17.6 11.4v23.9l5.7-5.5 4.1 8.6 4.2-2-4.1-8.5h7.9z" fill="#FFF6EC" stroke="#FFF6EC" stroke-width="1.2" stroke-linejoin="round"/></svg><span translate="no">Click<span class="amp">&amp;</span>Grow</span></a>
+    <nav class="nav" aria-label="Main"><a href="#services">What we make</a><a href="#plans">Prices</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn-red" href="#quote" data-alt="Let’s talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get a quote</span></a>
   </div>
 </header>
 
 <main id="main">
-  <!-- ===== HERO: the cursed website, with a Fix it switch ===== -->
+  <!-- ===== HERO: the awning, the sign that flips to OPEN ===== -->
   <section class="hero" id="top" aria-labelledby="t-hero">
+    <div class="awning" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-copy">
-        <h1 id="t-hero" data-split><span class="l1">You asked for a website.</span> <span class="l2">You got… <span class="this">this.</span></span></h1>
-        <p class="lede">We build <b>websites, online shops and ads</b> for small businesses. They look like what you asked for. The price is agreed before we start, and it stays put.</p>
+        <h1 id="t-hero"><span class="ln">Open for business.</span> <span class="ln">Even online.</span> <span class="ln"><em>Even at 2am.</em></span></h1>
+        <p class="lede">We build websites, online shops and ads for small businesses, so customers can find you, see your prices and buy when your door is closed. The price is agreed before we start.</p>
         <div class="cta">
-          <a class="btn btn-y big" href="#quote" data-alt="Fix my website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get my fixed quote</span></a>
-          <a class="btn btn-ghost big" href="#quote" data-roast data-alt="Be gentle. Or don’t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Roast my website, free</span></a>
+          <a class="btn btn-red big" href="#quote" data-alt="Open my shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get a fixed quote</span></a>
+          <a class="btn btn-line big" href="#quote" data-checkup data-alt="Honest, and free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Free website check-up</span></a>
         </div>
-        <ul class="perks">
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Free logo</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Free Google set-up</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Pay in parts</li>
-        </ul>
+        <ul class="perks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Free logo</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Free Google set-up</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Pay in parts</li></ul>
       </div>
-      <div class="hero-art">
-        <p class="eq" aria-hidden="true">Your shop <i>+</i> a proper website <i>=</i> fewer “price?” DMs</p>
-        <div class="scene" id="scene"><svg class="site" viewBox="0 0 600 470" role="img" aria-labelledby="sceneT"><title id="sceneT">A messy website: rainbow WordArt saying welcome to my website, a scrolling “DM for price” banner, a broken image, an under construction sign, a loading spinner covered in cobwebs, a visitor counter at 17 and a CLICK HERE button. Press Fix it to swap it for a clean shop page with prices.</title><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#FF3B3B"/><stop offset=".25" stop-color="#FFB800"/><stop offset=".5" stop-color="#3BD16F"/><stop offset=".75" stop-color="#2F8CFF"/><stop offset="1" stop-color="#C13BFF"/></linearGradient><linearGradient id="bev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7AE0"/><stop offset="1" stop-color="#3A5BFF"/></linearGradient><pattern id="haz" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#1C1A17"/><rect x="11" width="11" height="22" fill="#FFC72C"/></pattern><clipPath id="mq"><rect x="62" y="150" width="476" height="30"/></clipPath><clipPath id="win"><rect x="42" y="74" width="516" height="374" rx="4"/></clipPath></defs><rect x="40" y="30" width="520" height="420" rx="14" fill="#fff" stroke="#1C1A17" stroke-width="3.5"/><path d="M40 74V44a14 14 0 0 1 14-14h492a14 14 0 0 1 14 14v30z" fill="#F1E8D2" stroke="#1C1A17" stroke-width="3.5"/><circle cx="64" cy="52" r="6" fill="#EE4266"/><circle cx="84" cy="52" r="6" fill="#FFC72C"/><circle cx="104" cy="52" r="6" fill="#3BCEAC"/><rect x="128" y="41" width="300" height="22" rx="11" fill="#fff" stroke="#1C1A17" stroke-width="2"/><text x="142" y="57" class="url"><tspan class="u-bad">www.myshop-best-2009.biz/home_new</tspan><tspan class="u-good" x="142">yourshop.com</tspan></text><g clip-path="url(#win)"><g class="cursed"><g class="cp" data-k="wordart"><g transform="rotate(-3 300 260)"><text x="300" y="128" text-anchor="middle" class="wordart" fill="url(#rb)" stroke="#1C1A17" stroke-width="1.5">WELCOME 2 MY WEBSITE!!!</text></g></g><g class="cp" data-k="marquee"><g transform="rotate(0 300 260)"><rect x="62" y="150" width="476" height="30" fill="#FFC72C" stroke="#1C1A17" stroke-width="2"/><g clip-path="url(#mq)"><text class="mq-t" x="66" y="171">★ BEST PRICES ★ DM FOR PRICE ★ BEST PRICES ★ DM FOR PRICE ★ BEST PRICES ★ DM FOR PRICE ★ BEST PRICES ★ DM FOR PRICE ★</text></g></g></g><g class="cp" data-k="broken"><g transform="rotate(-2 300 260)"><rect x="66" y="196" width="200" height="132" fill="#E8E8E8" stroke="#9A9A9A" stroke-width="2" stroke-dasharray="6 5"/><g transform="translate(150 236)"><rect width="32" height="28" fill="#fff" stroke="#888" stroke-width="2"/><path d="M4 22l8-9 6 6 4-4 6 7" fill="none" stroke="#3BD16F" stroke-width="2.5"/><path d="M24 0l-6 14 6 14" fill="none" stroke="#E33" stroke-width="2.5"/></g><text x="166" y="296" text-anchor="middle" class="tiny">img_final_FINAL2.jpg</text></g></g><g class="cp" data-k="construct"><g transform="rotate(7 300 260)"><rect x="352" y="196" width="184" height="58" fill="url(#haz)" stroke="#1C1A17" stroke-width="3"/><rect x="364" y="210" width="160" height="30" fill="#FFC72C" stroke="#1C1A17" stroke-width="2"/><text x="444" y="231" text-anchor="middle" class="uc">UNDER CONSTRUCTION</text></g></g><g class="cp" data-k="lorem"><g transform="rotate(1 300 260)"><text x="290" y="286" class="lorem">Lorem ipsum dolor sit amet,</text><text x="290" y="306" class="lorem">consectetur adipiscing elit.</text><text x="290" y="326" class="lorem it">(write something about us here)</text></g></g><g class="cp" data-k="spinner"><g transform="rotate(0 300 260)"><g transform="translate(486 316)"><path d="M-26 -30L0 0M26 -30L0 0M-34 4L0 0M34 4L0 0" stroke="#BBB" stroke-width="1.2"/><path d="M-13 -15q13 5 26 0M-20 -22q20 8 40 0" fill="none" stroke="#BBB" stroke-width="1.2"/><g class="spin"><circle r="20" fill="none" stroke="#DDD" stroke-width="7"/><path d="M0 -20a20 20 0 0 1 20 20" fill="none" stroke="#5AB8F0" stroke-width="7" stroke-linecap="round"/></g></g><text x="486" y="358" text-anchor="middle" class="tiny">loading since 2021</text></g></g><g class="cp" data-k="counter"><g transform="rotate(-1 300 260)"><rect x="70" y="350" width="118" height="34" fill="#111" stroke="#1C1A17" stroke-width="2"/><text x="129" y="374" text-anchor="middle" class="digits">000017</text><text x="129" y="400" text-anchor="middle" class="tiny">visitors (mostly you)</text></g></g><g class="cp" data-k="clickhere"><g transform="rotate(-9 300 260)"><rect x="262" y="362" width="150" height="44" rx="6" fill="url(#bev)" stroke="#1C1A17" stroke-width="3"/><text x="337" y="391" text-anchor="middle" class="ch">CLICK HERE</text></g></g><g class="cp" data-k="newstar"><g transform="rotate(12 300 260)"><path d="M500 82l9 18 20-3-14 15 10 18-20-6-12 17-3-21-20-7 18-10z" fill="#EE4266" stroke="#1C1A17" stroke-width="2.5"/><text x="503" y="116" text-anchor="middle" class="new">NEW!</text></g></g></g><g class="fixed"><g class="fp"><rect x="42" y="74" width="516" height="54" fill="#fff"/><rect x="62" y="88" width="26" height="26" rx="7" fill="#006A4E"/><text x="98" y="107" class="fl">Your Shop</text><text x="332" y="107" class="fn">Shop</text><text x="378" y="107" class="fn">About</text><rect x="438" y="88" width="100" height="28" rx="14" fill="#FFC72C" stroke="#1C1A17" stroke-width="2"/><text x="488" y="107" text-anchor="middle" class="pb ink">WhatsApp</text><path d="M42 128h516" stroke="#E9DDBF" stroke-width="2"/></g><g class="fp"><rect x="62" y="142" width="476" height="106" rx="14" fill="#006A4E"/><text x="86" y="186" class="fh">Fair prices.</text><text x="86" y="218" class="fh sun">Written on the page.</text><circle cx="474" cy="196" r="34" fill="#FFC72C"/><path d="M462 178v34l9-9 6 13 6-3-6-12h12z" fill="#FFFBF2" stroke="#1C1A17" stroke-width="2" stroke-linejoin="round"/></g><g class="fp"><rect x="66" y="262" width="148" height="160" rx="12" fill="#fff" stroke="#1C1A17" stroke-width="2.5"/><rect x="76" y="272" width="128" height="78" rx="8" fill="#2F6FD6" opacity=".16"/><path d="M118 296l22-10 22 10-6 10h-6v34h-20v-34h-6z" fill="#2F6FD6" stroke="#1C1A17" stroke-width="2" stroke-linejoin="round"/><text x="78" y="372" class="pn">The blue one</text><text x="78" y="398" class="pp">$24</text><rect x="150" y="382" width="54" height="26" rx="13" fill="#006A4E"/><text x="177" y="400" text-anchor="middle" class="pb">Order</text></g><g class="fp"><rect x="226" y="262" width="148" height="160" rx="12" fill="#fff" stroke="#1C1A17" stroke-width="2.5"/><rect x="236" y="272" width="128" height="78" rx="8" fill="#EE4266" opacity=".16"/><path d="M278 296l22-10 22 10-6 10h-6v34h-20v-34h-6z" fill="#EE4266" stroke="#1C1A17" stroke-width="2" stroke-linejoin="round"/><text x="238" y="372" class="pn">The red one</text><text x="238" y="398" class="pp">$31</text><rect x="310" y="382" width="54" height="26" rx="13" fill="#006A4E"/><text x="337" y="400" text-anchor="middle" class="pb">Order</text></g><g class="fp"><rect x="386" y="262" width="148" height="160" rx="12" fill="#fff" stroke="#1C1A17" stroke-width="2.5"/><rect x="396" y="272" width="128" height="78" rx="8" fill="#006A4E" opacity=".16"/><path d="M438 296l22-10 22 10-6 10h-6v34h-20v-34h-6z" fill="#006A4E" stroke="#1C1A17" stroke-width="2" stroke-linejoin="round"/><text x="398" y="372" class="pn">The green one</text><text x="398" y="398" class="pp">$18</text><rect x="470" y="382" width="54" height="26" rx="13" fill="#006A4E"/><text x="497" y="400" text-anchor="middle" class="pb">Order</text></g></g></g></svg><div class="h-who"><svg class="h-owner" viewBox="0 0 160 200" aria-hidden="true"><path d="M28 202c0-46 22-70 54-70s54 24 54 70z" fill="#006A4E" stroke="#1C1A17" stroke-width="3.5"/><path d="M62 140h40v62H62z" fill="#FFFBF2" stroke="#1C1A17" stroke-width="3"/><path d="M70 160h24" stroke="#FFC72C" stroke-width="5" stroke-linecap="round"/><rect x="72" y="110" width="20" height="26" fill="#C98B5E" stroke="#1C1A17" stroke-width="3"/><circle cx="45" cy="86" r="8" fill="#C98B5E" stroke="#1C1A17" stroke-width="3"/><circle cx="119" cy="86" r="8" fill="#C98B5E" stroke="#1C1A17" stroke-width="3"/><circle cx="82" cy="82" r="37" fill="#C98B5E" stroke="#1C1A17" stroke-width="3.5"/><path d="M45 78c-2-30 22-44 42-41 20 2 34 18 32 40-9-13-23-17-38-15-15 1-27 7-36 16z" fill="#2B211C" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="96" rx="6" ry="3.5" fill="#EE4266" opacity=".35"/><ellipse cx="104" cy="96" rx="6" ry="3.5" fill="#EE4266" opacity=".35"/><g class="f f-what"><path d="M57 64l15-7M89 60l15 5" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="83" r="5.5" fill="#fff" stroke="#1C1A17" stroke-width="2.5"/><circle class="pupil" cx="66" cy="84" r="2.4" fill="#1C1A17"/><circle cx="96" cy="83" r="5.5" fill="#fff" stroke="#1C1A17" stroke-width="2.5"/><circle class="pupil" cx="96" cy="84" r="2.4" fill="#1C1A17"/><ellipse cx="82" cy="104" rx="5.5" ry="7.5" fill="#1C1A17"/></g><g class="f f-happy" opacity="0"><path d="M58 66q7-6 15-1M89 65q8-5 15 1" fill="none" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><path d="M60 86q6-7 12 0M90 86q6-7 12 0" fill="none" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><path d="M67 98q15 16 30 0z" fill="#7A2B2B" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/></g></svg><p class="say" aria-live="polite"><span class="s-bad">…what is this?</span><span class="s-good">Oh. Oh, that’s nice.</span></p></div><button class="fix" type="button" role="switch" aria-checked="false" id="fix"><span class="fix-track"><span class="fix-knob"></span></span><span class="fix-l"><span class="l-bad">Fix it</span><span class="l-good">Undo (but why)</span></span></button></div>
+      <div class="sign-wrap">
+        <div id="signBox" tabindex="0" role="button" aria-label="Flip the sign"><svg class="sign" viewBox="0 0 520 400" role="img" aria-labelledby="signT"><title id="signT">A shop sign hanging from a hook. It says OPEN, in red, with little lights around the edge.</title><ellipse class="sign-shadow" cx="260" cy="388" rx="150" ry="10" fill="#1B1B1B" opacity=".08"/><g class="swing"><path d="M260 24L120 124M260 24L400 124" stroke="#1B1B1B" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="260" cy="22" r="9" fill="#FFF6EC" stroke="#1B1B1B" stroke-width="4"/><g class="flip"><g class="face open"><rect x="70" y="120" width="380" height="190" rx="26" fill="#E8452C" stroke="#1B1B1B" stroke-width="6"/><rect x="84" y="134" width="352" height="162" rx="16" fill="none" stroke="#FFF6EC" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round" opacity=".7"/><g class="bulbs" fill="#FFD66B"><circle class="bulb" cx="88" cy="132" r="4.5"/><circle class="bulb" cx="88" cy="298" r="4.5"/><circle class="bulb" cx="118" cy="132" r="4.5"/><circle class="bulb" cx="118" cy="298" r="4.5"/><circle class="bulb" cx="148" cy="132" r="4.5"/><circle class="bulb" cx="148" cy="298" r="4.5"/><circle class="bulb" cx="178" cy="132" r="4.5"/><circle class="bulb" cx="178" cy="298" r="4.5"/><circle class="bulb" cx="208" cy="132" r="4.5"/><circle class="bulb" cx="208" cy="298" r="4.5"/><circle class="bulb" cx="238" cy="132" r="4.5"/><circle class="bulb" cx="238" cy="298" r="4.5"/><circle class="bulb" cx="268" cy="132" r="4.5"/><circle class="bulb" cx="268" cy="298" r="4.5"/><circle class="bulb" cx="298" cy="132" r="4.5"/><circle class="bulb" cx="298" cy="298" r="4.5"/><circle class="bulb" cx="328" cy="132" r="4.5"/><circle class="bulb" cx="328" cy="298" r="4.5"/><circle class="bulb" cx="358" cy="132" r="4.5"/><circle class="bulb" cx="358" cy="298" r="4.5"/><circle class="bulb" cx="388" cy="132" r="4.5"/><circle class="bulb" cx="388" cy="298" r="4.5"/><circle class="bulb" cx="418" cy="132" r="4.5"/><circle class="bulb" cx="418" cy="298" r="4.5"/><circle class="bulb" cx="82" cy="162" r="4.5"/><circle class="bulb" cx="438" cy="162" r="4.5"/><circle class="bulb" cx="82" cy="192" r="4.5"/><circle class="bulb" cx="438" cy="192" r="4.5"/><circle class="bulb" cx="82" cy="222" r="4.5"/><circle class="bulb" cx="438" cy="222" r="4.5"/><circle class="bulb" cx="82" cy="252" r="4.5"/><circle class="bulb" cx="438" cy="252" r="4.5"/><circle class="bulb" cx="82" cy="282" r="4.5"/><circle class="bulb" cx="438" cy="282" r="4.5"/></g><text x="260" y="242" text-anchor="middle" class="sign-word">OPEN</text><text x="260" y="280" text-anchor="middle" class="sign-sub">come in, we’re online</text></g><g class="face closed"><rect x="70" y="120" width="380" height="190" rx="26" fill="#F3E3CF" stroke="#1B1B1B" stroke-width="6"/><text x="260" y="238" text-anchor="middle" class="sign-word closed-w">CLOSED</text><text x="260" y="278" text-anchor="middle" class="sign-sub closed-s">back at 9. customers: gone at 9:01</text></g></g><g class="plate"><path d="M210 314v22M310 314v22" stroke="#1B1B1B" stroke-width="3"/><rect x="146" y="334" width="228" height="44" rx="10" fill="#FFF6EC" stroke="#1B1B1B" stroke-width="4"/><circle cx="168" cy="356" r="6" fill="#2BB673"/><text x="182" y="362" class="plate-t" id="plateT">Open now</text></g></g></svg></div>
+        <p class="sign-tip" aria-hidden="true">(go on, flip it)</p>
       </div>
     </div>
   </section>
 
-  <!-- ===== TICKER: overheard in client meetings (shuffled every visit) ===== -->
-  <div class="ticker" role="region" aria-label="Overheard in client meetings"><p class="tk-tag">Overheard</p><div class="tk-win"><ul class="tk-list"><li>“Can you make the logo bigger? And also smaller?”</li><li>“My nephew does websites. He’s twelve.”</li><li>“Just make it pop.”</li><li>“We don’t need a website, we have Facebook.”</li><li>“It was working yesterday.”</li><li>“Can we use Comic Sans? It feels friendly.”</li><li>“The developer went quiet in March.”</li><li>“Price? Inbox.”</li><li>“Can it be like Amazon, but by Friday?”</li><li>“Who has the password? Anyone? Hello?”</li></ul></div><button type="button" class="tk-pause" aria-pressed="false" aria-label="Pause the ticker">Pause</button></div>
+  <!-- ===== WHAT COMES FREE ===== -->
+  <div class="strip"><ul class="wrap">
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Free logo with every website</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Free Google and SEO set-up</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Free help after launch</li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Pay in parts</li>
+  </ul></div>
 
-  <!-- ===== EXPECTATION VS REALITY ===== -->
-  <section class="sec" id="evr" aria-labelledby="t-evr">
+  <!-- ===== WHAT WE MAKE ===== -->
+  <section class="sec" id="services" aria-labelledby="t-svc">
     <div class="wrap">
-      <div class="sec-h"><svg class="doodle " viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M30 4l7 17 18 2-14 12 4 18-15-10-15 10 4-18L5 23l18-2z" fill="none" stroke="#FFC72C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="t-evr" data-split>Expectation vs reality</h2>
-        <p>Every business owner has a folder of these. Here’s what each one is quietly costing you.</p></div>
-      <div class="evrs"><article class="evr" data-evr data-state="reality"><div class="evr-top"><h3>The logo</h3><div class="evr-tabs" role="group" aria-label="The logo: compare"><button type="button" data-show="expectation" aria-pressed="false">Expectation</button><button type="button" data-show="reality" aria-pressed="true">Reality</button></div></div><div class="evr-art"><svg class="ev-exp" viewBox="0 0 300 190" aria-hidden="true"><defs><linearGradient id="rb2" x1="0" x2="1"><stop offset="0" stop-color="#FF3B3B"/><stop offset=".33" stop-color="#FFB800"/><stop offset=".66" stop-color="#2F8CFF"/><stop offset="1" stop-color="#C13BFF"/></linearGradient></defs><rect width="300" height="190" fill="#F4EFE2"/><circle cx="96" cy="95" r="44" fill="#006A4E"/><text x="96" y="108" text-anchor="middle" class="ev-mono">BS</text><text x="156" y="90" class="ev-word">Best Shop</text><text x="157" y="114" class="ev-sub">Since this morning</text></svg><svg class="ev-rea" viewBox="0 0 300 190" aria-hidden="true"><rect width="300" height="190" fill="#FFF7B0"/><path d="M40 40l14 28 30-4-22 22 14 28-28-14-22 22 4-30-28-14 30-4z" fill="#FF3B3B" stroke="#1C1A17" stroke-width="2"/><text x="168" y="92" text-anchor="middle" class="wordart sm" fill="url(#rb2)" stroke="#1C1A17" stroke-width="1.2" transform="rotate(-6 168 92)">BeSt ShOp!!</text><text x="170" y="132" text-anchor="middle" class="comic">est. 2024 ★ ★ ★</text><circle cx="250" cy="40" r="18" fill="#fff" opacity=".8"/><circle cx="250" cy="40" r="7" fill="#fff"/><path d="M226 40h48M250 16v48" stroke="#fff" stroke-width="2" opacity=".9"/></svg><span class="evr-stamp" aria-hidden="true">Reality</span><span class="evr-line" aria-hidden="true"></span></div><p class="evr-cost">People judge a business in about 50 milliseconds. That logo used all 50.</p></article><article class="evr" data-evr data-state="reality"><div class="evr-top"><h3>The website</h3><div class="evr-tabs" role="group" aria-label="The website: compare"><button type="button" data-show="expectation" aria-pressed="false">Expectation</button><button type="button" data-show="reality" aria-pressed="true">Reality</button></div></div><div class="evr-art"><svg class="ev-exp" viewBox="0 0 300 190" aria-hidden="true"><rect width="300" height="190" fill="#F4EFE2"/><rect x="40" y="30" width="220" height="130" rx="10" fill="#fff" stroke="#1C1A17" stroke-width="2.5"/><rect x="56" y="48" width="120" height="14" rx="7" fill="#006A4E"/><rect x="56" y="72" width="188" height="44" rx="8" fill="#FFC72C" opacity=".5"/><rect x="56" y="124" width="56" height="22" rx="6" fill="#E9DDBF"/><rect x="122" y="124" width="56" height="22" rx="6" fill="#E9DDBF"/><rect x="188" y="124" width="56" height="22" rx="6" fill="#E9DDBF"/><circle cx="244" cy="40" r="16" fill="#006A4E"/><path d="M236 40l6 6 10-11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><svg class="ev-rea" viewBox="0 0 300 190" aria-hidden="true"><rect width="300" height="190" fill="#EDEDED"/><path d="M0 0l70 60M0 60L70 0M35 0v60M0 30h70" stroke="#BBB" stroke-width="1"/><path d="M14 12q21 14 42 0M8 24q27 18 54 0" fill="none" stroke="#BBB"/><g transform="translate(150 86)"><circle r="28" fill="none" stroke="#D5D5D5" stroke-width="8"/><path class="spin" d="M0 -28a28 28 0 0 1 28 28" fill="none" stroke="#5AB8F0" stroke-width="8" stroke-linecap="round"/></g><text x="150" y="150" text-anchor="middle" class="comic">Loading… since 2021</text><text x="150" y="172" text-anchor="middle" class="tiny">(please do not refresh, it makes it worse)</text></svg><span class="evr-stamp" aria-hidden="true">Reality</span><span class="evr-line" aria-hidden="true"></span></div><p class="evr-cost">Nobody waits for a spinner. They’re already on the next shop’s site.</p></article><article class="evr" data-evr data-state="reality"><div class="evr-top"><h3>The ad</h3><div class="evr-tabs" role="group" aria-label="The ad: compare"><button type="button" data-show="expectation" aria-pressed="false">Expectation</button><button type="button" data-show="reality" aria-pressed="true">Reality</button></div></div><div class="evr-art"><svg class="ev-exp" viewBox="0 0 300 190" aria-hidden="true"><rect width="300" height="190" fill="#F4EFE2"/><rect x="102" y="14" width="96" height="164" rx="14" fill="#fff" stroke="#1C1A17" stroke-width="2.5"/><rect x="112" y="34" width="76" height="70" rx="6" fill="#FFC72C"/><path d="M134 84l16-24 16 24z" fill="#006A4E"/><text x="114" y="122" class="ev-sub">12.4k likes</text><path class="heart" d="M60 60c-4-6-14-3-10 5l10 9 10-9c4-8-6-11-10-5z" fill="#EE4266"/><path class="heart" d="M240 50c-4-6-14-3-10 5l10 9 10-9c4-8-6-11-10-5z" fill="#EE4266"/><path class="heart" d="M226 120c-4-6-14-3-10 5l10 9 10-9c4-8-6-11-10-5z" fill="#EE4266"/><path class="heart" d="M70 136c-4-6-14-3-10 5l10 9 10-9c4-8-6-11-10-5z" fill="#EE4266"/><path class="heart" d="M250 160c-4-6-14-3-10 5l10 9 10-9c4-8-6-11-10-5z" fill="#EE4266"/><text x="150" y="160" text-anchor="middle" class="ev-sub">“Viral by Friday”</text></svg><svg class="ev-rea" viewBox="0 0 300 190" aria-hidden="true"><rect width="300" height="190" fill="#F2F2F2"/><rect x="102" y="14" width="96" height="164" rx="14" fill="#fff" stroke="#1C1A17" stroke-width="2.5"/><rect x="112" y="34" width="76" height="70" rx="6" fill="#DADADA"/><text x="150" y="74" text-anchor="middle" class="tiny">blurry photo</text><path d="M118 120c-3-4-10-2-7 3l7 6 7-6c3-5-4-7-7-3z" fill="#AAA"/><text x="132" y="126" class="ev-sub">3 likes</text><text x="112" y="144" class="tiny">Mum. Your cousin.</text><text x="112" y="158" class="tiny">You, by accident.</text></svg><span class="evr-stamp" aria-hidden="true">Reality</span><span class="evr-line" aria-hidden="true"></span></div><p class="evr-cost">You paid for those three likes. One of them was you.</p></article></div>
+      <div class="sec-h"><h2 id="t-svc" data-rise>What we make</h2><p>Four things, done properly. Pick one, or let us do all four while you run the business.</p></div>
+      <ul class="svcs"><li class="svc"><svg class="svc-ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="40" rx="7" fill="#FFF6EC" stroke="#1B1B1B" stroke-width="3.5"/><path d="M6 20h52" stroke="#1B1B1B" stroke-width="3.5"/><circle cx="13" cy="15" r="2" fill="#E8452C"/><circle cx="20" cy="15" r="2" fill="#1B1B1B"/><rect x="14" y="27" width="22" height="6" rx="3" fill="#E8452C"/><rect x="14" y="37" width="32" height="4" rx="2" fill="#1B1B1B" opacity=".3"/></svg><h3>Websites</h3><p>A proper home for your business. Prices, photos, a WhatsApp button, and it looks right on every phone.</p></li><li class="svc"><svg class="svc-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24h44l-4 28H14z" fill="#FFF6EC" stroke="#1B1B1B" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 24c0-14 20-14 20 0" fill="none" stroke="#1B1B1B" stroke-width="3.5"/><circle cx="32" cy="38" r="7" fill="#E8452C"/><path d="M29 38l2.5 2.5 4-5" fill="none" stroke="#FFF6EC" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Online shops</h3><p>Customers order and pay while you sleep. You wake up to orders, not forty “price?” messages.</p></li><li class="svc"><svg class="svc-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="15" fill="#FFF6EC" stroke="#1B1B1B" stroke-width="3.5"/><path d="M38 38l14 14" stroke="#1B1B1B" stroke-width="5" stroke-linecap="round"/><path d="M27 19c-5 0-8 3-8 8 0 6 8 12 8 12s8-6 8-12c0-5-3-8-8-8z" fill="#E8452C"/><circle cx="27" cy="26" r="2.6" fill="#FFF6EC"/></svg><h3>Google and SEO</h3><p>So people searching “near me” find you, not the shop across the road. Set-up is free with every website.</p></li><li class="svc"><svg class="svc-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 26l26-12v36L12 38z" fill="#E8452C" stroke="#1B1B1B" stroke-width="3.5" stroke-linejoin="round"/><rect x="6" y="24" width="8" height="16" rx="2" fill="#FFF6EC" stroke="#1B1B1B" stroke-width="3.5"/><path d="M18 40l4 12h6l-3-10" fill="#FFF6EC" stroke="#1B1B1B" stroke-width="3" stroke-linejoin="round"/><path d="M46 24l8-4M47 32h9M46 40l8 4" stroke="#1B1B1B" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Ads</h3><p>Small budgets, spent carefully. We’d rather sell ten cakes than get ten thousand likes.</p></li></ul>
     </div>
   </section>
 
-  <!-- ===== NOBODY: / YOUR CUSTOMERS AT 2AM: (scroll plays the story) ===== -->
-  <section class="chat" id="chat" aria-labelledby="t-chat">
-    <div class="chat-track" data-scene-track id="chatTrack"><div class="chat-stage"><div class="wrap chat-grid"><div class="chat-copy"><h2 id="t-chat"><span class="nobody">Nobody:</span> Your customers at 2am:</h2><ol class="ch-caps"><li data-scene-caption aria-current="true" data-i="0"><b>2:03 am.</b> Someone finds your page. They want the blue one.</li><li data-scene-caption data-i="1"><b>2:04 am.</b> You’re asleep. They ask for the price four times.</li><li data-scene-caption data-i="2"><b>7:30 am.</b> You reply. They bought it next door at 2:05.</li><li data-scene-caption data-i="3"><b>Same night, new website.</b> They see the price, tap Order and pay. You find out at breakfast.</li></ol><div class="ch-bar" aria-hidden="true"><span></span></div></div><div class="chat-phone"><div class="phone" data-scene-token><div class="ph-top"><span id="chClock">2:03</span><span class="ph-isl"></span><span>●●●</span></div><div class="ph-screen"><div class="ph-chat"><p class="ph-name"><span class="av"></span>Customer · Messenger</p><ul class="msgs"><li class="msg in" data-b="1">hi</li><li class="msg in" data-b="1">price?</li><li class="msg in" data-b="1">price??</li><li class="msg in" data-b="1">hello is the blue one available</li><li class="msg in" data-b="1">PRICE</li><li class="msg in" data-b="2">nvm found it somewhere else</li><li class="msg out" data-b="2">Hi! It’s $24 😊</li><li class="msg seen" data-b="2">Seen 7:31 am</li></ul></div><div class="ph-shop" aria-hidden="true"><p class="ph-url">yourshop.com</p><div class="ph-prod"><span class="ph-img"></span><b>The blue one</b><span class="ph-price">$24</span><span class="ph-order">Order now</span></div><p class="ph-toast"><b>New order</b> The blue one · Paid</p></div></div></div><div class="bed"><svg class="sleeper" viewBox="20 30 124 110" aria-hidden="true"><path d="M28 202c0-46 22-70 54-70s54 24 54 70z" fill="#006A4E" stroke="#1C1A17" stroke-width="3.5"/><path d="M62 140h40v62H62z" fill="#FFFBF2" stroke="#1C1A17" stroke-width="3"/><path d="M70 160h24" stroke="#FFC72C" stroke-width="5" stroke-linecap="round"/><rect x="72" y="110" width="20" height="26" fill="#C98B5E" stroke="#1C1A17" stroke-width="3"/><circle cx="45" cy="86" r="8" fill="#C98B5E" stroke="#1C1A17" stroke-width="3"/><circle cx="119" cy="86" r="8" fill="#C98B5E" stroke="#1C1A17" stroke-width="3"/><circle cx="82" cy="82" r="37" fill="#C98B5E" stroke="#1C1A17" stroke-width="3.5"/><path d="M45 78c-2-30 22-44 42-41 20 2 34 18 32 40-9-13-23-17-38-15-15 1-27 7-36 16z" fill="#2B211C" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="96" rx="6" ry="3.5" fill="#EE4266" opacity=".35"/><ellipse cx="104" cy="96" rx="6" ry="3.5" fill="#EE4266" opacity=".35"/><g class="f f-sleep"><path d="M60 84q6 6 12 0M90 84q6 6 12 0" fill="none" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><circle cx="82" cy="104" r="3.5" fill="#1C1A17"/></g><g class="f f-what" opacity="0"><path d="M57 64l15-7M89 60l15 5" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="83" r="5.5" fill="#fff" stroke="#1C1A17" stroke-width="2.5"/><circle class="pupil" cx="66" cy="84" r="2.4" fill="#1C1A17"/><circle cx="96" cy="83" r="5.5" fill="#fff" stroke="#1C1A17" stroke-width="2.5"/><circle class="pupil" cx="96" cy="84" r="2.4" fill="#1C1A17"/><ellipse cx="82" cy="104" rx="5.5" ry="7.5" fill="#1C1A17"/></g><g class="f f-happy" opacity="0"><path d="M58 66q7-6 15-1M89 65q8-5 15 1" fill="none" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><path d="M60 86q6-7 12 0M90 86q6-7 12 0" fill="none" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><path d="M67 98q15 16 30 0z" fill="#7A2B2B" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/></g></svg><span class="zz" aria-hidden="true">z<i>z</i><i>z</i></span><span class="ding" aria-hidden="true">Ding</span></div></div></div></div></div><div class="wrap chat-cta"><a class="btn btn-y" href="#quote" data-plan="main" data-alt="Open all night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Build my shop</span></a><p>Your shop, open while you sleep.</p></div>
-  </section>
-
-  <!-- ===== WORD BAND (moves faster when you scroll faster) ===== -->
-  <div class="band" aria-label="What we make: Websites, Online shops, Google set-up, Ads, Logos, Fewer headaches, Zero spinning globes" role="img"><div class="band-row r1"><div class="band-in"><span>Websites</span><i aria-hidden="true">✳</i><span>Online shops</span><i aria-hidden="true">✳</i><span>Google set-up</span><i aria-hidden="true">✳</i><span>Ads</span><i aria-hidden="true">✳</i><span>Logos</span><i aria-hidden="true">✳</i><span>Fewer headaches</span><i aria-hidden="true">✳</i><span>Zero spinning globes</span><i aria-hidden="true">✳</i><span>Websites</span><i aria-hidden="true">✳</i><span>Online shops</span><i aria-hidden="true">✳</i><span>Google set-up</span><i aria-hidden="true">✳</i><span>Ads</span><i aria-hidden="true">✳</i><span>Logos</span><i aria-hidden="true">✳</i><span>Fewer headaches</span><i aria-hidden="true">✳</i><span>Zero spinning globes</span><i aria-hidden="true">✳</i></div></div><div class="band-row r2"><div class="band-in"><span>Websites</span><i aria-hidden="true">✳</i><span>Online shops</span><i aria-hidden="true">✳</i><span>Google set-up</span><i aria-hidden="true">✳</i><span>Ads</span><i aria-hidden="true">✳</i><span>Logos</span><i aria-hidden="true">✳</i><span>Fewer headaches</span><i aria-hidden="true">✳</i><span>Zero spinning globes</span><i aria-hidden="true">✳</i><span>Websites</span><i aria-hidden="true">✳</i><span>Online shops</span><i aria-hidden="true">✳</i><span>Google set-up</span><i aria-hidden="true">✳</i><span>Ads</span><i aria-hidden="true">✳</i><span>Logos</span><i aria-hidden="true">✳</i><span>Fewer headaches</span><i aria-hidden="true">✳</i><span>Zero spinning globes</span><i aria-hidden="true">✳</i></div></div></div>
-
-  <!-- ===== THINGS YOU'VE HEARD (a deck of excuses) ===== -->
-  <section class="sec excuses" id="excuses" aria-labelledby="t-ex">
+  <!-- ===== AFTER HOURS ===== -->
+  <section class="sec after" id="after" aria-labelledby="t-after">
     <div class="wrap">
-      <div class="sec-h"><svg class="doodle " viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M34 2L12 34h16l-6 24 24-34H30z" fill="none" stroke="#FFC72C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="t-ex" data-split>Things you’ve actually heard from web people</h2>
-        <p>Seven classics. Collect them all. Or skip the collection and hire people who don’t say them.</p></div>
-      <div class="deck-wrap"><ul class="deck" id="deck" aria-live="polite"><li class="xc" data-i="0"><p class="xc-q">“It works on my machine.”</p><p class="xc-a"><b>What we say instead:</b> We test it on your phone. And your mum’s phone.</p></li><li class="xc" data-i="1"><p class="xc-q">“That’s a phase two thing.”</p><p class="xc-a"><b>What we say instead:</b> If it’s in the quote, it’s in the build.</p></li><li class="xc" data-i="2"><p class="xc-q">“The client changed the scope.”</p><p class="xc-a"><b>What we say instead:</b> The price is agreed before we start. Then it stays put.</p></li><li class="xc" data-i="3"><p class="xc-q">“Just a small extra charge.”</p><p class="xc-a"><b>What we say instead:</b> Fixed quote. No small extras. No medium ones either.</p></li><li class="xc" data-i="4"><p class="xc-q">“Who set up your Google? No idea.”</p><p class="xc-a"><b>What we say instead:</b> Google and SEO set-up comes free with every website.</p></li><li class="xc" data-i="5"><p class="xc-q">“The developer moved abroad.”</p><p class="xc-a"><b>What we say instead:</b> Free help after launch. We’re still here, replying.</p></li><li class="xc" data-i="6"><p class="xc-q">“I’ll send it tomorrow.”</p><p class="xc-a"><b>What we say instead:</b> You see the design before we build a thing.</p></li></ul><div class="deck-ctl"><button type="button" class="btn btn-ghost" id="xPrev" aria-label="Previous excuse">Back</button><p class="deck-n" id="deckN">1 of 7</p><button type="button" class="btn btn-y" id="xNext">Next excuse <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><p class="deck-hint">Drag the card, or press Next.</p></div>
+      <div class="sec-h"><h2 id="t-after" data-rise>Your shop closes. Your website doesn’t.</h2><p>Here’s what happens after you lock up.</p></div>
+      <ol class="chs"><li class="ch"><p class="ch-t">6 pm</p><h3>Your door closes.</h3><p>Your website stays open. People browse, read your prices and order.</p></li><li class="ch"><p class="ch-t">11 pm</p><h3>Someone searches “near me”.</h3><p>You show up on Google and Maps, with photos and opening hours.</p></li><li class="ch"><p class="ch-t">2 am</p><h3>They’re ready to buy.</h3><p>They order and pay. You see it with your morning tea.</p></li></ol>
+      <div class="after-cta"><a class="btn btn-ink big" href="#quote" data-alt="Stay open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Open my business online</span></a><p>Sleep in. Your website has the late shift.</p></div>
     </div>
   </section>
 
-  <!-- ===== MEET THE GANG (eyes follow the cursor; tap a character) ===== -->
-  <section class="sec gang-sec" id="gang" aria-labelledby="t-gang">
-    <div class="wrap">
-      <div class="sec-h"><svg class="doodle " viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 54C8 38 4 20 16 12c8-5 14 0 16 6 2-6 8-11 16-6 12 8 8 26-16 42z" fill="none" stroke="#EE4266" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="t-gang" data-split>Meet the gang</h2>
-        <p>A small remote team in Dhaka. Slightly weird. Very good at websites. Tap anyone to hear their catchphrase.</p></div>
-      <ul class="gang"><li class="mate" tabindex="0"><div class="mate-art"><svg class="blob" viewBox="0 0 170 170" role="img" aria-label="A pink blob holding a giant pencil"><g class="bob"><ellipse cx="62" cy="152" rx="15" ry="7" fill="#1C1A17"/><ellipse cx="100" cy="152" rx="15" ry="7" fill="#1C1A17"/><path d="M28 148C10 118 18 44 80 40c62 4 70 78 52 108z" fill="#FF9EC4" stroke="#1C1A17" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 90q-4 30 10 50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><g class="eye"><circle cx="63.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="63.0" cy="80" r="5.9" fill="#1C1A17"/></g><g class="eye"><circle cx="97.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="97.0" cy="80" r="5.9" fill="#1C1A17"/></g><path d="M64 104q16 16 32 0z" fill="#7A2B2B" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/><g transform="rotate(28 136 96)"><rect x="128" y="56" width="16" height="74" rx="3" fill="#FFC72C" stroke="#1C1A17" stroke-width="3"/><path d="M128 130l8 16 8-16z" fill="#F4D7B0" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/><rect x="128" y="50" width="16" height="12" rx="3" fill="#EE4266" stroke="#1C1A17" stroke-width="3"/></g></g></svg><p class="mate-say" aria-hidden="true">Is it centred? It’s not centred.</p></div><p class="mate-role">Design</p><h3>The Pixel Pushers</h3><p class="mate-bio">Spend an hour moving one icon two pixels left. Then right. Then lunch.</p></li><li class="mate" tabindex="0"><div class="mate-art"><svg class="blob" viewBox="0 0 170 170" role="img" aria-label="A green blob typing on a laptop"><g class="bob"><ellipse cx="62" cy="152" rx="15" ry="7" fill="#1C1A17"/><ellipse cx="100" cy="152" rx="15" ry="7" fill="#1C1A17"/><path d="M26 150C22 112 24 52 40 46c26-8 54-8 80 0 16 6 18 66 14 104z" fill="#7FD6B5" stroke="#1C1A17" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 90q-4 30 10 50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><g class="eye"><circle cx="63.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="63.0" cy="80" r="5.9" fill="#1C1A17"/></g><g class="eye"><circle cx="97.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="97.0" cy="80" r="5.9" fill="#1C1A17"/></g><path d="M66 104q14 8 28-4" fill="none" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><path d="M44 118h72l10 30H34z" fill="#C9C2B4" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/><path d="M50 96h60v22H50z" fill="#3A3F4B" stroke="#1C1A17" stroke-width="3"/><path d="M58 104h12M58 110h24" stroke="#3BD16F" stroke-width="3" stroke-linecap="round"/></g></svg><p class="mate-say" aria-hidden="true">It works on my machine. And on yours.</p></div><p class="mate-role">Development</p><h3>The Code Goblins</h3><p class="mate-bio">Speak mostly in error messages. Make your site fast anyway.</p></li><li class="mate" tabindex="0"><div class="mate-art"><svg class="blob" viewBox="0 0 170 170" role="img" aria-label="A tall yellow blob with a magnifying glass"><g class="bob"><ellipse cx="62" cy="152" rx="15" ry="7" fill="#1C1A17"/><ellipse cx="100" cy="152" rx="15" ry="7" fill="#1C1A17"/><path d="M40 150C30 110 34 22 80 20c46 2 50 90 40 130z" fill="#FFD15C" stroke="#1C1A17" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 90q-4 30 10 50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><g class="eye"><circle cx="63.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="63.0" cy="80" r="5.9" fill="#1C1A17"/></g><g class="eye"><circle cx="97.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="97.0" cy="80" r="5.9" fill="#1C1A17"/></g><ellipse cx="80" cy="106" rx="6" ry="7" fill="#1C1A17"/><path d="M136 120l14 22" stroke="#1C1A17" stroke-width="9" stroke-linecap="round"/><circle cx="128" cy="106" r="17" fill="#CDEBFF" fill-opacity=".7" stroke="#1C1A17" stroke-width="4"/></g></svg><p class="mate-say" aria-hidden="true">Shh. Google is thinking.</p></div><p class="mate-role">Search and SEO</p><h3>The Google Whisperer</h3><p class="mate-bio">Talks to search engines in a low, soothing voice. They listen. Mostly.</p></li><li class="mate" tabindex="0"><div class="mate-art"><svg class="blob" viewBox="0 0 170 170" role="img" aria-label="An orange blob shouting into a megaphone"><g class="bob"><ellipse cx="62" cy="152" rx="15" ry="7" fill="#1C1A17"/><ellipse cx="100" cy="152" rx="15" ry="7" fill="#1C1A17"/><path d="M28 148C10 118 18 44 80 40c62 4 70 78 52 108z" fill="#FF8A65" stroke="#1C1A17" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 90q-4 30 10 50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><g class="eye"><circle cx="63.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="63.0" cy="80" r="5.9" fill="#1C1A17"/></g><g class="eye"><circle cx="97.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="97.0" cy="80" r="5.9" fill="#1C1A17"/></g><path d="M64 106q6-5 11 0t11 0 11 0" fill="none" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><path d="M118 104l30-16v40l-30-16z" fill="#EE4266" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/><rect x="110" y="100" width="12" height="16" rx="3" fill="#FFC72C" stroke="#1C1A17" stroke-width="3"/><path d="M154 96l8-5M156 108h9M154 120l8 5" stroke="#1C1A17" stroke-width="3" stroke-linecap="round"/></g></svg><p class="mate-say" aria-hidden="true">SPEND LESS. SELL MORE. Sorry, too loud?</p></div><p class="mate-role">Ads</p><h3>The Ad Gremlin</h3><p class="mate-bio">Turns small ad budgets into actual customers. Counts every penny twice.</p></li><li class="mate" tabindex="0"><div class="mate-art"><svg class="blob" viewBox="0 0 170 170" role="img" aria-label="A blue blob holding a phone"><g class="bob"><ellipse cx="62" cy="152" rx="15" ry="7" fill="#1C1A17"/><ellipse cx="100" cy="152" rx="15" ry="7" fill="#1C1A17"/><path d="M26 150C22 112 24 52 40 46c26-8 54-8 80 0 16 6 18 66 14 104z" fill="#8FB6E8" stroke="#1C1A17" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 90q-4 30 10 50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><g class="eye"><circle cx="63.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="63.0" cy="80" r="5.9" fill="#1C1A17"/></g><g class="eye"><circle cx="97.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="97.0" cy="80" r="5.9" fill="#1C1A17"/></g><path d="M64 104q16 16 32 0z" fill="#7A2B2B" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/><rect x="120" y="86" width="28" height="48" rx="6" fill="#1C1A17"/><rect x="124" y="92" width="20" height="34" rx="3" fill="#fff"/><rect x="126" y="98" width="14" height="7" rx="3.5" fill="#3BD16F"/><rect x="128" y="109" width="12" height="7" rx="3.5" fill="#E9E6DD"/></g></svg><p class="mate-say" aria-hidden="true">Typing… (for real this time)</p></div><p class="mate-role">Support</p><h3>The Reply Squad</h3><p class="mate-bio">Answers your WhatsApp while your cousin is still “looking into it”.</p></li><li class="mate" tabindex="0"><div class="mate-art"><svg class="blob" viewBox="0 0 170 170" role="img" aria-label="Biscuit, the office pigeon"><g class="bob"><path d="M66 150l-4 8M98 150l4 8" stroke="#E07A2E" stroke-width="5" stroke-linecap="round"/><path d="M30 118c0-36 26-58 54-58 14-24 46-22 52 2 2 10-2 18-8 24 10 14 10 50-14 64-26 14-84 8-84-32z" fill="#9AA3B5" stroke="#1C1A17" stroke-width="3.5" stroke-linejoin="round"/><path d="M100 92q14-6 26 2" fill="none" stroke="#5BC0A0" stroke-width="6" stroke-linecap="round"/><path d="M46 118q20 18 50 6" fill="none" stroke="#1C1A17" stroke-width="3" stroke-linecap="round"/><path d="M134 64l18 6-18 5z" fill="#E0A030" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round"/><g class="eye"><circle cx="118" cy="62" r="11" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="118" cy="63" r="4.6" fill="#1C1A17"/></g><path d="M86 36q4-12 12-8M96 34q6-10 12-4" fill="none" stroke="#1C1A17" stroke-width="3" stroke-linecap="round"/></g></svg><p class="mate-say" aria-hidden="true">Coo. (That means yes.)</p></div><p class="mate-role">Head of morale</p><h3>Biscuit</h3><p class="mate-bio">Office pigeon. Unpaid. Very loud. Attends every meeting uninvited.</p></li></ul><div class="stats"><p class="stats-h">Numbers we’re allowed to share</p><ul><li><b data-count="0">0</b><span>spinning globes on our websites</span></li><li><b data-count="1">1</b><span>office pigeon (see above)</span></li><li><b data-count="∞">∞</b><span>cups of tea, roughly</span></li><li><b data-count="A few">A few</b><span>projects a month, so each gets proper care</span></li></ul></div>
-    </div>
-  </section>
-
-  <!-- ===== YOUR OPTIONS, RANKED HONESTLY ===== -->
-  <section class="sec cmp-sec" id="compare" aria-labelledby="t-cmp">
-    <div class="wrap">
-      <div class="sec-h"><svg class="doodle " viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M6 50C20 20 44 14 58 26M48 18l11 8-12 6" fill="none" stroke="#EE4266" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="t-cmp" data-split>Your options, ranked honestly</h2>
-        <p>We asked three web people the same five questions. One of them is us. Guess which.</p></div>
-      <div class="cmp" role="table" aria-label="Your cousin, a random agency and Click and Grow compared"><div class="cmp-row cmp-head" role="row"><span role="columnheader"><span class="sr">Compare</span></span><span role="columnheader" class=""><svg class="cmp-blob" viewBox="0 0 170 170" role="img" aria-label="The cousin: a blob in a backwards cap"><g class="bob"><ellipse cx="62" cy="152" rx="15" ry="7" fill="#1C1A17"/><ellipse cx="100" cy="152" rx="15" ry="7" fill="#1C1A17"/><path d="M28 148C10 118 18 44 80 40c62 4 70 78 52 108z" fill="#9AD0F5" stroke="#1C1A17" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 90q-4 30 10 50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><g class="eye"><circle cx="63.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="63.0" cy="80" r="5.9" fill="#1C1A17"/></g><g class="eye"><circle cx="97.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="97.0" cy="80" r="5.9" fill="#1C1A17"/></g><path d="M66 104q14 8 28-4" fill="none" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><path d="M50 50c4-22 56-26 62-2z" fill="#2F6FD6" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/><path d="M50 50c-14 0-24 4-24 8 10 2 22 0 30-4z" fill="#2F6FD6" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/></g></svg><b>Your cousin</b></span><span role="columnheader" class=""><svg class="cmp-blob" viewBox="0 0 170 170" role="img" aria-label="The agency: a beige blob in a tie"><g class="bob"><ellipse cx="62" cy="152" rx="15" ry="7" fill="#1C1A17"/><ellipse cx="100" cy="152" rx="15" ry="7" fill="#1C1A17"/><path d="M26 150C22 112 24 52 40 46c26-8 54-8 80 0 16 6 18 66 14 104z" fill="#D9D2C3" stroke="#1C1A17" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 90q-4 30 10 50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><g class="eye"><circle cx="63.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="63.0" cy="80" r="5.9" fill="#1C1A17"/></g><g class="eye"><circle cx="97.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="97.0" cy="80" r="5.9" fill="#1C1A17"/></g><path d="M68 106h24" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><path d="M80 104l-7 7 7 30 7-30z" fill="#EE4266" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/><path d="M74 100h12l-6 6z" fill="#EE4266" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/><path d="M58 66h44" stroke="#1C1A17" stroke-width="3"/></g></svg><b>A random agency</b></span><span role="columnheader" class="us"><svg class="cmp-blob" viewBox="0 0 170 170" role="img" aria-label="Us: a green blob with a cursor antenna"><g class="bob"><ellipse cx="62" cy="152" rx="15" ry="7" fill="#1C1A17"/><ellipse cx="100" cy="152" rx="15" ry="7" fill="#1C1A17"/><path d="M28 148C10 118 18 44 80 40c62 4 70 78 52 108z" fill="#006A4E" stroke="#1C1A17" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 90q-4 30 10 50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><g class="eye"><circle cx="63.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="63.0" cy="80" r="5.9" fill="#1C1A17"/></g><g class="eye"><circle cx="97.0" cy="78" r="14" fill="#fff" stroke="#1C1A17" stroke-width="3"/><circle class="pupil" cx="97.0" cy="80" r="5.9" fill="#1C1A17"/></g><path d="M64 104q16 16 32 0z" fill="#7A2B2B" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/><path d="M80 40V18" stroke="#1C1A17" stroke-width="3"/><path d="M74 2v20l5-5 4 8 4-2-4-8h7z" fill="#FFC72C" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round"/></g></svg><b>Click & Grow</b></span></div><div class="cmp-row" role="row"><span role="rowheader">Price</span><span role="cell" data-l="Your cousin" class="bad">Free. Then you buy him dinner for three years.</span><span role="cell" data-l="A random agency" class="meh">A lot. Plus “small extras”.</span><span role="cell" data-l="Click &amp; Grow" class="us"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Fixed, and agreed before we start.</span></div><div class="cmp-row" role="row"><span role="rowheader">Speed</span><span role="cell" data-l="Your cousin" class="bad">Somewhere between “this weekend” and never.</span><span role="cell" data-l="A random agency" class="meh">Six meetings before the first draft.</span><span role="cell" data-l="Click &amp; Grow" class="us"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>A page in about a week. A shop in about two.</span></div><div class="cmp-row" role="row"><span role="rowheader">Looks</span><span role="cell" data-l="Your cousin" class="bad">Like a wedding card designed in a spreadsheet.</span><span role="cell" data-l="A random agency" class="meh">Fine. Same as their other 400 clients.</span><span role="cell" data-l="Click &amp; Grow" class="us"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Like your business. Not a template.</span></div><div class="cmp-row" role="row"><span role="rowheader">After launch</span><span role="cell" data-l="Your cousin" class="bad">Moved abroad. New number.</span><span role="cell" data-l="A random agency" class="meh">“Please raise a ticket.”</span><span role="cell" data-l="Click &amp; Grow" class="us"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Free help after launch.</span></div><div class="cmp-row" role="row"><span role="rowheader">Paying</span><span role="cell" data-l="Your cousin" class="bad">In samosas, forever.</span><span role="cell" data-l="A random agency" class="meh">All up front, please.</span><span role="cell" data-l="Click &amp; Grow" class="us"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Pay in parts if you like.</span></div></div>
-      <div class="cmp-cta"><a class="btn btn-y big" href="#quote" data-alt="Obviously this one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get my fixed quote</span></a><a class="link" href="#quote" data-roast>Or get a free roast first</a></div>
-    </div>
-  </section>
-
-  <!-- ===== PLANS ===== -->
+  <!-- ===== PRICES ===== -->
   <section class="sec" id="plans" aria-labelledby="t-plans">
     <div class="wrap">
-      <div class="plans-head"><div class="sec-h"><svg class="doodle " viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M4 30q8-20 16 0t16 0 16 0 16 0" fill="none" stroke="#006A4E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="t-plans" data-split>Pick a plan. The price stays put.</h2>
-        <p>Prices start here. Your fixed quote comes after a short chat, and once you say yes, it doesn’t move.</p></div></div>
-      <div class="cur" role="group" aria-label="Show prices in"><button type="button" data-cur="USD" aria-pressed="true">USD</button><button type="button" data-cur="GBP" aria-pressed="false">GBP</button><button type="button" data-cur="AED" aria-pressed="false">AED</button><button type="button" data-cur="BDT" aria-pressed="false">BDT</button></div><div class="plans"><article class="plan" data-plan-card="starter"><h3>Just a Page</h3><p class="pick">Pick this if your website is currently a Facebook page and hope.</p><p class="price"><span class="from">from</span> <b data-price="starter" data-placeholder>$179</b></p><ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One page with your prices and photos</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>WhatsApp button on every screen</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Looks right on every phone</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Live in about 7 days</span></li></ul><a class="btn btn-ink" href="#quote" data-plan="starter" data-alt="Yes, this one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get this quote</span></a></article><article class="plan best" data-plan-card="main"><p class="best-tag">Best value</p><h3>The Shop</h3><p class="pick">Pick this if you’re done typing “price is in the description”.</p><p class="price"><span class="from">from</span> <b data-price="main" data-placeholder>$349</b></p><ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Up to 6 pages or 30 products</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Online orders and payments</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Google set-up included</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Live in about 14 days</span></li></ul><a class="btn btn-y" href="#quote" data-plan="main" data-alt="Yes, this one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get this quote</span></a></article><article class="plan" data-plan-card="feast"><h3>The Whole Thing</h3><p class="pick">Pick this if you want us to do everything and you just say yes.</p><p class="price"><span class="from">from</span> <b data-price="feast" data-placeholder>$649</b></p><ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Online shop, up to 200 products</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Maps and search set-up</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ads set up and launched</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A monthly report in plain words</span></li></ul><a class="btn btn-ink" href="#quote" data-plan="feast" data-alt="Yes, this one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get this quote</span></a></article></div><div class="extras"><p class="ex-h">Free with every plan</p><ul><li><b>Free logo</b><span>With every website.</span></li><li><b>Free Google and SEO set-up</b><span>So people can find you.</span></li><li><b>Free help after launch</b><span>“Where did my button go?” Answered.</span></li><li><b>Pay in parts</b><span>Split it. Nobody’s judging.</span></li></ul></div><p class="slots">We only take a few projects each month, so each one gets proper attention.</p>
+      <div class="plans-top"><div class="sec-h"><h2 id="t-plans" data-rise>Simple prices, written down</h2><p>Plans start here. Your fixed quote comes after a short chat, and it doesn’t change once you say yes.</p></div>
+        <div class="cur" role="group" aria-label="Show prices in"><button type="button" data-cur="USD" aria-pressed="true">USD</button><button type="button" data-cur="GBP" aria-pressed="false">GBP</button><button type="button" data-cur="AED" aria-pressed="false">AED</button><button type="button" data-cur="BDT" aria-pressed="false">BDT</button></div></div>
+      <div class="plans"><article class="plan"><h3>Starter</h3><p class="plan-d">A one-page website for businesses that currently live on Facebook.</p><p class="price"><span>from</span> <b data-price="starter" data-placeholder>$179</b></p><ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One page with your prices and photos</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>WhatsApp button on every screen</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Looks right on every phone</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Live in about 7 days</span></li></ul><a class="btn btn-line" href="#quote" data-plan="starter" data-alt="Good choice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Choose Starter</span></a></article><article class="plan best"><p class="tag">Best value</p><h3>Shop</h3><p class="plan-d">An online shop that takes orders and payments.</p><p class="price"><span>from</span> <b data-price="main" data-placeholder>$349</b></p><ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Up to 6 pages or 30 products</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Online orders and payments</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Google set-up included</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Live in about 14 days</span></li></ul><a class="btn btn-red" href="#quote" data-plan="main" data-alt="Good choice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Choose Shop</span></a></article><article class="plan"><h3>Everything</h3><p class="plan-d">Shop, Google and ads. You approve, we do the rest.</p><p class="price"><span>from</span> <b data-price="feast" data-placeholder>$649</b></p><ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Online shop, up to 200 products</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Maps and search set-up</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ads set up and launched</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A monthly report in plain words</span></li></ul><a class="btn btn-line" href="#quote" data-plan="feast" data-alt="Good choice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Choose Everything</span></a></article></div>
+      <p class="plans-note">We only take a few projects each month, so each one gets proper attention.</p>
     </div>
   </section>
 
-  <!-- ===== HOW IT STARTED / HOW IT'S GOING ===== -->
-  <section class="sec steps-sec" id="how" aria-labelledby="t-how">
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="sec after" id="how" aria-labelledby="t-how">
     <div class="wrap">
-      <div class="sec-h"><h2 id="t-how" data-split>How it started. How it’s going.</h2>
-        <p>Three steps. No forty-page proposal, no “let’s circle back”.</p></div>
-      <div class="steps-wrap"><div class="st-line" aria-hidden="true"><span class="st-fill"></span><svg class="st-cur" viewBox="0 0 30 34" aria-hidden="true"><path d="M3 2v26l7-7 5 11 5-2.4-5-10.6h10z" fill="#FFFBF2" stroke="#1C1A17" stroke-width="2.5" stroke-linejoin="round"/></svg></div><ol class="steps"><li class="st"><span class="st-n">1</span><p class="st-k">How it started</p><h3>You send a message.</h3><p>Two minutes. Fewer questions than a bank form.</p></li><li class="st"><span class="st-n">2</span><p class="st-k">How it’s going</p><h3>You get a fixed quote.</h3><p>A clear price and a plan, agreed before any work starts.</p></li><li class="st"><span class="st-n">3</span><p class="st-k">How it’s going (great)</p><h3>You see the design. Then we build.</h3><p>You say yes, we launch. Pay in parts if you like.</p></li></ol></div>
-      <div class="steps-cta"><a class="btn btn-y big" href="#quote" data-alt="Step one, go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send the first message</span></a></div>
+      <div class="sec-h"><h2 id="t-how" data-rise>Open in three steps</h2><p>No forty-page proposal. No “let’s circle back”.</p></div>
+      <ol class="steps"><li class="step"><span class="n">1</span><h3>Tell us about your business</h3><p>Two minutes on the form or WhatsApp.</p></li><li class="step"><span class="n">2</span><h3>Get a fixed quote</h3><p>A clear price and a plan, agreed before any work starts.</p></li><li class="step"><span class="n">3</span><h3>See it, then go live</h3><p>You see the design first. We build it, you open. Pay in parts if you like.</p></li></ol>
     </div>
   </section>
 
   <!-- ===== FAQ ===== -->
   <section class="sec faq" id="faq" aria-labelledby="t-faq">
     <div class="wrap">
-      <div class="sec-h"><svg class="doodle " viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 32m-4 0a4 4 0 1 1 8 0a10 10 0 1 1-20 0a16 16 0 1 1 32 0a22 22 0 1 1-44 0" fill="none" stroke="#006A4E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="t-faq" data-split>Questions people ask</h2>
-        <p>And one they probably shouldn’t. Can’t find yours? <a class="link" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20My%20website%20is%20a%20%22what%20is%20this%3F%22.%20Can%20you%20help%3F" target="_blank" rel="noopener">Ask on WhatsApp</a></p></div>
-      <div class="qas"><details class="qa"><summary><span>Are you a real agency or a meme page?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. We’re a small remote team in Dhaka that builds websites, online shops, Google set-ups and ads for businesses all over the world. The memes are free.</p></div></details><details class="qa"><summary><span>I already have a website.</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Great. Send us the link and we’ll roast it for free: what works, what doesn’t, and what it might be costing you. No obligation, mild burns.</p></div></details><details class="qa"><summary><span>My cousin said he can do it.</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>He said that in 2022. If he finishes, brilliant. If not, we’re here.</p></div></details><details class="qa"><summary><span>How much does it cost?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>The plans above show where prices start. Your fixed quote comes after a short chat, and once you say yes it doesn’t change.</p></div></details><details class="qa"><summary><span>How long does it take?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>A one-page site takes about a week. A full shop takes about two. Your quote has the actual date in it.</p></div></details><details class="qa"><summary><span>I’m not in Bangladesh. Is that a problem?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Not at all. We work remotely with businesses in the UK, Europe, the Gulf, North America and Australia. Everything happens on WhatsApp, email and video calls.</p></div></details><details class="qa"><summary><span>Do you use templates?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>No. Templates are how every bakery in town ends up with the same croissant photo. Yours gets designed for your business.</p></div></details><details class="qa"><summary><span>What if I hate the design?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>You see it before we build anything, so you can hate it early, while it’s cheap to change. Then we change it.</p></div></details><details class="qa"><summary><span>How do I pay?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Card, bank transfer or PayPal. bKash or Nagad if you’re in Bangladesh. You can split it into parts.</p></div></details></div>
+      <div class="sec-h"><h2 id="t-faq" data-rise>Questions</h2><p>Can’t find yours? <a class="link" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20I%E2%80%99d%20like%20my%20business%20open%20online.%20Can%20you%20help%3F" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p></div>
+      <div class="qas"><details class="qa"><summary><span>How much does a website cost?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>The plans above show where prices start. After a short chat you get a fixed quote, and once you say yes it doesn’t change.</p></div></details><details class="qa"><summary><span>How long does it take?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>A one-page site takes about a week. A full shop takes about two. Your quote has the actual date.</p></div></details><details class="qa"><summary><span>I already have a website. Can you help?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. Ask for a free check-up and we’ll tell you honestly what works, what doesn’t and what it might be costing you.</p></div></details><details class="qa"><summary><span>Do I need to be in Bangladesh?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>No. We’re a small remote team in Dhaka working with businesses in the UK, Europe, the Gulf, North America and Australia. Everything happens on WhatsApp, email and video calls.</p></div></details><details class="qa"><summary><span>How do I pay?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Card, bank transfer or PayPal. bKash or Nagad if you’re in Bangladesh. You can split it into parts.</p></div></details><details class="qa"><summary><span>Will my cousin be offended?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Probably. He can still come to the launch.</p></div></details></div>
     </div>
   </section>
 
-  <!-- ===== CLOSE: the quote form ===== -->
-  <section class="sec close" id="quote" aria-labelledby="t-quote">
+  <!-- ===== QUOTE ===== -->
+  <section class="sec quote" id="quote" aria-labelledby="t-quote">
     <div class="wrap">
       <div>
-        <h2 id="t-quote" data-split>Let’s make your website make sense.</h2>
-        <p class="lede">Tell us what you’ve got. We reply with a fixed price and a plan. Or ask for a free roast first, and we’ll tell you honestly what your current site is doing to you.</p>
-        <div class="close-alt">
-          <p class="hand">Rather just talk?</p>
-          <a class="btn btn-ink" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20My%20website%20is%20a%20%22what%20is%20this%3F%22.%20Can%20you%20help%3F" target="_blank" rel="noopener" data-alt="A human will answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z" fill="currentColor"/></svg><span>Message us on WhatsApp</span></a>
-        </div>
+        <h2 id="t-quote" data-rise>Let’s get you open.</h2>
+        <p class="lede">Tell us a little about your business. We reply with a fixed price and a plan. Or ask for a free check-up of the website you already have.</p>
+        <div class="q-alt"><p>Rather just talk?</p><a class="btn btn-ink" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20I%E2%80%99d%20like%20my%20business%20open%20online.%20Can%20you%20help%3F" target="_blank" rel="noopener" data-alt="A real person replies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z" fill="currentColor"/></svg><span>Message us on WhatsApp</span></a></div>
       </div>
-      <form class="qf" id="qf" novalidate><div id="qfBody"><div class="err-sum" id="errSum" tabindex="-1" role="alert" hidden><b>Nearly there. A few things are missing:</b><ul></ul></div><div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="Sadia…"><p class="err" id="e-name"></p></div><div class="fld"><label for="f-biz">Business name</label><input id="f-biz" name="shop" autocomplete="organization" placeholder="Sadia’s Bakes…"><p class="err" id="e-biz"></p></div><fieldset class="fld" id="needs"><legend>What do you need? <span class="opt">(pick any)</span></legend><div class="chips"><label class="chip"><input type="checkbox" name="need" value="Website"><span>Website</span></label><label class="chip"><input type="checkbox" name="need" value="Online shop"><span>Online shop</span></label><label class="chip"><input type="checkbox" name="need" value="Google and SEO"><span>Google and SEO</span></label><label class="chip"><input type="checkbox" name="need" value="Ads"><span>Ads</span></label><label class="chip"><input type="checkbox" name="need" value="Logo"><span>Logo</span></label><label class="chip"><input type="checkbox" name="need" value="Free roast"><span>Free roast</span></label><label class="chip"><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label></div><p class="err" id="e-need"></p></fieldset><div class="fld"><label for="f-contact">WhatsApp number or email</label><input id="f-contact" name="contact" autocomplete="email" spellcheck="false" autocapitalize="off" placeholder="So we can reply…"><p class="err" id="e-contact"></p></div><div class="fld"><label for="f-site">Current website <span class="opt">(optional, for the roast)</span></label><input id="f-site" name="site" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://…"></div><div class="fld"><label for="f-how">How did you find us? <span class="opt">(optional, for our curiosity)</span></label><select id="f-how" name="how"><option value="">Pick one, or don’t</option><option>Google</option><option>A friend told me</option><option>Social media</option><option>My cousin gave up</option><option>Honestly, no idea</option></select></div><button class="btn btn-y big" type="submit" id="send" data-alt="Let’s fix it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get my fixed quote</span></button><p class="fine">Price agreed before we start. Free roast if you just want an honest look.</p></div><div class="done" id="done" hidden tabindex="-1"><svg class="done-owner" viewBox="0 0 160 200" aria-hidden="true"><path d="M28 202c0-46 22-70 54-70s54 24 54 70z" fill="#006A4E" stroke="#1C1A17" stroke-width="3.5"/><path d="M62 140h40v62H62z" fill="#FFFBF2" stroke="#1C1A17" stroke-width="3"/><path d="M70 160h24" stroke="#FFC72C" stroke-width="5" stroke-linecap="round"/><rect x="72" y="110" width="20" height="26" fill="#C98B5E" stroke="#1C1A17" stroke-width="3"/><circle cx="45" cy="86" r="8" fill="#C98B5E" stroke="#1C1A17" stroke-width="3"/><circle cx="119" cy="86" r="8" fill="#C98B5E" stroke="#1C1A17" stroke-width="3"/><circle cx="82" cy="82" r="37" fill="#C98B5E" stroke="#1C1A17" stroke-width="3.5"/><path d="M45 78c-2-30 22-44 42-41 20 2 34 18 32 40-9-13-23-17-38-15-15 1-27 7-36 16z" fill="#2B211C" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="96" rx="6" ry="3.5" fill="#EE4266" opacity=".35"/><ellipse cx="104" cy="96" rx="6" ry="3.5" fill="#EE4266" opacity=".35"/><g class="f f-happy"><path d="M58 66q7-6 15-1M89 65q8-5 15 1" fill="none" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><path d="M60 86q6-7 12 0M90 86q6-7 12 0" fill="none" stroke="#1C1A17" stroke-width="4" stroke-linecap="round"/><path d="M67 98q15 16 30 0z" fill="#7A2B2B" stroke="#1C1A17" stroke-width="3" stroke-linejoin="round"/></g><path d="M118 154q24-4 34-22" fill="none" stroke="#1C1A17" stroke-width="15" stroke-linecap="round"/><path d="M118 154q24-4 34-22" fill="none" stroke="#006A4E" stroke-width="9" stroke-linecap="round"/><circle cx="152" cy="128" r="10" fill="#C98B5E" stroke="#1C1A17" stroke-width="3"/><path d="M156 122l14-10" stroke="#1C1A17" stroke-width="9" stroke-linecap="round"/><path d="M156 122l14-10" stroke="#C98B5E" stroke-width="4" stroke-linecap="round"/></svg><h3 id="doneT">Message ready.</h3><p>This page is a preview, so nothing has been sent yet. Tap below to send it on WhatsApp and a real person will reply.</p><a class="btn btn-y" id="doneWa" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20My%20website%20is%20a%20%22what%20is%20this%3F%22.%20Can%20you%20help%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z" fill="currentColor"/></svg><span>Send it on WhatsApp</span></a></div></form>
+      <form class="qf" id="qf" novalidate><div id="qfBody"><div class="err-sum" id="errSum" tabindex="-1" role="alert" hidden><b>A few things are missing:</b><ul></ul></div><div class="row2"><div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="Sadia…"><p class="err" id="e-name"></p></div><div class="fld"><label for="f-biz">Business name</label><input id="f-biz" name="shop" autocomplete="organization" placeholder="Sadia’s Bakes…"><p class="err" id="e-biz"></p></div></div><fieldset class="fld" id="needs"><legend>What do you need? <span class="opt">(pick any)</span></legend><div class="chips"><label class="chip"><input type="checkbox" name="need" value="Website"><span>Website</span></label><label class="chip"><input type="checkbox" name="need" value="Online shop"><span>Online shop</span></label><label class="chip"><input type="checkbox" name="need" value="Google and SEO"><span>Google and SEO</span></label><label class="chip"><input type="checkbox" name="need" value="Ads"><span>Ads</span></label><label class="chip"><input type="checkbox" name="need" value="Logo"><span>Logo</span></label><label class="chip"><input type="checkbox" name="need" value="Free check-up"><span>Free check-up</span></label><label class="chip"><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label></div><p class="err" id="e-need"></p></fieldset><div class="fld"><label for="f-contact">WhatsApp number or email</label><input id="f-contact" name="contact" autocomplete="email" spellcheck="false" autocapitalize="off" placeholder="So we can reply…"><p class="err" id="e-contact"></p></div><button class="btn btn-red big" type="submit" data-alt="Opening soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get my fixed quote</span></button><p class="fine">Price agreed before we start. No pressure, no dinner-time calls.</p></div><div class="done" id="done" hidden tabindex="-1"><p class="done-sign">OPEN</p><h3 id="doneT">Message ready.</h3><p>This page is a preview, so nothing has been sent yet. Tap below to send it on WhatsApp and a real person will reply.</p><a class="btn btn-red" id="doneWa" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20I%E2%80%99d%20like%20my%20business%20open%20online.%20Can%20you%20help%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z" fill="currentColor"/></svg><span>Send on WhatsApp</span></a></div></form>
     </div>
   </section>
 </main>
@@ -661,21 +372,18 @@ button{font:inherit;color:inherit}
 <footer class="foot">
   <div class="wrap">
     <div>
-      <a class="brand" href="#top" aria-label="Click and Grow, back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#006A4E"/><g class="clk"><path d="M13.6 11.2h-4M14.3 7.4l-2.9-2.9M17.6 7.1V3.4" fill="none" stroke="#FFC72C" stroke-width="2.6" stroke-linecap="round"/></g><path class="cur" d="M17.6 11.4v23.9l5.7-5.5 4.1 8.6 4.2-2-4.1-8.5h7.9z" fill="#FFFBF2" stroke="#FFFBF2" stroke-width="1.2" stroke-linejoin="round"/></svg><span translate="no">Click<span class="amp">&amp;</span>Grow</span></a>
-      <p class="say-big">Websites that make people say “oh, nice”.</p>
+      <a class="brand" href="#top" aria-label="Click and Grow, back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#E8452C"/><path d="M13.6 11.2h-4M14.3 7.4l-2.9-2.9M17.6 7.1V3.4" fill="none" stroke="#1B1B1B" stroke-width="2.6" stroke-linecap="round"/><path d="M17.6 11.4v23.9l5.7-5.5 4.1 8.6 4.2-2-4.1-8.5h7.9z" fill="#FFF6EC" stroke="#FFF6EC" stroke-width="1.2" stroke-linejoin="round"/></svg><span translate="no">Click<span class="amp">&amp;</span>Grow</span></a>
+      <p class="big">Open for business. <em>Always.</em></p>
       <p class="fact" id="fact" hidden></p>
     </div>
-    <div class="foot-links">
-      <a href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20My%20website%20is%20a%20%22what%20is%20this%3F%22.%20Can%20you%20help%3F" target="_blank" rel="noopener">WhatsApp: +880 1732-508485</a>
-      <a href="#plans">Prices</a><a href="#faq">FAQ</a>
-    </div>
-    <p class="credits">Click &amp; Grow. A small remote team in Dhaka, working with businesses everywhere. Every meme on this page is redrawn by us.</p>
+    <div class="foot-links"><a href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20I%E2%80%99d%20like%20my%20business%20open%20online.%20Can%20you%20help%3F" target="_blank" rel="noopener">WhatsApp: +880 1732-508485</a><a href="#plans">Prices</a><a href="#faq">FAQ</a></div>
+    <p class="credits">Click &amp; Grow. A small remote team in Dhaka, working with businesses everywhere.</p>
   </div>
 </footer>
 
 <div class="pbar" id="pbar">
-  <a class="btn btn-ink" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20My%20website%20is%20a%20%22what%20is%20this%3F%22.%20Can%20you%20help%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z" fill="currentColor"/></svg><span>WhatsApp</span></a>
-  <a class="btn btn-y" href="#quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get a quote</span></a>
+  <a class="btn btn-ink" href="https://wa.me/8801732508485?text=Hi%20Click%20%26%20Grow!%20I%E2%80%99d%20like%20my%20business%20open%20online.%20Can%20you%20help%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+  <a class="btn btn-red" href="#quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get a quote</span></a>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -683,453 +391,139 @@ button{font:inherit;color:inherit}
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const G = !!window.gsap && !reduce;
-  const rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
-  root.classList.add('js');
+  const root = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, G = !!window.gsap && !reduce;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
   if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  if (G) root.classList.add('g');
-  const loops = [];
 
-  /* ===== buttons: the label rolls to a second, funnier line on hover ===== */
+  /* buttons: label rolls to a second line on hover */
   $$('.btn[data-alt]').forEach(b => {
     const s = b.querySelector(':scope > span'); if (!s) return;
-    const t = s.textContent; s.className = 'roll'; s.textContent = '';
-    const a = document.createElement('span'); a.textContent = t;
-    const c = document.createElement('span'); c.textContent = b.dataset.alt; c.setAttribute('aria-hidden', 'true');
-    s.append(a, c);
+    const a = document.createElement('span'), c = document.createElement('span');
+    a.textContent = s.textContent; c.textContent = b.dataset.alt; c.setAttribute('aria-hidden', 'true');
+    s.textContent = ''; s.className = 'roll'; s.append(a, c);
   });
 
-  /* ===== headings: split into words so they can rise in ===== */
-  $$('[data-split]').forEach(h => {
-    const walk = node => [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(part => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.append(part); return; }
-          const w = document.createElement('span'); w.className = 'w'; const i = document.createElement('span'); i.textContent = part; w.append(i); frag.append(w);
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1) walk(n);
-    });
-    walk(h);
-  });
+  /* header */
+  const head = $('.head'), onS = () => head.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onS, { passive: true }); onS();
 
-  /* ===== header: border once scrolled, progress bar ===== */
-  const head = $('.head');
-  const onScroll = () => head.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  if (G) gsap.to('.prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
-
-  /* ===== hero: random first reaction, entrance, Fix it switch ===== */
-  const scene = $('#scene'), fix = $('#fix');
-  $('.s-bad').textContent = pick(['…what is this?', '…who did this?', '…I paid for this?', '…is that a hamster?']);
-  // a scribbled hint next to the switch
-  const row = document.createElement('div'); row.className = 'fix-row'; fix.before(row); row.append(fix);
-  fix.insertAdjacentHTML('afterend', '<p class="fix-hint" aria-hidden="true"><svg viewBox="0 0 44 26"><path d="M2 20C14 6 28 4 40 10M32 4l8 6-9 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>go on, press it</p>');
-  scene.insertAdjacentHTML('afterbegin', '<p class="note" aria-hidden="true">a composite.<br>sadly, every part is real.</p>');
-  let busy = false;
-  const setFixed = on => {
-    if (busy) return;
-    fix.setAttribute('aria-checked', String(on));
-    if (!G) { scene.classList.toggle('is-fixed', on); return; }
-    busy = true;
-    const cps = $$('.cp', scene), fps = $$('.fp', scene), cur = $('.cursed', scene), fx = $('.fixed', scene), who = $('.h-who', scene), say = $('.say', scene);
-    const tl = gsap.timeline({ onComplete() { gsap.set([cur, fx, ...cps, ...fps], { clearProps: 'all' }); busy = false; } });
-    if (on) {
-      gsap.set(cur, { opacity: 1 }); gsap.set(fx, { opacity: 0 });
-      tl.to(cps, { y: () => rand(420, 560), x: () => rand(-60, 60), rotation: () => rand(-50, 50), duration: .55, ease: 'power2.in', stagger: { each: .04, from: 'random' }, transformOrigin: '50% 50%' })
-        .add(() => scene.classList.add('is-fixed'))
-        .set(cur, { opacity: 0 }).set(fx, { opacity: 1 })
-        .from(fps, { y: 40, opacity: 0, scale: .94, duration: .5, ease: 'back.out(1.8)', stagger: .07, transformOrigin: '50% 50%' })
-        .fromTo(who, { y: 0 }, { y: -18, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out' }, '-=.3')
-        .fromTo(say, { scale: .4, rotation: -8 }, { scale: 1, rotation: 0, duration: .45, ease: 'back.out(2.4)' }, '<');
-    } else {
-      gsap.set(fx, { opacity: 1 }); gsap.set(cur, { opacity: 0 });
-      tl.to(fps, { y: 30, opacity: 0, duration: .3, ease: 'power2.in', stagger: .04 })
-        .add(() => scene.classList.remove('is-fixed'))
-        .set(fx, { opacity: 0 }).set(cur, { opacity: 1 })
-        .from(cps, { y: () => rand(-380, -220), rotation: () => rand(-30, 30), duration: .7, ease: 'bounce.out', stagger: { each: .05, from: 'random' }, transformOrigin: '50% 50%' })
-        .fromTo(say, { scale: .4 }, { scale: 1, duration: .45, ease: 'back.out(2.4)' }, '-=.3');
-    }
+  /* ===== the sign ===== */
+  const box = $('#signBox'), sign = $('.sign'), flip = $('.flip'), swing = $('.swing'), plate = $('#plateT');
+  const clock = () => { const d = new Date(); plate.textContent = 'Open now · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase(); };
+  clock(); setInterval(clock, 30000);
+  const ORIGIN = '260 215';
+  const setFace = closed => sign.classList.toggle('is-closed', closed);
+  const flipTo = (closed, d = .5) => {
+    if (!G) { setFace(closed); return null; }
+    return gsap.timeline()
+      .to(flip, { scaleX: 0, duration: d / 2, ease: 'power2.in', svgOrigin: ORIGIN })
+      .add(() => setFace(closed))
+      .to(flip, { scaleX: 1, duration: d / 2, ease: 'back.out(2)', svgOrigin: ORIGIN });
   };
-  fix.addEventListener('click', () => setFixed(fix.getAttribute('aria-checked') !== 'true'));
+  const nudge = (amt = 7) => G && gsap.fromTo(swing, { rotation: amt }, { rotation: 0, duration: 2.2, ease: 'elastic.out(1, .25)', svgOrigin: '260 22' });
+  let busy = false;
+  const poke = () => {
+    if (busy) return;
+    if (!G) { setFace(!sign.classList.contains('is-closed')); return; }
+    busy = true; nudge(9);
+    flipTo(true).add(() => {}, '+=1.1').add(() => { flipTo(false).eventCallback('onComplete', () => { busy = false; }); nudge(-5); });
+  };
+  box.addEventListener('click', poke);
+  box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
+  if (G && matchMedia('(hover: hover)').matches) box.addEventListener('pointerenter', () => { if (!busy) nudge(4); });
 
   if (G) {
-    // ambient loops inside the cursed site (paused when the hero is off screen)
-    loops.push(gsap.to('.site .spin', { rotation: 360, svgOrigin: '0 0', repeat: -1, ease: 'none', duration: 1.4 }));
-    const mq = $('.mq-t'); const step = mq.getComputedTextLength() / 4;
-    loops.push(gsap.to(mq, { x: -step, repeat: -1, ease: 'none', duration: 5 }));
-    loops.push(gsap.to('[data-k="newstar"] > g', { rotation: '+=10', svgOrigin: '510 108', yoyo: true, repeat: -1, duration: .5, ease: 'sine.inOut' }));
-    loops.push(gsap.to('.h-owner', { y: -4, yoyo: true, repeat: -1, duration: 1.6, ease: 'sine.inOut' }));
-    ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: s => loops.slice(0, 4).forEach(l => s.isActive ? l.play() : l.pause()) });
-
-    const h1w = $$('.hero h1 .w > span');
+    const bulbs = $$('.bulb');
+    gsap.set(bulbs, { opacity: .25 });
+    setFace(true);
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onStart: () => root.classList.remove('pending') });
-    tl.from(h1w, { yPercent: 115, rotation: 4, duration: .8, stagger: .06 })
-      .from('.hero h1 .this', { scale: .6, rotation: -6, duration: .6, ease: 'back.out(2.5)' }, '-=.35')
-      .from('.lede', { y: 18, opacity: 0, duration: .6 }, '-=.45')
-      .from('.cta .btn', { y: 22, opacity: 0, duration: .55, stagger: .08, ease: 'back.out(1.8)' }, '-=.4')
+    tl.from('.awning', { scaleY: 0, duration: .6, ease: 'power2.out' })
+      .from('.sign-wrap', { y: -260, duration: .9, ease: 'bounce.out' }, '-=.2')
+      .fromTo(swing, { rotation: -10 }, { rotation: 0, duration: 2.4, ease: 'elastic.out(1, .22)', svgOrigin: '260 22' }, '-=.5')
+      .from('.hero h1 .ln', { yPercent: 60, opacity: 0, duration: .7, stagger: .1 }, .3)
+      .from('.lede', { y: 16, opacity: 0, duration: .6 }, '-=.4')
+      .from('.cta .btn', { y: 18, opacity: 0, duration: .5, stagger: .08 }, '-=.35')
       .from('.perks li', { y: 10, opacity: 0, duration: .4, stagger: .06 }, '-=.3')
-      .from('.scene', { opacity: 0, duration: .01 }, .15)
-      .from('.site', { scale: .92, y: 30, opacity: 0, duration: .7, transformOrigin: '50% 60%', ease: 'back.out(1.4)' }, .2)
-      .from('.cp', { y: () => rand(-420, -260), rotation: () => rand(-40, 40), duration: .9, ease: 'bounce.out', stagger: .11, transformOrigin: '50% 50%' }, .55)
-      .from('.h-who', { y: 160, duration: .7, ease: 'back.out(1.6)' }, '-=.5')
-      .from('.say', { scale: 0, rotation: -12, duration: .5, ease: 'back.out(2.6)' }, '-=.15')
-      .from('.fix', { scale: .7, opacity: 0, duration: .5, ease: 'back.out(2)', clearProps: 'all' }, '-=.3')
-      .from('.fix-hint', { x: -12, opacity: 0, duration: .4, clearProps: 'all' }, '-=.2')
-      .from('.note', { opacity: 0, rotation: 12, duration: .5 }, '-=.3')
-      .to('.fix', { rotation: -3, duration: .08, yoyo: true, repeat: 5, ease: 'sine.inOut', clearProps: 'transform' }, '+=.6');
+      .add(flipTo(false, .6), 1.7)
+      .to(bulbs, { opacity: 1, duration: .08, stagger: { each: .025, from: 'start' } }, 2.1)
+      .from('.sign-tip', { opacity: 0, duration: .5 }, 2.6);
+    gsap.to(bulbs, { opacity: .45, duration: .5, repeat: -1, yoyo: true, ease: 'sine.inOut', stagger: { each: .12, repeat: -1, yoyo: true }, delay: 3.2 });
+    gsap.to(swing, { rotation: 1.2, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut', svgOrigin: '260 22', delay: 4.5 });
+
+    /* section reveals: headings rise, cards follow */
+    $$('[data-rise]').forEach(h => gsap.from(h, { y: 40, opacity: 0, duration: .8, scrollTrigger: { trigger: h, start: 'top 88%', once: true } }));
+    [['.svc', '.svcs'], ['.ch', '.chs'], ['.plan', '.plans'], ['.step', '.steps'], ['.qa', '.qas']].forEach(([el, tr]) =>
+      gsap.from(el, { y: 40, opacity: 0, duration: .7, ease: 'power3.out', stagger: .09, scrollTrigger: { trigger: tr, start: 'top 85%', once: true } }));
+    gsap.from('.strip li', { y: 12, opacity: 0, duration: .5, stagger: .07, scrollTrigger: { trigger: '.strip', start: 'top 92%', once: true } });
+    gsap.from('.step .n', { scale: 0, rotation: -90, duration: .6, ease: 'back.out(2.5)', stagger: .12, scrollTrigger: { trigger: '.steps', start: 'top 85%', once: true } });
   }
+  root.classList.remove('pending');
 
-  /* ===== ticker: shuffled every visit, duplicated once for a seamless loop ===== */
-  const tk = $('.tk-list');
-  if (tk) {
-    const items = $$('li', tk);
-    while (items.length) tk.appendChild(items.splice(Math.floor(Math.random() * items.length), 1)[0]);
-    if (!reduce) { $$('li', tk).forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); tk.appendChild(c); }); tk.classList.add('run'); }
-    const pb = $('.tk-pause');
-    pb.addEventListener('click', () => { const p = $('.ticker').classList.toggle('paused'); pb.textContent = p ? 'Play' : 'Pause'; pb.setAttribute('aria-pressed', String(p)); });
-  }
-
-  /* ===== section headings rise in word by word ===== */
-  if (G) $$('main [data-split]').forEach(h => {
-    if (h.closest('.hero')) return;
-    gsap.from($$('.w > span', h), { yPercent: 110, rotation: 3, duration: .8, ease: 'power3.out', stagger: .05, scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
-  });
-
-  /* ===== expectation vs reality: the reality wipes in as each card arrives; tabs swap back ===== */
-  $$('[data-evr]').forEach((card, idx) => {
-    const rea = $('.ev-rea', card), line = $('.evr-line', card), stamp = $('.evr-stamp', card), btns = $$('.evr-tabs button', card);
-    const press = s => btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.show === s)));
-    const show = (s, anim) => {
-      press(s);
-      if (!G || !anim) { card.dataset.state = s; rea.style.clipPath = ''; return; }
-      const p = { v: s === 'reality' ? 0 : 100 }, to = s === 'reality' ? 100 : 0;
-      card.dataset.state = 'reality';
-      gsap.timeline()
-        .set(line, { opacity: 1 })
-        .to(p, { v: to, duration: s === 'reality' ? .9 : .5, ease: 'power2.inOut', onUpdate: () => { rea.style.clipPath = `inset(0 ${100 - p.v}% 0 0)`; line.style.left = p.v + '%'; } })
-        .set(line, { opacity: 0 })
-        .add(() => { card.dataset.state = s; rea.style.clipPath = ''; })
-        .fromTo(stamp, { scale: s === 'reality' ? 2.4 : 1, opacity: s === 'reality' ? 0 : 1 }, { scale: 1, opacity: s === 'reality' ? 1 : 0, duration: .35, ease: 'back.out(2)' });
-    };
-    btns.forEach(b => b.addEventListener('click', () => show(b.dataset.show, true)));
-    if (G) {
-      card.dataset.state = 'expectation'; press('expectation');
-      gsap.from(card, { y: 60, opacity: 0, duration: .8, ease: 'power3.out', delay: idx * .08, scrollTrigger: { trigger: card, start: 'top 90%', once: true } });
-      ScrollTrigger.create({ trigger: card, start: 'top 55%', once: true, onEnter: () => setTimeout(() => show('reality', true), 250) });
-      const hearts = $$('.heart', card);
-      if (hearts.length) loops.push(gsap.to(hearts, { y: -10, yoyo: true, repeat: -1, duration: 1, ease: 'sine.inOut', stagger: .2 }));
-      const sp = $('.spin', card); if (sp) loops.push(gsap.to(sp, { rotation: 360, svgOrigin: '0 0', repeat: -1, ease: 'none', duration: 1.4 }));
-    }
-  });
-
-  /* ===== nobody: / customers at 2am: one timeline, scrubbed by the scroll; captions read its time ===== */
-  if (G) {
-    const caps = $$('[data-scene-caption]'), msgs = $$('.msg'), clock = $('#chClock'), phone = $('.phone'), shop = $('.ph-shop'), chat = $('.ph-chat'),
-      toast = $('.ph-toast'), order = $('.ph-order'), zz = $('.zz'), ding = $('.ding'), bar = $('.ch-bar span');
-    const faces = n => ['sleep', 'what', 'happy'].map(f => ({ el: $('.sleeper .f-' + f), on: f === n }));
-    const face = (tl, n, at) => faces(n).forEach(f => tl.set(f.el, { opacity: f.on ? 1 : 0 }, at));
-    gsap.set(msgs, { opacity: 0, y: 14, scale: .9, transformOrigin: '0 100%' });
-    gsap.set(shop, { xPercent: 105 }); gsap.set(toast, { yPercent: -160, opacity: 0 }); gsap.set(bar, { scaleX: 0 });
-    const tl = gsap.timeline({ paused: true });
-    const marks = [[0, 0]], clocks = [[0, '2:03']];
-    face(tl, 'sleep', 0);
-    tl.to({}, { duration: .5 });
-    marks.push([tl.duration(), 1]); clocks.push([tl.duration(), '2:04']);
-    msgs.filter(m => m.dataset.b === '1').forEach(m => {
-      tl.to(m, { opacity: 1, y: 0, scale: 1, duration: .22, ease: 'back.out(2)' })
-        .to(phone, { x: 5, duration: .04, yoyo: true, repeat: 3, ease: 'none' }, '<')
-        .to({}, { duration: .12 });
-    });
-    tl.to({}, { duration: .5 });
-    marks.push([tl.duration(), 2]);
-    const b2 = msgs.filter(m => m.dataset.b === '2');
-    tl.to(b2[0], { opacity: 1, y: 0, scale: 1, duration: .25, ease: 'back.out(2)' }).to({}, { duration: .3 });
-    clocks.push([tl.duration(), '7:30']);
-    face(tl, 'what', tl.duration()); tl.to(zz, { opacity: 0, duration: .2 });
-    tl.to(b2.slice(1), { opacity: 1, y: 0, scale: 1, duration: .25, stagger: .2, ease: 'back.out(2)' }).to({}, { duration: .6 });
-    marks.push([tl.duration(), 3]); clocks.push([tl.duration(), '2:03']);
-    face(tl, 'sleep', tl.duration()); tl.to(zz, { opacity: 1, duration: .2 });
-    tl.to(chat, { xPercent: -30, opacity: .3, duration: .5, ease: 'power2.inOut' }).to(shop, { xPercent: 0, duration: .5, ease: 'power2.inOut' }, '<')
-      .to(order, { scale: .9, duration: .1, yoyo: true, repeat: 1 }, '+=.2');
-    clocks.push([tl.duration(), '2:05']);
-    tl.to(toast, { yPercent: 0, opacity: 1, duration: .35, ease: 'back.out(1.8)' });
-    face(tl, 'happy', tl.duration());
-    tl.fromTo(ding, { opacity: 0, scale: .4, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: .3, ease: 'back.out(2.5)' }, '<').to({}, { duration: .8 });
-    let shown = -1, shownClock = '';
-    tl.eventCallback('onUpdate', () => {
-      const t = tl.time(); let i = 0, c = '2:03';
-      marks.forEach(([m, k]) => { if (t >= m - .01) i = k; }); clocks.forEach(([m, k]) => { if (t >= m - .01) c = k; });
-      if (i !== shown) { shown = i; caps.forEach((el, k) => k === i ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current')); }
-      if (c !== shownClock) { shownClock = c; clock.textContent = c; }
-      bar.style.transform = `scaleX(${tl.progress()})`;
-    });
-    ScrollTrigger.create({ trigger: '#chatTrack', start: 'top top', end: 'bottom bottom', scrub: .6, animation: tl });
-    loops.push(gsap.to('.zz', { y: -6, yoyo: true, repeat: -1, duration: 1.2, ease: 'sine.inOut' }));
-  }
-
-  /* ===== excuses: a deck you can drag or flip through ===== */
-  const deck = $('#deck');
-  if (deck) {
-    const cards = $$('.xc', deck), n = cards.length, label = $('#deckN');
-    let at = Math.floor(Math.random() * n);
-    const lay = () => cards.forEach((c, i) => {
-      const d = (i - at + n) % n;
-      c.style.zIndex = String(n - d);
-      c.style.transform = d === 0 ? 'none' : d < 3 ? `translateY(${d * 14}px) scale(${1 - d * .045}) rotate(${d % 2 ? 2 : -2}deg)` : 'translateY(28px) scale(.9)';
-      c.style.opacity = d < 3 ? '1' : '0';
-      c.setAttribute('aria-hidden', String(d !== 0));
-    });
-    const go = dir => {
-      const top = cards[at];
-      if (!reduce) { top.style.transform = `translateX(${dir * 120}%) rotate(${dir * 14}deg)`; top.style.opacity = '0'; }
-      at = (at + dir + n) % n; label.textContent = `${at + 1} of ${n}`;
-      setTimeout(lay, reduce ? 0 : 180);
-    };
-    label.textContent = `${at + 1} of ${n}`; lay();
-    $('#xNext').addEventListener('click', () => go(1)); $('#xPrev').addEventListener('click', () => go(-1));
-    let sx = 0, dx = 0, drag = null;
-    deck.addEventListener('pointerdown', e => { const c = e.target.closest('.xc'); if (!c || c !== cards[at]) return; drag = c; sx = e.clientX; dx = 0; c.classList.add('drag'); c.setPointerCapture(e.pointerId); });
-    deck.addEventListener('pointermove', e => { if (!drag) return; dx = e.clientX - sx; drag.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`; });
-    const end = () => { if (!drag) return; drag.classList.remove('drag'); const c = drag; drag = null; if (Math.abs(dx) > 90) go(dx < 0 ? 1 : -1); else c.style.transform = 'none'; };
-    deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
-    if (G) gsap.from(deck, { y: 80, rotation: -4, opacity: 0, duration: .9, ease: 'back.out(1.4)', scrollTrigger: { trigger: deck, start: 'top 85%', once: true } });
-  }
-
-  /* ===== plans: currency, prices count up, plan buttons preselect the form ===== */
+  /* ===== prices ===== */
   const PRICES = {"starter": {"BDT": "৳18,000", "GBP": "£149", "AED": "AED 659", "USD": "$179"}, "main": {"BDT": "৳35,000", "GBP": "£279", "AED": "AED 1,279", "USD": "$349"}, "feast": {"BDT": "৳65,000", "GBP": "£519", "AED": "AED 2,379", "USD": "$649"}};
-  const CUR_KEY = 'cg-cur';
-  let cur = 'USD';
-  try { cur = localStorage.getItem(CUR_KEY) || ''; } catch (e) { cur = ''; }
-  if (!cur) { const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); cur = tz === 'Asia/Dhaka' ? 'BDT' : tz.startsWith('Europe/London') ? 'GBP' : tz === 'Asia/Dubai' ? 'AED' : 'USD'; }
-  const priceEls = $$('[data-price]');
-  const render = (anim) => {
+  let cur = '';
+  try { cur = localStorage.getItem('cg-cur') || ''; } catch (e) {}
+  if (!cur) { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; cur = tz === 'Asia/Dhaka' ? 'BDT' : tz === 'Europe/London' ? 'GBP' : tz === 'Asia/Dubai' ? 'AED' : 'USD'; }
+  const render = anim => {
     $$('.cur button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === cur)));
-    priceEls.forEach(el => {
-      const txt = PRICES[el.dataset.price][cur];
-      if (!G || !anim) { el.textContent = txt; return; }
-      const m = txt.match(/^(\D*)([\d,]+)(\D*)$/), target = +m[2].replace(/,/g, ''), o = { v: 0 };
-      gsap.to(o, { v: target, duration: 1.1, ease: 'power3.out', onUpdate: () => { el.textContent = m[1] + Math.round(o.v).toLocaleString('en-US') + m[3]; } });
-      gsap.fromTo(el, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .4, ease: 'back.out(2)' });
+    $$('[data-price]').forEach(el => {
+      el.textContent = PRICES[el.dataset.price][cur];
+      if (G && anim) gsap.fromTo(el, { yPercent: 50, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .4, ease: 'back.out(2)' });
     });
   };
   render(false);
-  $$('.cur button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.cur; try { localStorage.setItem(CUR_KEY, cur); } catch (e) {} render(true); }));
-  if (G) {
-    gsap.from('.plan', { y: 70, opacity: 0, duration: .8, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: '.plans', start: 'top 82%', once: true, onEnter: () => render(true) } });
-    gsap.from('.best-tag', { scale: 0, rotation: -30, duration: .6, ease: 'back.out(3)', delay: .5, scrollTrigger: { trigger: '.plans', start: 'top 82%', once: true } });
-    gsap.from('.extras li', { y: 30, opacity: 0, rotation: () => rand(-6, 6), duration: .6, ease: 'back.out(2)', stagger: .08, scrollTrigger: { trigger: '.extras', start: 'top 88%', once: true } });
-  }
-  const PLAN_NEEDS = { starter: ['Website'], main: ['Online shop'], feast: ['Online shop', 'Google and SEO', 'Ads'] };
-  const checkNeeds = list => $$('#needs input').forEach(i => { if (list.includes(i.value)) i.checked = true; });
-  $$('[data-plan]').forEach(a => a.addEventListener('click', () => checkNeeds(PLAN_NEEDS[a.dataset.plan] || [])));
-  $$('[data-roast]').forEach(a => a.addEventListener('click', () => checkNeeds(['Free roast'])));
+  $$('.cur button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.cur; try { localStorage.setItem('cg-cur', cur); } catch (e) {} render(true); }));
+  const NEEDS = { starter: ['Website'], main: ['Online shop'], feast: ['Online shop', 'Google and SEO', 'Ads'] };
+  const check = list => $$('#needs input').forEach(i => { if (list.includes(i.value)) i.checked = true; });
+  $$('[data-plan]').forEach(a => a.addEventListener('click', () => check(NEEDS[a.dataset.plan] || [])));
+  $$('[data-checkup]').forEach(a => a.addEventListener('click', () => check(['Free check-up'])));
 
-  /* ===== how it started: a line draws, the cursor rides it, each step lights up ===== */
-  if (G) {
-    const stEls = $$('.st'), fill = $('.st-fill'), cursor = $('.st-cur');
-    const mm = gsap.matchMedia();
-    mm.add({ wide: '(min-width: 761px)', narrow: '(max-width: 760px)' }, ctx => {
-      const wide = ctx.conditions.wide;
-      gsap.set(fill, wide ? { scaleX: 0, scaleY: 1 } : { scaleY: 0, scaleX: 1 });
-      gsap.set(cursor, wide ? { left: '0%', top: -8 } : { top: '0%', left: -6 });
-      const tl = gsap.timeline({ scrollTrigger: { trigger: '.steps-wrap', start: 'top 75%', end: 'bottom 60%', scrub: .5,
-        onUpdate: s => stEls.forEach((el, i) => el.classList.toggle('on', s.progress >= i / (stEls.length - 1) - .02)) } });
-      tl.to(fill, wide ? { scaleX: 1, ease: 'none' } : { scaleY: 1, ease: 'none' }, 0)
-        .to(cursor, wide ? { left: '100%', ease: 'none' } : { top: '100%', ease: 'none' }, 0);
-    });
-  }
-
-  /* ===== FAQ: answers open smoothly ===== */
+  /* ===== FAQ opens smoothly ===== */
   $$('.qa').forEach(d => {
     const sum = $('summary', d), body = $('.qa-a', d);
     sum.addEventListener('click', e => {
       if (reduce || !body.animate) return;
       e.preventDefault();
-      if (d.open) { const h = body.offsetHeight; body.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' }).onfinish = () => { d.open = false; }; }
-      else { d.open = true; const h = body.offsetHeight; body.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.23,1,.32,1)' }); }
+      if (d.open) body.animate([{ height: body.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' }).onfinish = () => { d.open = false; };
+      else { d.open = true; body.animate([{ height: '0px', opacity: 0 }, { height: body.offsetHeight + 'px', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.23,1,.32,1)' }); }
     });
   });
-  if (G) gsap.from('.qa', { y: 24, opacity: 0, duration: .6, ease: 'power3.out', stagger: .06, scrollTrigger: { trigger: '.qas', start: 'top 85%', once: true } });
 
-  /* ===== form: errors named in text with a focusable summary, then a WhatsApp hand-off ===== */
+  /* ===== form ===== */
   const qf = $('#qf');
-  if (qf) {
-    const live = document.createElement('p'); live.className = 'sr'; live.setAttribute('aria-live', 'polite'); live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)'; qf.append(live);
-    const okContact = v => /^\+?[\d\s()-]{7,}$/.test(v.trim()) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
-    const fe = { 'f-name': '#e-name', 'f-biz': '#e-biz', 'f-contact': '#e-contact' };
-    qf.addEventListener('input', e => { const id = e.target.id; if (fe[id] && e.target.value.trim() && (id !== 'f-contact' || okContact(e.target.value))) { $(fe[id]).textContent = ''; e.target.setAttribute('aria-invalid', 'false'); } if (e.target.name === 'need') $('#e-need').textContent = ''; });
-    qf.addEventListener('submit', e => {
-      e.preventDefault();
-      const name = $('#f-name'), biz = $('#f-biz'), ct = $('#f-contact'), needs = $$('#needs input:checked').map(i => i.value);
-      const errs = [[name, '#e-name', name.value.trim() ? '' : 'What should we call you?'],
-        [biz, '#e-biz', biz.value.trim() ? '' : 'What’s the business called? “My shop” is fine.'],
-        [$('#needs input'), '#e-need', needs.length ? '' : 'Pick at least one. “Not sure yet” counts.'],
-        [ct, '#e-contact', okContact(ct.value) ? '' : 'Add a WhatsApp number or an email we can reply to.']];
-      let first = null;
-      errs.forEach(([el, eid, msg]) => { $(eid).textContent = msg; if (el.type !== 'checkbox') el.setAttribute('aria-invalid', String(!!msg)); if (msg && !first) first = el; });
-      const sum = $('#errSum'), bad = errs.filter(x => x[2]);
-      sum.hidden = !bad.length; $('ul', sum).innerHTML = '';
-      bad.forEach(([el, , msg]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + (el.id || 'needs'); a.textContent = msg; a.addEventListener('click', ev => { ev.preventDefault(); el.focus(); }); li.append(a); $('ul', sum).append(li); });
-      if (first) { sum.focus(); live.textContent = 'Please check the highlighted fields.'; if (G) gsap.fromTo(qf, { x: 0 }, { x: 8, duration: .06, yoyo: true, repeat: 5, ease: 'none', clearProps: 'x' }); return; }
-      const site = $('#f-site').value.trim();
-      const how = $('#f-how').value;
-      const msg = `Hi Click & Grow! I'm ${name.value.trim()} from ${biz.value.trim()}. I need: ${needs.join(', ')}.${site ? ' My current site: ' + site : ''}${how ? ' Found you via: ' + how + '.' : ''} Reach me at ${ct.value.trim()}.`;
-      $('#doneWa').href = 'https://wa.me/8801732508485?text=' + encodeURIComponent(msg);
-      $('#doneT').textContent = `Message ready, ${name.value.trim().split(/\s+/)[0]}.`;
-      $('#qfBody').hidden = true; const done = $('#done'); done.hidden = false; done.focus();
-      live.textContent = 'Message ready. This page is a preview, so nothing was sent yet.';
-      if (G) {
-        gsap.from(done.children, { y: 24, opacity: 0, duration: .5, stagger: .08, ease: 'back.out(1.8)' });
-        const r = done.getBoundingClientRect(), cols = ['#006A4E', '#FFC72C', '#EE4266', '#1C1A17', '#5AB8F0'];
-        for (let i = 0; i < 36; i++) {
-          const c = document.createElement('i'); c.className = 'confetti'; c.style.background = pick(cols); document.body.append(c);
-          gsap.fromTo(c, { x: r.left + r.width / 2, y: r.top + 80, rotation: 0 },
-            { x: `+=${rand(-260, 260)}`, y: `+=${rand(-240, 120)}`, rotation: rand(-540, 540), opacity: 0, duration: rand(1.1, 1.8), ease: 'power2.out', onComplete: () => c.remove() });
-        }
-      }
-    });
-  }
+  const live = document.createElement('p'); live.className = 'sr'; live.setAttribute('aria-live', 'polite'); qf.append(live);
+  const okC = v => /^\+?[\d\s()-]{7,}$/.test(v.trim()) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+  const fe = { 'f-name': '#e-name', 'f-biz': '#e-biz', 'f-contact': '#e-contact' };
+  qf.addEventListener('input', e => { const id = e.target.id; if (fe[id] && e.target.value.trim() && (id !== 'f-contact' || okC(e.target.value))) { $(fe[id]).textContent = ''; e.target.setAttribute('aria-invalid', 'false'); } if (e.target.name === 'need') $('#e-need').textContent = ''; });
+  qf.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#f-name'), biz = $('#f-biz'), ct = $('#f-contact'), needs = $$('#needs input:checked').map(i => i.value);
+    const errs = [[name, '#e-name', name.value.trim() ? '' : 'What should we call you?'],
+      [biz, '#e-biz', biz.value.trim() ? '' : 'What’s the business called?'],
+      [$('#needs input'), '#e-need', needs.length ? '' : 'Pick at least one. “Not sure yet” counts.'],
+      [ct, '#e-contact', okC(ct.value) ? '' : 'Add a WhatsApp number or an email we can reply to.']];
+    errs.forEach(([el, id, m]) => { $(id).textContent = m; if (el.type !== 'checkbox') el.setAttribute('aria-invalid', String(!!m)); });
+    const sum = $('#errSum'), bad = errs.filter(x => x[2]);
+    sum.hidden = !bad.length; $('ul', sum).innerHTML = '';
+    bad.forEach(([el, , m]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + (el.id || 'needs'); a.textContent = m; a.addEventListener('click', ev => { ev.preventDefault(); el.focus(); }); li.append(a); $('ul', sum).append(li); });
+    if (bad.length) { sum.focus(); live.textContent = 'Please check the highlighted fields.'; return; }
+    const msg = `Hi Click & Grow! I'm ${name.value.trim()} from ${biz.value.trim()}. I need: ${needs.join(', ')}. Reach me at ${ct.value.trim()}.`;
+    $('#doneWa').href = 'https://wa.me/8801732508485?text=' + encodeURIComponent(msg);
+    $('#doneT').textContent = `Message ready, ${name.value.trim().split(/\s+/)[0]}.`;
+    $('#qfBody').hidden = true; const done = $('#done'); done.hidden = false; done.focus();
+    live.textContent = 'Message ready. This page is a preview, so nothing was sent yet.';
+    if (G) { gsap.from('.done-sign', { rotationX: 90, duration: .7, ease: 'back.out(2)' }); gsap.from(['#doneT', '.done p:not(.done-sign)', '#doneWa'], { y: 18, opacity: 0, duration: .5, stagger: .08, delay: .2 }); }
+  });
 
-  /* ===== phone bar: after the hero, hidden while the form is on screen ===== */
+  /* ===== phone bar ===== */
   const pbar = $('#pbar');
   if ('IntersectionObserver' in window) {
-    let pastHero = false, atForm = false;
-    const upd = () => pbar.classList.toggle('show', pastHero && !atForm);
-    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; upd(); }).observe($('.hero'));
-    new IntersectionObserver(([e]) => { atForm = e.isIntersecting; upd(); }, { threshold: .15 }).observe($('#quote'));
+    let past = false, atQ = false; const upd = () => pbar.classList.toggle('show', past && !atQ);
+    new IntersectionObserver(([e]) => { past = !e.isIntersecting; upd(); }).observe($('.hero'));
+    new IntersectionObserver(([e]) => { atQ = e.isIntersecting; upd(); }, { threshold: .15 }).observe($('#quote'));
   }
 
-  /* ===== googly eyes: every pupil on the page looks at the pointer ===== */
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const pupils = $$('.pupil').map(el => ({ el, cx: +el.getAttribute('cx'), cy: +el.getAttribute('cy'), svg: el.ownerSVGElement }));
-  if (!reduce) {
-    let px = innerWidth / 2, py = innerHeight / 3, queued = false;
-    const look = () => {
-      queued = false;
-      pupils.forEach(p => {
-        const r = p.svg.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-        const vb = p.svg.viewBox.baseVal, k = r.width / vb.width;
-        const ex = r.left + (p.cx - vb.x) * k, ey = r.top + (p.cy - vb.y) * k, a = Math.atan2(py - ey, px - ex);
-        const d = Math.min(1, Math.hypot(px - ex, py - ey) / 300) * (p.el.getAttribute('r') > 3 ? 5 : 2.4);
-        p.el.setAttribute('transform', `translate(${(Math.cos(a) * d).toFixed(2)} ${(Math.sin(a) * d).toFixed(2)})`);
-      });
-    };
-    addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(look); } }, { passive: true });
-    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(look); } }, { passive: true });
-    // blinking, at random, one eye pair at a time
-    if (G) {
-      const pairs = $$('svg').filter(sv => sv.querySelector('.eye')).map(sv => $$('.eye', sv));
-      const blink = () => { const pr = pick(pairs); gsap.fromTo(pr, { scaleY: 1 }, { scaleY: .1, duration: .07, yoyo: true, repeat: 1, transformOrigin: '50% 50%', ease: 'none' }); gsap.delayedCall(rand(.6, 2.2), blink); };
-      if (pairs.length) gsap.delayedCall(1.5, blink);
-    }
-  }
-
-  /* ===== hero easter eggs: tap the owner for a quip, tap the visitor counter to add yourself ===== */
-  const QUIPS = ['Is that… Comic Sans?', 'Why is it spinning?', 'My cousin said “two days”.', 'Who chose this font?', 'I can hear the dial-up.', 'Is the hamster load-bearing?'];
-  const ownerEl = $('.h-owner'), sayBad = $('.s-bad');
-  ownerEl.addEventListener('click', () => {
-    if (scene.classList.contains('is-fixed')) { $('.s-good').textContent = pick(['Oh. Oh, that’s nice.', 'Customers will love this.', 'Finally, prices!', 'I could cry.']); }
-    else sayBad.textContent = pick(QUIPS);
-    if (G) { gsap.fromTo('.say', { scale: .6, rotation: -6 }, { scale: 1, rotation: 0, duration: .45, ease: 'back.out(2.6)' }); gsap.fromTo(ownerEl, { y: 0 }, { y: -16, duration: .16, yoyo: true, repeat: 1 }); }
-  });
-  const digits = $('.site .digits'); let visits = 17;
-  $('.site [data-k="counter"]').addEventListener('click', () => {
-    visits++; digits.textContent = String(visits).padStart(6, '0');
-    if (visits === 20) toast('Visitor number 20. You win nothing. Congratulations.');
-    if (G) gsap.fromTo(digits, { scale: 1.3 }, { scale: 1, duration: .3, transformOrigin: '50% 50%', ease: 'back.out(3)' });
-  });
-  if (G) loops.push(gsap.to('.eq', { rotation: -2, y: -4, yoyo: true, repeat: -1, duration: 1.4, ease: 'sine.inOut' }));
-
-  /* ===== a little toast, used by the easter eggs ===== */
-  let toastT;
-  function toast(msg) {
-    let t = $('.toast'); if (!t) { t = document.createElement('p'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
-    t.textContent = msg; t.hidden = false; clearTimeout(toastT);
-    if (G) gsap.fromTo(t, { y: 30, opacity: 0, xPercent: -50, x: 0 }, { y: 0, opacity: 1, duration: .4, ease: 'back.out(2)' });
-    toastT = setTimeout(() => { t.hidden = true; }, 3400);
-  }
-  /* type "price" anywhere (outside a field) */
-  let typed = '';
-  addEventListener('keydown', e => {
-    if (e.target.closest('input,textarea,select')) return;
-    typed = (typed + e.key.toLowerCase()).slice(-5);
-    if (typed === 'price') { toast('No need to DM. The prices are written on this page, like a proper shop.'); $('#plans').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
-  });
-
-  /* ===== sparkle trail on desktop pointers ===== */
-  if (fine && G) {
-    let last = 0; const cols = ['#FFC72C', '#EE4266', '#006A4E', '#5AB8F0'];
-    addEventListener('pointermove', e => {
-      const now = performance.now(); if (now - last < 45 || e.target.closest('input,select,.qf')) return; last = now;
-      const sp = document.createElement('i'); sp.className = 'spark';
-      sp.innerHTML = `<svg viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="${pick(cols)}"/></svg>`;
-      document.body.append(sp);
-      gsap.fromTo(sp, { x: e.clientX, y: e.clientY, scale: rand(.5, 1), rotation: 0, opacity: 1 },
-        { x: `+=${rand(-24, 24)}`, y: `+=${rand(10, 40)}`, rotation: rand(-180, 180), scale: 0, opacity: 0, duration: rand(.6, .9), ease: 'power2.out', onComplete: () => sp.remove() });
-    }, { passive: true });
-  }
-
-  /* ===== magnetic big buttons ===== */
-  if (fine && G) $$('.btn.big, .fix').forEach(b => {
-    const xTo = gsap.quickTo(b, 'x', { duration: .4, ease: 'power3.out' }), yTo = gsap.quickTo(b, 'y', { duration: .4, ease: 'power3.out' });
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .22); yTo((e.clientY - r.top - r.height / 2) * .35); });
-    b.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
-  });
-
-  /* ===== doodles draw themselves next to the headings ===== */
-  if (G) $$('.doodle path').forEach(d => gsap.fromTo(d, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', scrollTrigger: { trigger: d.closest('.sec-h'), start: 'top 85%', once: true } }));
-
-  /* ===== word band: drifts on its own, speeds up and leans with the scroll ===== */
-  const bands = $$('.band-in');
-  if (G && bands.length) {
-    const st = bands.map((el, i) => ({ el, x: i ? -el.scrollWidth / 2 : 0, dir: i ? 1 : -1, w: el.scrollWidth / 2 }));
-    let vel = 0, skew = 0;
-    ScrollTrigger.create({ trigger: '.band', start: 'top bottom', end: 'bottom top', onUpdate: s => { vel = s.getVelocity(); } });
-    gsap.ticker.add(() => {
-      const boost = 1 + Math.min(Math.abs(vel) / 180, 12);
-      skew += ((Math.max(-12, Math.min(12, vel / 140))) - skew) * .12; vel *= .9;
-      st.forEach(b => { b.x += b.dir * .6 * boost; if (b.x <= -b.w) b.x += b.w; if (b.x > 0) b.x -= b.w; b.el.style.transform = `translate3d(${b.x}px,0,0) skewX(${(-skew * b.dir).toFixed(2)}deg)`; });
-    });
-  }
-
-  /* ===== the gang: bob, jump on hover, say their line on tap ===== */
-  $$('.mate').forEach((m, i) => {
-    const art = $('.bob', m);
-    if (G) {
-      loops.push(gsap.to(art, { y: -6, yoyo: true, repeat: -1, duration: rand(1.1, 1.6), ease: 'sine.inOut', delay: i * .15 }));
-      m.addEventListener('pointerenter', () => gsap.fromTo($('.blob', m), { y: 0, scaleY: 1 }, { keyframes: [{ scaleY: .86, y: 6, duration: .1 }, { scaleY: 1.08, y: -26, duration: .2, ease: 'power2.out' }, { scaleY: 1, y: 0, duration: .45, ease: 'bounce.out' }], transformOrigin: '50% 100%' }));
-    }
-    const talk = () => { $$('.mate.talk').forEach(o => o !== m && o.classList.remove('talk')); m.classList.toggle('talk'); };
-    m.addEventListener('click', talk);
-    m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); talk(); } });
-    if (fine) m.addEventListener('pointerleave', () => m.classList.remove('talk'));
-  });
-  if (G) {
-    gsap.from('.mate', { y: 80, rotation: () => rand(-5, 5), opacity: 0, duration: .8, ease: 'back.out(1.5)', stagger: .09, scrollTrigger: { trigger: '.gang', start: 'top 85%', once: true } });
-    gsap.from('.stats li', { y: 30, opacity: 0, duration: .5, stagger: .1, ease: 'back.out(2)', scrollTrigger: { trigger: '.stats', start: 'top 88%', once: true,
-      onEnter: () => $$('.stats b').forEach(b => { if (!/^\d+$/.test(b.dataset.count)) return; const o = { v: 0 }, t = +b.dataset.count; gsap.to(o, { v: t, duration: 1, onUpdate: () => { b.textContent = Math.round(o.v); } }); }) } });
-  }
-
-  /* ===== comparison: rows land, the losing answers wobble, ours lights up ===== */
-  if (G) {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '.cmp', start: 'top 72%', once: true } });
-    tl.from('.cmp-head .cmp-blob', { y: 60, scale: .6, duration: .6, ease: 'back.out(2)', stagger: .12 })
-      .from('.cmp-row:not(.cmp-head)', { x: -30, opacity: 0, duration: .45, ease: 'power3.out', stagger: .1 }, '-=.2')
-      .from('.cmp .bad, .cmp .meh', { rotation: () => rand(-2.5, 2.5), duration: .3, ease: 'back.out(3)', stagger: .03 }, '-=.3')
-      .fromTo('.cmp .us:not(.cmp-head .us)', { backgroundColor: 'rgba(255,199,44,.9)' }, { backgroundColor: '#E3F2EC', duration: .6, stagger: .08, clearProps: 'backgroundColor' }, '-=.2')
-      .from('.cmp .us svg:not(.cmp-blob)', { scale: 0, rotation: -90, duration: .4, ease: 'back.out(3)', stagger: .08 }, '<');
-    loops.push(gsap.to('.cmp-head .us .bob', { y: -5, yoyo: true, repeat: -1, duration: .9, ease: 'sine.inOut' }));
-  }
-
-  /* ===== footer: one random fact per visit ===== */
-  const fact = $('#fact'); fact.textContent = pick(["No websites were harmed in the making of this page. Several were roasted.", "This page has zero spinning globes. We checked twice.", "Our designer once fixed the spacing on a restaurant menu while eating there. Uninvited.", "Comic Sans was considered for this footer, then politely declined.", "Somewhere, a visitor counter just hit 18. Congratulations to everyone involved.", "Office rule 4: whoever breaks the website buys the samosas.", "Office rule 7: nobody says “make it pop” after 6 pm.", "Biscuit the pigeon has approved this footer. He approves everything."]); fact.hidden = false;
-
-  root.classList.remove('pending');
+  const fact = $('#fact'); fact.textContent = pick(["This website has been open since you arrived. Not to brag.", "No shop signs were flipped by hand in the making of this page.", "Our office plant has been “almost dead” for two years. Like most websites we fix.", "We tried writing CLOSED on the footer. It felt wrong."]); fact.hidden = false;
   if (G) addEventListener('load', () => ScrollTrigger.refresh());
 })();
 </script>
