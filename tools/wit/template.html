@@ -103,9 +103,6 @@ button{font:inherit;color:inherit}
 .lede{margin-top:24px;font-size:clamp(18px,1.7vw,22px);max-width:34ch;color:var(--ink-2)}
 .lede b{color:var(--ink)}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.perks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 0;padding:0;list-style:none;font-weight:700;font-size:15px}
-.perks li{display:flex;align-items:center;gap:7px}
-.perks svg{width:18px;height:18px;color:var(--green)}
 .scene{position:relative;padding-bottom:64px}
 .site{width:100%;height:auto;overflow:visible;filter:drop-shadow(8px 8px 0 var(--ink))}
 .site text{font-family:var(--body)}
@@ -147,7 +144,7 @@ button{font:inherit;color:inherit}
 .fix-hint svg{width:44px;height:26px;transform:scaleX(-1)}
 .scene.is-fixed .fix-hint{opacity:0;transition:opacity .3s}
 .note{position:absolute;right:2%;top:-58px;font:700 20px/1.05 var(--hand);color:var(--ink-2);transform:rotate(3deg);text-align:right;max-width:200px}
-.pending .hero h1 .w>span,.pending .lede,.pending .cta,.pending .perks,.pending .scene{opacity:0}
+.pending .hero h1 .w>span,.pending .lede,.pending .cta,.pending .scene{opacity:0}
 
 /* ---------------------------------------------------------------- ticker */
 .ticker{display:flex;align-items:stretch;background:var(--ink);color:var(--paper);overflow:hidden;font:700 17px/1.3 var(--body)}
@@ -213,7 +210,8 @@ button{font:inherit;color:inherit}
 .ph-shop{background:var(--white);transform:translateX(0)}
 .ph-url{font:700 12px/1 var(--body);color:var(--ink-2);text-align:center;background:var(--paper);border-radius:9px;padding:8px;margin-bottom:12px}
 .ph-prod{display:grid;gap:8px;border:2px solid var(--ink);border-radius:16px;padding:12px}
-.ph-img{height:130px;border-radius:10px;background:radial-gradient(circle at 50% 60%,var(--sun) 0 34%,transparent 35%),var(--green-l)}
+.ph-img{display:grid;place-items:center;height:130px;border-radius:10px;background:var(--green-l)}
+.ph-img svg{width:84px;height:84px;color:var(--sun)}
 .ph-prod b{font-size:19px}
 .ph-price{font:900 30px/1 var(--body)}
 .ph-order{display:block;text-align:center;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:12px;font-weight:800}
@@ -442,6 +440,125 @@ button{font:inherit;color:inherit}
 .cmp .bad,.cmp .meh{color:var(--ink-2)}
 .cmp-cta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:32px}
 
+/* ---------------------------------------------------------------- trade picker (hero): the page rewrites itself */
+.tpick{margin:28px 0 0;padding:0;border:0;min-width:0}
+.cta{align-items:center}
+.roast-link{font-size:17px}
+.tpick legend{padding:0;margin-bottom:10px;font:800 14px/1 var(--body);letter-spacing:.1em;text-transform:uppercase}
+.tchips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;max-width:560px}
+.tchip{position:relative;display:flex}
+.tchip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tchip span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px;padding:8px 2px 7px;border:2px solid var(--ink);border-radius:14px;background:var(--white);font:700 13px/1 var(--body);box-shadow:2px 2px 0 var(--ink);pointer-events:none;transition:transform .18s var(--out),box-shadow .18s var(--out),background-color .2s,color .2s}
+.tchip svg{width:36px;height:36px;padding:2px;border-radius:50%;background:var(--paper);color:var(--sun);flex:none}
+.tchip input:checked+span{background:var(--ink);color:var(--paper);box-shadow:0 0 0 var(--ink);transform:translate(2px,2px)}
+.tchip input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.tchip:hover input:not(:checked)+span{background:var(--sun-l);transform:translate(-1px,-2px);box-shadow:3px 4px 0 var(--ink)}}
+.t-joke{margin-top:12px;font:700 23px/1.15 var(--hand);color:var(--ink-2);max-width:36ch;min-height:2.3em}
+.pending .tpick{opacity:0}
+
+/* ---------------------------------------------------------------- small business bingo */
+.bingo-sec{background:var(--green);color:var(--white);border-block:var(--b) solid var(--ink);overflow-x:clip}
+.bingo-sec .sec-h p{color:var(--paper)}
+.bingo-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(28px,5vw,72px);align-items:center}
+.bg-react{display:flex;align-items:flex-end;gap:12px;margin-bottom:30px}
+.bg-stage{flex:none;width:128px;height:128px;border-radius:50%;background:var(--paper);border:var(--b) solid var(--ink);overflow:hidden;display:grid;place-items:end center;box-shadow:4px 4px 0 var(--ink)}
+.bg-owner{width:118px;height:auto;margin-bottom:-8px;overflow:visible}
+.bg-say{position:relative;margin-bottom:54px;background:var(--white);color:var(--ink);border:var(--b) solid var(--ink);border-radius:18px;padding:12px 16px;font:700 24px/1.12 var(--hand);box-shadow:4px 4px 0 var(--ink);max-width:22ch;transform-origin:0 100%}
+.bg-say::after{content:"";position:absolute;left:-11px;bottom:14px;width:16px;height:16px;background:var(--white);border:solid var(--ink);border-width:0 0 var(--b) var(--b);transform:rotate(45deg)}
+.card{position:relative;background:var(--white);color:var(--ink);border:var(--b) solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:16px;transform:rotate(1.2deg)}
+.card-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 0;text-align:center;font:900 clamp(34px,4vw,52px)/1 var(--body);font-stretch:122%}
+.card-top span:nth-child(2){color:var(--sun)}
+.card-note{text-align:center;font:700 20px/1 var(--hand);color:var(--ink-2);margin:8px 0 12px}
+.sq-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sq-grid li{display:flex}
+.sq{position:relative;display:grid;place-items:center;width:100%;min-height:clamp(104px,10.5vw,142px);padding:12px 10px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font:800 clamp(14px,1.25vw,17px)/1.2 var(--body);text-align:center;text-wrap:balance;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .18s var(--out),background-color .2s}
+.sq-t{position:relative;z-index:1}
+.dab{position:absolute;inset:7% 9%;border-radius:50%;background:rgba(232,69,44,.26);border:5px solid rgba(200,54,31,.5);opacity:0;pointer-events:none}
+.sq[aria-pressed="true"] .dab,.sq.free .dab{opacity:1}
+.sq[aria-pressed="true"]{background:var(--white)}
+@media (hover:hover){.sq[aria-pressed="false"]:hover{background:var(--sun-l);transform:translateY(-2px)}}
+.sq:active{transform:scale(.96)}
+.sq.free{cursor:default;background:var(--sun-l);font-weight:700}
+.sq.free b{display:block;font:900 1.6em/1 var(--body);font-stretch:122%;color:var(--green);margin-bottom:4px}
+.sq.win{background:var(--green-l);border-color:var(--green)}
+.card-score{margin-top:12px;text-align:center;font:800 16px/1 var(--body)}
+.card-score span{font-variant-numeric:tabular-nums}
+.bg-burst{position:absolute;left:50%;top:50%;margin:0;font:900 clamp(64px,9vw,124px)/1 var(--body);font-stretch:125%;color:var(--sun);-webkit-text-stroke:3px var(--ink);text-shadow:6px 6px 0 var(--ink);transform:translate(-50%,-50%) rotate(-8deg);opacity:0;pointer-events:none;white-space:nowrap}
+
+/* ---------------------------------------------------------------- the "price?" tax */
+.tax{background:var(--white);overflow-x:clip}
+.tax-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,4vw,56px);align-items:start}
+.tax-in{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;background:var(--paper);border:var(--b) solid var(--ink);border-radius:20px;padding:24px;box-shadow:var(--sh)}
+.rng-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.rng label{font-weight:800;font-size:17px;line-height:1.25}
+.rng output{font:900 22px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--green);white-space:nowrap}
+.rng input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:34px;margin:0;background:none;cursor:pointer;touch-action:pan-y;--f:20%}
+.rng input[type=range]::-webkit-slider-runnable-track{height:14px;border:2px solid var(--ink);border-radius:999px;background:linear-gradient(var(--green),var(--green)) 0 0/var(--f) 100% no-repeat,var(--white)}
+.rng input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink);transition:transform .15s var(--out)}
+.rng input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+.rng input[type=range]::-moz-range-track{height:10px;border:2px solid var(--ink);border-radius:999px;background:var(--white)}
+.rng input[type=range]::-moz-range-progress{height:10px;border:2px solid var(--ink);border-radius:999px;background:var(--green)}
+.rng input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.rng input[type=range]:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.tx-money{display:flex;border:var(--b) solid var(--ink);border-radius:14px;background:var(--white);overflow:hidden}
+.tx-money span{display:flex;align-items:center;padding:0 14px;background:var(--sun-l);border-right:2px solid var(--ink);font-weight:900}
+.tx-money input{flex:1;min-width:0;width:100%;min-height:52px;border:0;padding:10px 14px;background:none;color:var(--ink);font:800 20px var(--body)}
+.tx-money:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.tx-money input:focus{outline:none}
+.tx-fine{font:700 21px/1.1 var(--hand);color:var(--ink-2)}
+.tx-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tx-tile{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:var(--b) solid var(--ink);border-radius:18px;padding:16px;box-shadow:4px 4px 0 var(--ink)}
+.tx-tile.hot{background:var(--green);color:var(--white)}
+.tx-k{font:800 13px/1.25 var(--body);letter-spacing:.04em;text-transform:uppercase}
+.tx-big b{display:inline-block;font:900 clamp(40px,4.4vw,62px)/1 var(--body);font-stretch:92%;font-variant-numeric:tabular-nums}
+.tx-joke{font-size:15px;line-height:1.35;color:var(--ink-2)}
+.tx-tile.hot .tx-joke{color:var(--paper)}
+.street-wrap{position:relative;margin-top:16px;border:var(--b) solid var(--ink);border-radius:18px;background:var(--sun-l);padding:12px 12px 8px;overflow:hidden}
+.street{width:100%;height:auto;overflow:visible}
+.street text{font-family:var(--body)}
+.street .st-sign{font:900 17px var(--body);fill:var(--ink)}
+.street .st-comic{font:700 12px "Comic Neue","Comic Sans MS",cursive;fill:#C00}
+.street .st-hand{font:700 14px var(--hand);fill:var(--ink)}
+.street .st-nd{font:900 12px var(--body);letter-spacing:.16em;fill:var(--paper)}
+.street .st-tag{font:900 15px var(--body);fill:#fff}
+.street .st-open{font:900 11px var(--body);letter-spacing:.14em;fill:var(--ink)}
+.street .st-k{font:700 9px var(--body);fill:var(--ink-2)}
+.street .st-n{font:900 13px var(--body);fill:var(--ink);font-variant-numeric:tabular-nums}
+.street .wq-t{font:800 11px var(--body);fill:var(--ink)}
+.wk-x{display:none}
+.g .wk-x{display:inline}
+html:not(.g) .wk:not(:first-child) .wq{display:none}
+@keyframes leg{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+.street .lg{transform-box:fill-box;transform-origin:50% 0}
+.street.walk .lg{animation:leg .26s ease-in-out infinite alternate}
+.street.walk .lg2{animation-direction:alternate-reverse}
+.street-cap{text-align:right;font:700 19px/1 var(--hand);color:var(--ink-2);margin-top:2px}
+.tax-cta{margin-top:24px}
+
+/* ---------------------------------------------------------------- the receipt */
+.rc-sec{background:var(--green-l)}
+.rc-sec .sec-h p{color:var(--ink)}
+.rc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(28px,5vw,72px);align-items:start}
+.rc-cta{margin-top:30px}
+.printer{position:relative;width:100%;max-width:420px;margin-inline:auto}
+.slot{position:relative;z-index:2;height:28px;border-radius:14px;background:var(--ink);box-shadow:inset 0 -8px 0 #000}
+.paper-win{margin:-14px 16px 0;overflow:hidden;filter:drop-shadow(6px 6px 0 var(--ink))}
+.paper{position:relative;background:var(--white);padding:34px 24px 36px;font:600 15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--ink);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
+.rc-shop{text-align:center;font:900 24px/1 var(--body);font-stretch:120%;letter-spacing:.06em}
+.rc-meta{text-align:center;font-size:12px;color:var(--ink-2);margin:6px 0 14px;padding-bottom:12px;border-bottom:2px dashed var(--ink)}
+.rc-lines{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.rc-lines li{display:flex;align-items:baseline;gap:6px}
+.rc-lines i{flex:1;min-width:10px;border-bottom:2px dotted #B9A58D;transform:translateY(-4px)}
+.rc-lines b{font-weight:800;text-align:right}
+.rc-lines li.f b{color:var(--green)}
+.rc-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:2px dashed var(--ink);font-weight:800;font-size:16px;text-transform:uppercase}
+.rc-total b{font-size:24px}
+.rc-thanks{text-align:center;margin-top:16px;font-size:13px}
+.rc-bar{width:150px;height:40px;margin:22px auto 0}
+.rc-stamp{position:absolute;left:50%;bottom:36px;width:max-content;margin-left:-104px;padding:6px 12px;border:4px solid var(--green);border-radius:10px;color:var(--green);background:rgba(255,255,255,.8);font:900 22px/1 var(--body);font-stretch:112%;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-7deg)}
+.close-trade{margin-top:16px;font:700 clamp(26px,2.6vw,32px)/1.15 var(--hand);color:var(--sun-l);max-width:24ch}
+
 /* ---------------------------------------------------------------- select */
 .fld select{width:100%;min-height:54px;padding:12px 16px;border:var(--b) solid var(--ink);border-radius:14px;background:var(--paper);font:500 17px var(--body);color:var(--ink);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
 
@@ -461,6 +578,10 @@ button{font:inherit;color:inherit}
   .doodle{right:0;top:-48px;width:56px;height:56px}
   .eq{left:0;top:-30px}
   .chat-grid{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+  .bingo-grid,.tax-grid,.rc-grid{grid-template-columns:minmax(0,1fr)}
+  .card{max-width:620px;width:100%;margin-inline:auto;transform:none}
+  .bg-react{margin-bottom:22px}
+  .bg-say{margin-bottom:40px}
 }
 @media (max-width:760px){
   :root{--head:60px}
@@ -495,6 +616,7 @@ button{font:inherit;color:inherit}
   .msg{font-size:13px;padding:7px 11px}
   .msgs{gap:6px}
   .ph-img{height:90px}
+  .ph-img svg{width:60px;height:60px}
   .ph-price{font-size:24px}
   .bed{width:98px;left:0;bottom:-8px}
   .zz{font-size:22px;top:-22px}
@@ -530,17 +652,47 @@ button{font:inherit;color:inherit}
   .foot-links{justify-items:start}
   .foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 }
+@media (max-width:760px){
+  .tchips{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tchip span{min-height:66px}
+  .roast-link{justify-content:center}
+  .t-joke{font-size:21px}
+  .bg-stage{width:96px;height:96px}
+  .bg-owner{width:90px}
+  .bg-say{font-size:20px;padding:10px 12px;margin-bottom:30px}
+  .bingo-copy .btn{width:100%;justify-content:center}
+  .card{padding:10px;box-shadow:5px 5px 0 var(--ink)}
+  .sq-grid{gap:6px}
+  .sq{min-height:104px;padding:8px 5px;font-size:13px;border-radius:10px}
+  .sq.free .sq-t{font-size:12px}
+  .card-note{font-size:18px}
+  .tax-in{padding:18px}
+  .tx-res{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tx-tile{padding:12px}
+  .tx-tile.hot{grid-column:1/-1}
+  .tx-k{font-size:12px}
+  .tx-big b{font-size:40px}
+  .tx-joke{font-size:14px}
+  .street-wrap{padding:8px 6px 6px}
+  .street-cap{font-size:17px}
+  .tax-cta .btn{width:100%;justify-content:center;white-space:normal;text-align:center}
+  .paper{padding:26px 16px 32px;font-size:13px}
+  .paper-win{margin-inline:10px}
+  .rc-stamp{font-size:18px;margin-left:-86px}
+  .rc-cta .btn{width:100%;justify-content:center}
+}
 @media (max-width:380px){.fix-hint{display:none}.evr-tabs button{padding:8px 9px}}
 </style>
 
 <body>
+%%ICONS%%
 <a class="skip" href="#main">Skip to content</a>
 <div class="prog" aria-hidden="true"></div>
 <header class="head">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Click and Grow, home">%%LOGO%%<span translate="no">Click<span class="amp">&amp;</span>Grow</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#gang">The gang</a><a href="#compare">Why us</a><a href="#plans">Prices</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+      <a href="#bingo">Bingo</a><a href="#tax">The “price?” tax</a><a href="#gang">The gang</a><a href="#plans">Prices</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-ink" href="%%WA%%" target="_blank" rel="noopener" data-alt="We’re nice">%%WA_ICO%%<span>WhatsApp us</span></a>
   </div>
@@ -555,13 +707,9 @@ button{font:inherit;color:inherit}
         <p class="lede">We build <b>websites, online shops and ads</b> for small businesses. They look like what you asked for. The price is agreed before we start, and it stays put.</p>
         <div class="cta">
           <a class="btn btn-y big" href="#quote" data-alt="Fix my website">%%ARROW%%<span>Get my fixed quote</span></a>
-          <a class="btn btn-ghost big" href="#quote" data-roast data-alt="Be gentle. Or don’t">%%ARROW%%<span>Roast my website, free</span></a>
+          <a class="link roast-link" href="#quote" data-roast>Or roast my current website, free</a>
         </div>
-        <ul class="perks">
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Free logo</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Free Google set-up</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Pay in parts</li>
-        </ul>
+        %%PICKER%%
       </div>
       <div class="hero-art">
         <p class="eq" aria-hidden="true">Your shop <i>+</i> a proper website <i>=</i> fewer “price?” DMs</p>
@@ -573,12 +721,34 @@ button{font:inherit;color:inherit}
   <!-- ===== TICKER: overheard in client meetings (shuffled every visit) ===== -->
   %%TICKER%%
 
+  <!-- ===== SMALL BUSINESS BINGO (tap the squares that are true) ===== -->
+  <section class="sec bingo-sec" id="bingo" aria-labelledby="t-bingo">
+    <div class="wrap bingo-grid">
+      <div class="bingo-copy">
+        <div class="sec-h">%%D_STAR2%%<h2 id="t-bingo" data-split>Small business bingo</h2>
+          <p>Tap every square that’s true for you. No judgement. Okay, a tiny bit of judgement.</p></div>
+        %%BINGO_REACT%%
+        <a class="btn btn-ghost big" href="#quote" id="bgCta" data-alt="Make it a blackout">%%ARROW%%<span>Fix my bingo card</span></a>
+      </div>
+      %%BINGO_CARD%%
+    </div>
+  </section>
+
   <!-- ===== EXPECTATION VS REALITY ===== -->
   <section class="sec" id="evr" aria-labelledby="t-evr">
     <div class="wrap">
       <div class="sec-h">%%D_STAR%%<h2 id="t-evr" data-split>Expectation vs reality</h2>
         <p>Every business owner has a folder of these. Here’s what each one is quietly costing you.</p></div>
       <div class="evrs">%%EVR%%</div>
+    </div>
+  </section>
+
+  <!-- ===== THE "PRICE?" TAX: sliders, sums, and customers walking next door ===== -->
+  <section class="sec tax" id="tax" aria-labelledby="t-tax">
+    <div class="wrap">
+      <div class="sec-h">%%D_BOLT2%%<h2 id="t-tax" data-split>What “price?” is really costing you</h2>
+        <p>Every “price?” message costs you a minute. Some cost you the sale. Move the sliders and see what yours add up to.</p></div>
+      %%TAX%%
     </div>
   </section>
 
@@ -618,6 +788,16 @@ button{font:inherit;color:inherit}
     </div>
   </section>
 
+  <!-- ===== THE RECEIPT: what comes with every quote ===== -->
+  <section class="sec rc-sec" id="free" aria-labelledby="t-rc">
+    <div class="wrap rc-grid">
+      <div class="sec-h">%%D_ARROW2%%<h2 id="t-rc" data-split>No surprises. Here’s the receipt.</h2>
+        <p>Your quote is one price, agreed before we start. Everything on this receipt comes with it. The only thing missing is the surprises.</p>
+        <div class="rc-cta"><a class="btn btn-y big" href="#quote" data-alt="Print mine">%%ARROW%%<span>Get my fixed quote</span></a></div></div>
+      %%RECEIPT%%
+    </div>
+  </section>
+
   <!-- ===== PLANS ===== -->
   <section class="sec" id="plans" aria-labelledby="t-plans">
     <div class="wrap">
@@ -651,6 +831,7 @@ button{font:inherit;color:inherit}
     <div class="wrap">
       <div>
         <h2 id="t-quote" data-split>Let’s make your website make sense.</h2>
+        <p class="close-trade" data-t="close">Tell us what you sell. We’ll make it easy to buy.</p>
         <p class="lede">Tell us what you’ve got. We reply with a fixed price and a plan. Or ask for a free roast first, and we’ll tell you honestly what your current site is doing to you.</p>
         <div class="close-alt">
           <p class="hand">Rather just talk?</p>
@@ -775,8 +956,10 @@ button{font:inherit;color:inherit}
     tl.from(h1w, { yPercent: 115, rotation: 4, duration: .8, stagger: .06 })
       .from('.hero h1 .this', { scale: .6, rotation: -6, duration: .6, ease: 'back.out(2.5)' }, '-=.35')
       .from('.lede', { y: 18, opacity: 0, duration: .6 }, '-=.45')
-      .from('.cta .btn', { y: 22, opacity: 0, duration: .55, stagger: .08, ease: 'back.out(1.8)' }, '-=.4')
-      .from('.perks li', { y: 10, opacity: 0, duration: .4, stagger: .06 }, '-=.3')
+      .from('.cta > *', { y: 22, opacity: 0, duration: .55, stagger: .08, ease: 'back.out(1.8)' }, '-=.4')
+      .from('.tpick legend', { opacity: 0, x: -10, duration: .4 }, '-=.3')
+      .from('.tchip', { y: 14, opacity: 0, scale: .9, duration: .4, stagger: .04, ease: 'back.out(2)', clearProps: 'transform,opacity' }, '<.1')
+      .from('.t-joke', { opacity: 0, duration: .5 }, '-=.1')
       .from('.scene', { opacity: 0, duration: .01 }, .15)
       .from('.site', { scale: .92, y: 30, opacity: 0, duration: .7, transformOrigin: '50% 60%', ease: 'back.out(1.4)' }, .2)
       .from('.cp', { y: () => rand(-420, -260), rotation: () => rand(-40, 40), duration: .9, ease: 'bounce.out', stagger: .11, transformOrigin: '50% 50%' }, .55)
@@ -788,6 +971,44 @@ button{font:inherit;color:inherit}
       .to('.fix', { rotation: -3, duration: .08, yoyo: true, repeat: 5, ease: 'sine.inOut', clearProps: 'transform' }, '+=.6');
   }
 
+  /* ===== what do you sell? every [data-t] on the page swaps to the visitor's trade ===== */
+  const TRADES = %%TRADES%%;
+  const TRADE_KEY = 'cg-trade', tradeHooks = [], curHooks = [];
+  let trade = '';
+  try { trade = localStorage.getItem(TRADE_KEY) || ''; } catch (e) { trade = ''; }
+  if (!TRADES[trade]) trade = '';
+  const tJoke = $('#tJoke');
+  const applyTrade = (k, anim) => {
+    const T = TRADES[k];
+    $$('[data-t]').forEach(el => {
+      const v = T[el.dataset.t]; if (v == null || el.textContent === v) return;
+      el.textContent = v;
+      if (anim && G) gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: .45, ease: 'power2.out', clearProps: 'opacity' });
+    });
+    $$('[data-t-ico]').forEach(u => u.setAttribute('href', '#ico-' + k));
+    $$('[data-t-ph]').forEach(el => { el.placeholder = T[el.dataset.tPh]; });
+    tJoke.textContent = T.joke;
+    tradeHooks.forEach(f => f(T));
+  };
+  $$('#trade input').forEach(inp => {
+    if (inp.value === trade) inp.checked = true;
+    inp.addEventListener('change', () => {
+      trade = inp.value;
+      try { localStorage.setItem(TRADE_KEY, trade); } catch (e) {}
+      applyTrade(trade, true);
+      if (!G) return;
+      gsap.fromTo(tJoke, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: 'back.out(2)', clearProps: 'transform,opacity' });
+      const ico = inp.nextElementSibling.querySelector('svg'); // WAAPI here: GSAP re-inserts a root <svg> when it measures it
+      if (ico.animate) ico.animate([{ transform: 'rotate(-25deg) scale(.6)' }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+      if (scene.classList.contains('is-fixed')) gsap.fromTo('.fixed .fp', { scale: .9 }, { scale: 1, duration: .45, ease: 'back.out(2.5)', stagger: .05, transformOrigin: '50% 50%', clearProps: 'transform' });
+      else {
+        gsap.fromTo('.site .wordart', { scale: .4 }, { scale: 1, transformOrigin: '50% 50%', duration: .8, ease: 'elastic.out(1,.45)', overwrite: 'auto', clearProps: 'transform' });
+        gsap.fromTo(fix, { rotation: 0 }, { rotation: -4, duration: .08, yoyo: true, repeat: 5, ease: 'sine.inOut', clearProps: 'transform', delay: .5 });
+      }
+    });
+  });
+  if (trade) applyTrade(trade, false);
+
   /* ===== ticker: shuffled every visit, duplicated once for a seamless loop ===== */
   const tk = $('.tk-list');
   if (tk) {
@@ -796,6 +1017,50 @@ button{font:inherit;color:inherit}
     if (!reduce) { $$('li', tk).forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); tk.appendChild(c); }); tk.classList.add('run'); }
     const pb = $('.tk-pause');
     pb.addEventListener('click', () => { const p = $('.ticker').classList.toggle('paused'); pb.textContent = p ? 'Play' : 'Pause'; pb.setAttribute('aria-pressed', String(p)); });
+  }
+
+  /* ===== small business bingo: tap squares, the owner reacts, a line wins confetti ===== */
+  const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  const sqs = $$('.sq[aria-pressed]'), bgSay = $('#bgSay'), bgCard = $('.card');
+  let bingoN = 0, hadLine = false;
+  const bgFace = f => $$('.bg-owner .f').forEach(g => g.setAttribute('opacity', g.classList.contains('f-' + f) ? '1' : '0'));
+  const bingoScore = () => {
+    const set = new Set([4, ...sqs.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => +b.dataset.i)]);
+    bingoN = set.size - 1; $('#bgScore').textContent = bingoN;
+    const lines = LINES.filter(l => l.every(i => set.has(i))), win = new Set(lines.flat());
+    $$('.sq').forEach(s => s.classList.toggle('win', win.has(+s.dataset.i)));
+    const [msg, face] = bingoN === 8 ? ['All eight. We’re not laughing. Okay, a little. Let’s fix it.', 'nope']
+      : bingoN >= 6 ? ['Full house. Deep breath. We’ve seen worse. Not much worse.', 'nope']
+      : lines.length ? ['BINGO! Your prize: a website that fixes all of this. (Not free. The quote is.)', 'happy']
+      : bingoN >= 3 ? ['So close to a line. Be honest, there’s one more.', 'what']
+      : bingoN ? ['A couple. That’s normal. Fixable, too.', 'what']
+      : ['Zero? Either you’re doing brilliantly or you haven’t looked at your website lately.', 'smug'];
+    bgSay.textContent = msg; bgFace(face);
+    if (G) gsap.fromTo(bgSay, { scale: .82, rotation: -3 }, { scale: 1, rotation: 0, duration: .4, ease: 'back.out(2.5)' });
+    if (lines.length && !hadLine && G) {
+      gsap.timeline().fromTo('.bg-burst', { opacity: 0, scale: .3, rotation: -20 }, { opacity: 1, scale: 1, rotation: -8, duration: .45, ease: 'back.out(2.2)' })
+        .to('.bg-burst', { opacity: 0, scale: 1.3, duration: .35 }, '+=.8');
+      const r = bgCard.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2);
+      gsap.fromTo(bgCard, { rotation: 0 }, { rotation: -1.5, duration: .07, yoyo: true, repeat: 5, ease: 'none', clearProps: 'transform' });
+    }
+    hadLine = lines.length > 0;
+  };
+  sqs.forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    if (on) {
+      const dab = $('.dab', b), r = rand(-16, 16);
+      if (G) gsap.fromTo(dab, { scale: 2.2, opacity: 0, rotation: r + 40 }, { scale: 1, opacity: 1, rotation: r, duration: .32, ease: 'back.out(2.4)', clearProps: 'opacity' });
+      else dab.style.transform = `rotate(${r}deg)`;
+    }
+    bingoScore();
+  }));
+  $('#bgCta').addEventListener('click', () => checkNeeds(sqs.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.need).filter(Boolean).concat(bingoN ? [] : ['Free roast'])));
+  if (G) {
+    gsap.from(bgCard, { y: 90, rotation: 7, opacity: 0, duration: .9, ease: 'back.out(1.4)', clearProps: 'transform,opacity', scrollTrigger: { trigger: bgCard, start: 'top 85%', once: true } });
+    gsap.from('.sq', { scale: .5, opacity: 0, duration: .45, ease: 'back.out(2.2)', stagger: { each: .05, from: 'random' }, delay: .3, clearProps: 'transform,opacity', scrollTrigger: { trigger: bgCard, start: 'top 85%', once: true } });
+    gsap.from('.bg-react > *', { y: 30, opacity: 0, duration: .6, ease: 'back.out(2)', stagger: .12, scrollTrigger: { trigger: '.bg-react', start: 'top 88%', once: true } });
+    loops.push(gsap.to('.bg-owner', { y: -4, yoyo: true, repeat: -1, duration: 1.3, ease: 'sine.inOut' }));
   }
 
   /* ===== section headings rise in word by word ===== */
@@ -922,7 +1187,7 @@ button{font:inherit;color:inherit}
     });
   };
   render(false);
-  $$('.cur button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.cur; try { localStorage.setItem(CUR_KEY, cur); } catch (e) {} render(true); }));
+  $$('.cur button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.cur; try { localStorage.setItem(CUR_KEY, cur); } catch (e) {} render(true); curHooks.forEach(f => f(cur)); }));
   if (G) {
     gsap.from('.plan', { y: 70, opacity: 0, duration: .8, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: '.plans', start: 'top 82%', once: true, onEnter: () => render(true) } });
     gsap.from('.best-tag', { scale: 0, rotation: -30, duration: .6, ease: 'back.out(3)', delay: .5, scrollTrigger: { trigger: '.plans', start: 'top 82%', once: true } });
@@ -932,6 +1197,85 @@ button{font:inherit;color:inherit}
   const checkNeeds = list => $$('#needs input').forEach(i => { if (list.includes(i.value)) i.checked = true; });
   $$('[data-plan]').forEach(a => a.addEventListener('click', () => checkNeeds(PLAN_NEEDS[a.dataset.plan] || [])));
   $$('[data-roast]').forEach(a => a.addEventListener('click', () => checkNeeds(['Free roast'])));
+
+  /* ===== the "price?" tax: sliders feed the sums, the street shows people walking next door ===== */
+  const tx = { q: $('#txQ'), m: $('#txM'), p: $('#txP'), a: $('#txA') };
+  if (tx.q) {
+    const RATE = { USD: 1, GBP: .8, AED: 3.7, BDT: 120 }, SYM = { USD: '$', GBP: '£', AED: 'AED ', BDT: '৳' };
+    let taxCur = cur, avgTouched = false, countTw = null;
+    const money = v => SYM[taxCur] + Math.round(v).toLocaleString('en-US');
+    const hoursJoke = h => h < 5 ? 'About one long lunch. Fine. For now.' : h < 15 ? 'Roughly a whole season of a TV show you didn’t get to watch.'
+      : h < 40 ? 'Two to five full working days. Typing the same number.' : 'That’s a part-time job. Unpaid. You’re the employee.';
+    const goneJoke = g => g === 0 ? 'Nobody gives up? Your customers are saints. Treasure them.' : g < 60 ? 'They didn’t leave a review. They just left.'
+      : g < 300 ? 'That’s a small wedding’s worth of people. Shopping somewhere else.' : 'That’s a queue round the block. Going next door.';
+    const nums = { h: $('#txH'), g: $('#txG'), l: $('#txL') };
+    const calc = () => {
+      const q = +tx.q.value, m = +tx.m.value, p = +tx.p.value, a = Math.max(0, +tx.a.value || 0);
+      $('#txQo').textContent = q; $('#txMo').textContent = m + ' min'; $('#txPo').textContent = p + '%';
+      [tx.q, tx.m, tx.p].forEach(el => el.style.setProperty('--f', ((el.value - el.min) / (el.max - el.min) * 100).toFixed(1) + '%'));
+      const g = Math.round(q * 30 * p / 100);
+      return { h: q * m * 30 / 60, g, l: g / 10 * a };
+    };
+    const show = ({ h, g, l }) => {
+      nums.h.textContent = h > 0 && h < 1 ? '<1' : Math.round(h).toLocaleString('en-US');
+      nums.g.textContent = Math.round(g).toLocaleString('en-US'); nums.l.textContent = money(l);
+    };
+    // the street: a pool of walkers; how many are out depends on how many give up
+    const street = $('.street'), wks = $$('.wk', street), sales = $('#ndSales');
+    let nSales = 0, active = 0, streetOn = false;
+    const tls = G ? wks.map((w, i) => {
+      const q = $('.wq', w);
+      return gsap.timeline({ paused: true, repeat: -1, repeatDelay: rand(.2, 1.2) })
+        .set(w, { x: 166, opacity: 0, scale: 1, transformOrigin: '50% 100%' }).set(q, { scale: 0, transformOrigin: '50% 100%' })
+        .to(w, { opacity: 1, duration: .25 }).to(q, { scale: 1, duration: .25, ease: 'back.out(3)' })
+        .to({}, { duration: .8 }).to(q, { scale: 0, duration: .15 })
+        .to(w, { x: 492, duration: rand(2.4, 3.3), ease: 'none' })
+        .to(w, { opacity: 0, scale: .6, duration: .25 })
+        .add(() => { sales.textContent = ++nSales; gsap.fromTo('.nd-sales', { scale: 1.3 }, { scale: 1, duration: .35, ease: 'back.out(3)', transformOrigin: '50% 50%' }); });
+    }) : [];
+    tls.forEach((t, i) => t.progress((i * .379) % 1));
+    const setWalkers = g => {
+      active = Math.min(wks.length, g ? Math.max(1, Math.ceil(g / 20)) : 0);
+      tls.forEach((t, i) => { if (i < active) { if (streetOn) t.play(); } else { t.pause(); gsap.set(wks[i], { opacity: 0 }); } });
+    };
+    const taxRender = () => {
+      const v = calc(); show(v);
+      $('#txHJ').textContent = hoursJoke(v.h); $('#txGJ').textContent = goneJoke(v.g);
+      setWalkers(v.g);
+      return v;
+    };
+    const srSay = () => { const v = calc(); $('#txSr').textContent = `About ${Math.round(v.h)} hours a month, ${v.g} people giving up, and roughly ${money(v.l)} walking next door.`; };
+    const setAvg = T => { tx.a.value = Math.max(1, Math.round(T.avg * RATE[taxCur])); };
+    const setCur = () => { $('#txCur').textContent = SYM[taxCur].trim(); };
+    setAvg(TRADES[trade || 'other']); setCur(); taxRender();
+    [tx.q, tx.m, tx.p, tx.a].forEach(el => {
+      el.addEventListener('input', () => { if (el === tx.a) avgTouched = true; if (countTw) countTw.kill(); taxRender(); if (G) gsap.fromTo(nums.l, { scale: 1.08 }, { scale: 1, duration: .25, overwrite: true }); });
+      el.addEventListener('change', srSay);
+    });
+    tradeHooks.push(T => { if (!avgTouched) { setAvg(T); taxRender(); } });
+    curHooks.push(nc => { const a = +tx.a.value || 0; tx.a.value = Math.max(1, Math.round(a / RATE[taxCur] * RATE[nc])); taxCur = nc; setCur(); taxRender(); });
+    $('#taxForm').addEventListener('submit', e => e.preventDefault());
+    if (G) {
+      ScrollTrigger.create({ trigger: street, start: 'top bottom', end: 'bottom top', onToggle: s => {
+        streetOn = s.isActive; street.classList.toggle('walk', streetOn);
+        tls.forEach((t, i) => (streetOn && i < active) ? t.play() : t.pause());
+      } });
+      gsap.from('.tax-in', { x: -40, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.tax-grid', start: 'top 80%', once: true } });
+      gsap.from('.tx-tile', { y: 50, rotation: () => rand(-4, 4), opacity: 0, duration: .7, ease: 'back.out(1.8)', stagger: .1, clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '.tx-res', start: 'top 85%', once: true, onEnter: () => { const v = calc(), o = { h: 0, g: 0, l: 0 }; countTw = gsap.to(o, { ...v, duration: 1.3, ease: 'power3.out', onUpdate: () => show(o) }); } } });
+      gsap.from('.street-wrap', { y: 40, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.street-wrap', start: 'top 90%', once: true } });
+    }
+  }
+
+  /* ===== the receipt prints, then gets stamped ===== */
+  if (G && $('#receipt')) {
+    gsap.set('#receipt', { yPercent: -101 }); gsap.set('.rc-stamp', { opacity: 0 });
+    gsap.timeline({ scrollTrigger: { trigger: '.printer', start: 'top 72%', once: true } })
+      .to('#receipt', { yPercent: 0, duration: 2.4, ease: 'steps(24)' })
+      .to('.slot', { x: 2, duration: .05, yoyo: true, repeat: 23, ease: 'none', clearProps: 'transform' }, 0)
+      .fromTo('.rc-stamp', { opacity: 0, scale: 2.8, rotation: -34 }, { opacity: 1, scale: 1, rotation: -7, duration: .35, ease: 'back.out(1.6)' }, '+=.2')
+      .to('.printer', { y: 5, duration: .07, yoyo: true, repeat: 1, ease: 'power1.inOut', clearProps: 'transform' }, '-=.1');
+  }
 
   /* ===== how it started: a line draws, the cursor rides it, each step lights up ===== */
   if (G) {
@@ -982,19 +1326,15 @@ button{font:inherit;color:inherit}
       if (first) { sum.focus(); live.textContent = 'Please check the highlighted fields.'; if (G) gsap.fromTo(qf, { x: 0 }, { x: 8, duration: .06, yoyo: true, repeat: 5, ease: 'none', clearProps: 'x' }); return; }
       const site = $('#f-site').value.trim();
       const how = $('#f-how').value;
-      const msg = `Hi Click & Grow! I'm ${name.value.trim()} from ${biz.value.trim()}. I need: ${needs.join(', ')}.${site ? ' My current site: ' + site : ''}${how ? ' Found you via: ' + how + '.' : ''} Reach me at ${ct.value.trim()}.`;
+      const sells = trade && trade !== 'other' ? ` We sell: ${TRADES[trade].label.toLowerCase()}.` : '', bingo = bingoN ? ` My small business bingo score: ${bingoN} of 8.` : '';
+      const msg = `Hi Click & Grow! I'm ${name.value.trim()} from ${biz.value.trim()}.${sells} I need: ${needs.join(', ')}.${bingo}${site ? ' My current site: ' + site : ''}${how ? ' Found you via: ' + how + '.' : ''} Reach me at ${ct.value.trim()}.`;
       $('#doneWa').href = 'https://wa.me/8801732508485?text=' + encodeURIComponent(msg);
       $('#doneT').textContent = `Message ready, ${name.value.trim().split(/\s+/)[0]}.`;
       $('#qfBody').hidden = true; const done = $('#done'); done.hidden = false; done.focus();
       live.textContent = 'Message ready. This page is a preview, so nothing was sent yet.';
       if (G) {
         gsap.from(done.children, { y: 24, opacity: 0, duration: .5, stagger: .08, ease: 'back.out(1.8)' });
-        const r = done.getBoundingClientRect(), cols = ['#E8452C', '#C8361F', '#1B1B1B', '#F3E3CF', '#FFF6EC'];
-        for (let i = 0; i < 36; i++) {
-          const c = document.createElement('i'); c.className = 'confetti'; c.style.background = pick(cols); document.body.append(c);
-          gsap.fromTo(c, { x: r.left + r.width / 2, y: r.top + 80, rotation: 0 },
-            { x: `+=${rand(-260, 260)}`, y: `+=${rand(-240, 120)}`, rotation: rand(-540, 540), opacity: 0, duration: rand(1.1, 1.8), ease: 'power2.out', onComplete: () => c.remove() });
-        }
+        const r = done.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + 80);
       }
     });
   }
@@ -1048,6 +1388,16 @@ button{font:inherit;color:inherit}
     if (G) gsap.fromTo(digits, { scale: 1.3 }, { scale: 1, duration: .3, transformOrigin: '50% 50%', ease: 'back.out(3)' });
   });
   if (G) loops.push(gsap.to('.eq', { rotation: -2, y: -4, yoyo: true, repeat: -1, duration: 1.4, ease: 'sine.inOut' }));
+
+  /* ===== confetti, for wins ===== */
+  function confetti(x, y) {
+    if (!G) return;
+    const cols = ['#E8452C', '#C8361F', '#1B1B1B', '#F3E3CF', '#FFF6EC'];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement('i'); c.className = 'confetti'; c.style.background = pick(cols); document.body.append(c);
+      gsap.fromTo(c, { x, y, rotation: 0 }, { x: `+=${rand(-280, 280)}`, y: `+=${rand(-260, 140)}`, rotation: rand(-540, 540), opacity: 0, duration: rand(1.1, 1.8), ease: 'power2.out', onComplete: () => c.remove() });
+    }
+  }
 
   /* ===== a little toast, used by the easter eggs ===== */
   let toastT;

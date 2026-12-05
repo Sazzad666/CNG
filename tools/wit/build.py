@@ -111,7 +111,7 @@ def hero_scene():
           f'<clipPath id="mq"><rect x="62" y="150" width="476" height="30"/></clipPath><clipPath id="win"><rect x="42" y="74" width="516" height="374" rx="4"/></clipPath></defs>')
     cursed = [
         # (id, rotation, svg)
-        ('wordart', -3, f'<text x="300" y="128" text-anchor="middle" class="wordart" fill="url(#rb)" stroke="{INK}" stroke-width="1.5">WELCOME 2 MY WEBSITE!!!</text>'),
+        ('wordart', -3, f'<text x="300" y="128" text-anchor="middle" class="wordart" fill="url(#rb)" stroke="{INK}" stroke-width="1.5" textLength="472" lengthAdjust="spacingAndGlyphs" data-t="cursed">WELCOME 2 MY WEBSITE!!!</text>'),
         ('marquee', 0, f'<rect x="62" y="150" width="476" height="30" fill="{SUN}" stroke="{INK}" stroke-width="2"/>'
                        f'<g clip-path="url(#mq)"><text class="mq-t" x="66" y="171">★ BEST PRICES ★ DM FOR PRICE ★ BEST PRICES ★ DM FOR PRICE ★ BEST PRICES ★ DM FOR PRICE ★ BEST PRICES ★ DM FOR PRICE ★</text></g>'),
         ('broken', -2, f'<rect x="66" y="196" width="200" height="132" fill="#E8E8E8" stroke="#9A9A9A" stroke-width="2" stroke-dasharray="6 5"/>'
@@ -132,17 +132,17 @@ def hero_scene():
         ('newstar', 12, f'<path d="M500 82l9 18 20-3-14 15 10 18-20-6-12 17-3-21-20-7 18-10z" fill="{PINK}" stroke="{INK}" stroke-width="2.5"/><text x="503" y="116" text-anchor="middle" class="new">NEW!</text>'),
     ]
     cur = ''.join(f'<g class="cp" data-k="{k}"><g transform="rotate({r} 300 260)">{s}</g></g>' for k, r, s in cursed)
-    prods = [(SUN, 'The red one', '$24'), (INK, 'The black one', '$31'), (SAND_D, 'The sand one', '$18')]
+    prods = [(SUN, 'The red one', '$24'), (SAND_D, 'The black one', '$31'), (GREEN_D, 'The sand one', '$18')]
     cards = ''
     for i, (c, n, p) in enumerate(prods):
         x = 66 + i * 160
         cards += (f'<g class="fp"><rect x="{x}" y="262" width="148" height="160" rx="12" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
                   f'<rect x="{x + 10}" y="272" width="128" height="78" rx="8" fill="{c}" opacity=".16"/>'
-                  f'<path d="M{x + 52} 296l22-10 22 10-6 10h-6v34h-20v-34h-6z" fill="{c}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>'
-                  f'<text x="{x + 12}" y="372" class="pn">{n}</text><text x="{x + 12}" y="398" class="pp">{p}</text>'
-                  f'<rect x="{x + 84}" y="382" width="54" height="26" rx="13" fill="{GREEN}"/><text x="{x + 111}" y="400" text-anchor="middle" class="pb">Order</text></g>')
+                  f'<use href="#ico-other" data-t-ico x="{x + 46}" y="283" width="56" height="56" style="color:{c}"/>'
+                  f'<text x="{x + 12}" y="372" class="pn" data-t="p{i}n">{n}</text><text x="{x + 12}" y="398" class="pp" data-t="p{i}p">{p}</text>'
+                  f'<rect x="{x + 84}" y="382" width="54" height="26" rx="13" fill="{GREEN}"/><text x="{x + 111}" y="400" text-anchor="middle" class="pb" data-t="btn">Order</text></g>')
     fixed = (f'<g class="fp"><rect x="42" y="74" width="516" height="54" fill="#fff"/><rect x="62" y="88" width="26" height="26" rx="7" fill="{GREEN}"/>'
-             f'<text x="98" y="107" class="fl">Your Shop</text><text x="332" y="107" class="fn">Shop</text><text x="378" y="107" class="fn">About</text>'
+             f'<text x="98" y="107" class="fl" data-t="shop">Your Shop</text><text x="332" y="107" class="fn">Shop</text><text x="378" y="107" class="fn">About</text>'
              f'<rect x="438" y="88" width="100" height="28" rx="14" fill="{SUN}" stroke="{INK}" stroke-width="2"/><text x="488" y="107" text-anchor="middle" class="pb ink">WhatsApp</text>'
              f'<path d="M42 128h516" stroke="#E9DDBF" stroke-width="2"/></g>'
              f'<g class="fp"><rect x="62" y="142" width="476" height="106" rx="14" fill="{GREEN}"/>'
@@ -157,7 +157,7 @@ def hero_scene():
             f'<path d="M40 74V44a14 14 0 0 1 14-14h492a14 14 0 0 1 14 14v30z" fill="#F1E8D2" stroke="{INK}" stroke-width="3.5"/>'
             f'<circle cx="64" cy="52" r="6" fill="{PINK}"/><circle cx="84" cy="52" r="6" fill="{SUN}"/><circle cx="104" cy="52" r="6" fill="#1B1B1B"/>'
             f'<rect x="128" y="41" width="300" height="22" rx="11" fill="#fff" stroke="{INK}" stroke-width="2"/>'
-            f'<text x="142" y="57" class="url"><tspan class="u-bad">www.myshop-best-2009.biz/home_new</tspan><tspan class="u-good" x="142">yourshop.com</tspan></text>'
+            f'<text x="142" y="57" class="url"><tspan class="u-bad">www.myshop-best-2009.biz/home_new</tspan><tspan class="u-good" x="142" data-t="url">yourshop.com</tspan></text>'
             f'<g clip-path="url(#win)"><g class="cursed">{cur}</g><g class="fixed">{fixed}</g></g>'
             f'</svg>'
             f'<div class="h-who">{owner_svg}'
@@ -170,7 +170,8 @@ def hero_scene():
 # ------------------------------------------------------------------ ticker
 TICKER = ['“Can you make the logo bigger? And also smaller?”', '“My nephew does websites. He’s twelve.”', '“Just make it pop.”',
           '“We don’t need a website, we have Facebook.”', '“It was working yesterday.”', '“Can we use Comic Sans? It feels friendly.”',
-          '“The developer went quiet in March.”', '“Price? Inbox.”', '“Can it be like Amazon, but by Friday?”', '“Who has the password? Anyone? Hello?”']
+          '“The developer went quiet in March.”', '“Price? Inbox.”', '“Can it be like Amazon, but by Friday?”', '“Who has the password? Anyone? Hello?”',
+          '“I’ll know it when I see it.”', '“Can the logo spin?”', '“Just copy Apple’s website. But cheaper.”', '“My customers don’t use the internet.” (They do.)']
 
 
 def ticker_html():
@@ -238,13 +239,13 @@ def evr_html():
 
 # ------------------------------------------------------------------ 2am scroll scene
 def chat_html():
-    msgs = [(1, 'in', 'hi'), (1, 'in', 'price?'), (1, 'in', 'price??'), (1, 'in', 'hello is the red one available'), (1, 'in', 'PRICE'),
-            (2, 'in', 'nvm found it somewhere else'), (2, 'out', 'Hi! It’s $24 😊'), (2, 'seen', 'Seen 7:31 am')]
+    msgs = [(1, 'in', 'hi'), (1, 'in', 'price?'), (1, 'in', 'price??'), (1, 'in', '<span data-t="ask">hello is the red one available</span>'), (1, 'in', 'PRICE'),
+            (2, 'in', 'nvm found it somewhere else'), (2, 'out', 'Hi! It’s <span data-t="p0p">$24</span> 😊'), (2, 'seen', 'Seen 7:31 am')]
     m = ''.join(f'<li class="msg {d}" data-b="{b}">{t}</li>' for b, d, t in msgs)
-    caps = ['<b>2:03 am.</b> Someone finds your page. They want the red one.',
+    caps = ['<b>2:03 am.</b> Someone finds your page. They want <span data-t="thing">the red one</span>.',
             '<b>2:04 am.</b> You’re asleep. They ask for the price four times.',
-            '<b>7:30 am.</b> You reply. They bought it next door at 2:05.',
-            '<b>Same night, new website.</b> They see the price, tap Order and pay. You find out at breakfast.']
+            '<b>7:30 am.</b> You reply. <span data-t="lost">They bought it next door at 2:05.</span>',
+            '<b>Same night, new website.</b> They see the price, tap <span data-t="verb">Order now</span> and pay. You find out at breakfast.']
     c = ''.join(f'<li data-scene-caption{" aria-current=\"true\"" if i == 0 else ""} data-i="{i}">{t}</li>' for i, t in enumerate(caps))
     sleeper = owner(('sleep', 'what', 'happy'), cls='sleeper', vb='20 30 124 110')
     return (f'<div class="chat-track" data-scene-track id="chatTrack"><div class="chat-stage">'
@@ -253,8 +254,8 @@ def chat_html():
             f'<ol class="ch-caps">{c}</ol><div class="ch-bar" aria-hidden="true"><span></span></div></div>'
             f'<div class="chat-phone"><div class="phone" data-scene-token><div class="ph-top"><span id="chClock">2:03</span><span class="ph-isl"></span><span>●●●</span></div>'
             f'<div class="ph-screen"><div class="ph-chat"><p class="ph-name"><span class="av"></span>Customer · Messenger</p><ul class="msgs">{m}</ul></div>'
-            f'<div class="ph-shop" aria-hidden="true"><p class="ph-url">yourshop.com</p><div class="ph-prod"><span class="ph-img"></span><b>The red one</b><span class="ph-price">$24</span>'
-            f'<span class="ph-order">Order now</span></div><p class="ph-toast"><b>New order</b> The red one · Paid</p></div></div></div>'
+            f'<div class="ph-shop" aria-hidden="true"><p class="ph-url" data-t="url">yourshop.com</p><div class="ph-prod"><span class="ph-img"><svg viewBox="0 0 48 48"><use href="#ico-other" data-t-ico/></svg></span><b data-t="p0n">The red one</b><span class="ph-price" data-t="p0p">$24</span>'
+            f'<span class="ph-order" data-t="verb">Order now</span></div><p class="ph-toast"><b data-t="toastHead">New order</b> <span data-t="p0n">The red one</span> · Paid</p></div></div></div>'
             f'<div class="bed">{sleeper}<span class="zz" aria-hidden="true">z<i>z</i><i>z</i></span><span class="ding" aria-hidden="true">Ding</span></div></div>'
             f'</div></div></div>'
             f'<div class="wrap chat-cta"><a class="btn btn-y" href="#quote" data-plan="main" data-alt="Open all night">{ARROW}<span>Build my shop</span></a>'
@@ -349,6 +350,7 @@ FAQ = [
     ('How long does it take?', 'A one-page site takes about a week. A full shop takes about two. Your quote has the actual date in it.'),
     ('I’m not in Bangladesh. Is that a problem?', 'Not at all. We work remotely with businesses in the UK, Europe, the Gulf, North America and Australia. Everything happens on WhatsApp, email and video calls.'),
     ('Do you use templates?', 'No. Templates are how every bakery in town ends up with the same croissant photo. Yours gets designed for your business.'),
+    ('Can you make the logo bigger?', 'Yes. We’ll also tell you, nicely, if it shouldn’t be. Then we’ll make it bigger anyway, because it’s your logo.'),
     ('What if I hate the design?', 'You see it before we build anything, so you can hate it early, while it’s cheap to change. Then we change it.'),
     ('How do I pay?', 'Card, bank transfer or PayPal. bKash or Nagad if you’re in Bangladesh. You can split it into parts.'),
 ]
@@ -367,7 +369,7 @@ def form_html():
     return (f'<form class="qf" id="qf" novalidate>'
             f'<div id="qfBody"><div class="err-sum" id="errSum" tabindex="-1" role="alert" hidden><b>Nearly there. A few things are missing:</b><ul></ul></div>'
             f'<div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="Sadia…"><p class="err" id="e-name"></p></div>'
-            f'<div class="fld"><label for="f-biz">Business name</label><input id="f-biz" name="shop" autocomplete="organization" placeholder="Sadia’s Bakes…"><p class="err" id="e-biz"></p></div>'
+            f'<div class="fld"><label for="f-biz">Business name</label><input id="f-biz" name="shop" autocomplete="organization" placeholder="Sadia’s Bakes…" data-t-ph="biz"><p class="err" id="e-biz"></p></div>'
             f'<fieldset class="fld" id="needs"><legend>What do you need? <span class="opt">(pick any)</span></legend><div class="chips">{chips}</div><p class="err" id="e-need"></p></fieldset>'
             f'<div class="fld"><label for="f-contact">WhatsApp number or email</label><input id="f-contact" name="contact" autocomplete="email" spellcheck="false" autocapitalize="off" placeholder="So we can reply…"><p class="err" id="e-contact"></p></div>'
             f'<div class="fld"><label for="f-site">Current website <span class="opt">(optional, for the roast)</span></label><input id="f-site" name="site" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://…"></div>'
@@ -509,6 +511,207 @@ def doodle(kind, color=PINK, cls=''):
             f'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
+# ------------------------------------------------------------------ "what do you sell?": the page rewrites itself per trade
+# Each trade swaps the text of every [data-t="key"] element and the icon of every [data-t-ico].
+# The product names and prices are the visitor's own shop, drawn as an example, not our prices.
+TRADES = {
+    'cakes': dict(chip='Cakes and bakes', cursed='CAKES 4 SALE!!! INBOX 4 PRICE', shop='Your Bakery', url='yourbakery.com',
+                  p0n='Chocolate cake', p0p='$24', p1n='Cupcakes (6)', p1p='$12', p2n='Birthday cake', p2p='$38',
+                  thing='the chocolate cake', ask='is the chocolate cake available for saturday',
+                  lost='They ordered from the bakery next door at 2:05.', btn='Order', verb='Order now', toastHead='New order',
+                  joke='Your cakes look incredible. The blurry Facebook photo of them doesn’t.',
+                  close='Your cakes deserve to look as good online as they taste.', biz='Sadia’s Bakes…', avg=25),
+    'clothes': dict(chip='Clothes', cursed='NEW COLLECTION!!! DM 4 SIZE', shop='Your Boutique', url='yourboutique.com',
+                    p0n='Red dress', p0p='$45', p1n='Linen shirt', p1p='$29', p2n='Kids kurta', p2p='$18',
+                    thing='the red dress in M', ask='size M available?? delivery??',
+                    lost='They bought one next door at 2:05.', btn='Order', verb='Order now', toastHead='New order',
+                    joke='Nobody should have to DM you to find out a shirt costs $29.',
+                    close='Your clothes could be selling while you sleep.', biz='Rina’s Boutique…', avg=35),
+    'beauty': dict(chip='Hair and beauty', cursed='BEST SALON!!! CALL NOW!!!', shop='Your Salon', url='yoursalon.com',
+                   p0n='Haircut', p0p='$20', p1n='Colour', p1p='$55', p2n='Bridal makeup', p2p='$120',
+                   thing='a Saturday slot', ask='any slots saturday? how much for colour',
+                   lost='They booked the salon next door at 2:05.', btn='Book', verb='Book now', toastHead='New booking',
+                   joke='Imagine Saturday bookings that don’t need you to answer the phone mid-haircut.',
+                   close='Your Saturday slots, filled without a single phone call.', biz='Glow Studio…', avg=40),
+    'food': dict(chip='Food', cursed='MENU COMING SOON (SINCE 2019)', shop='Your Kitchen', url='yourkitchen.com',
+                 p0n='Chicken biryani', p0p='$9', p1n='Family platter', p1p='$28', p2n='Mango lassi', p2p='$3',
+                 thing='dinner for four', ask='do u deliver? menu pls',
+                 lost='They ordered from the place next door at 2:05.', btn='Order', verb='Order now', toastHead='New order',
+                 joke='Your menu deserves better than a photo of a laminated card.',
+                 close='Your menu, finally off that laminated card.', biz='Karim’s Kitchen…', avg=15),
+    'handmade': dict(chip='Handmade', cursed='HANDMADE WITH LUV!!! DM ME', shop='Your Studio', url='yourstudio.com',
+                     p0n='Soy candle', p0p='$16', p1n='Ceramic mug', p1p='$22', p2n='Gift box', p2p='$40',
+                     thing='the candle', ask='do you ship? how much is the candle',
+                     lost='They bought a candle from someone else at 2:05.', btn='Order', verb='Order now', toastHead='New order',
+                     joke='You made it by hand. People should be able to buy it without three DMs.',
+                     close='Your handmade things deserve a proper shop window.', biz='Clay and Co…', avg=25),
+    'gadgets': dict(chip='Gadgets', cursed='100% ORIGINAL!!! ASK PRICE', shop='Your Gadget Shop', url='yourgadgets.com',
+                    p0n='Earbuds', p0p='$29', p1n='Phone case', p1p='$9', p2n='Power bank', p2p='$19',
+                    thing='the earbuds', ask='original? warranty? how much',
+                    lost='They bought earbuds next door at 2:05.', btn='Order', verb='Order now', toastHead='New order',
+                    joke='“Original?” “Warranty?” “Price?” Let the website answer. It never gets tired.',
+                    close='Sell gadgets without typing “yes original” forty times a day.', biz='Tech Corner…', avg=30),
+    'other': dict(chip='Something else', cursed='WELCOME 2 MY WEBSITE!!!', shop='Your Shop', url='yourshop.com',
+                  p0n='The red one', p0p='$24', p1n='The black one', p1p='$31', p2n='The sand one', p2p='$18',
+                  thing='the red one', ask='hello is the red one available',
+                  lost='They bought it next door at 2:05.', btn='Order', verb='Order now', toastHead='New order',
+                  joke='Whatever you sell, people want to see it, see the price and buy it. That’s the whole trick.',
+                  close='Tell us what you sell. We’ll make it easy to buy.', biz='My shop…', avg=25),
+}
+
+_S = f'stroke="{INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"'
+ICONS = {
+    'cakes': (f'<path d="M5 41h38" fill="none" {_S}/><rect x="9" y="24" width="30" height="16" rx="3" fill="{SAND}" {_S}/>'
+              f'<path d="M9 29v-3a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v3c-1.5 3-3.5 3-5 0-1.5 3-3.5 3-5 0-1.5 3-3.5 3-5 0-1.5 3-3.5 3-5 0-1.5 3-3.5 3-5 0-1.5 3-3.5 3-4 0z" fill="currentColor" {_S}/>'
+              f'<rect x="22" y="12" width="4" height="10" rx="1" fill="#fff" {_S}/><path d="M24 4c2 3 3 4 3 5.5a3 3 0 0 1-6 0C21 8 22 7 24 4z" fill="{SUN}" {_S}/>'),
+    'clothes': f'<path d="M17 7l-10 6 4 9 5-2v20h16V20l5 2 4-9-10-6c-1 3-4 5-7 5s-6-2-7-5z" fill="currentColor" {_S}/><path d="M20 30h8" fill="none" {_S}/>',
+    'beauty': (f'<path d="M18 19l22 18-3 2-21-16z" fill="currentColor" {_S}/><path d="M18 29l22-18-3-2-21 16z" fill="currentColor" {_S}/>'
+               f'<circle cx="12" cy="15" r="6" fill="#fff" {_S}/><circle cx="12" cy="33" r="6" fill="#fff" {_S}/>'),
+    'food': (f'<path d="M18 16c-2-3 2-5 0-8M24 16c-2-3 2-5 0-8M30 16c-2-3 2-5 0-8" fill="none" {_S}/>'
+             f'<path d="M6 24h36c0 9-8 16-18 16S6 33 6 24z" fill="currentColor" {_S}/><ellipse cx="24" cy="24" rx="18" ry="3" fill="{SAND}" {_S}/><path d="M17 42h14" fill="none" {_S}/>'),
+    'handmade': (f'<rect x="12" y="16" width="24" height="26" rx="5" fill="{SAND}" {_S}/><path d="M12 25h24v9H12z" fill="currentColor" {_S}/>'
+                 f'<path d="M24 16v-4" fill="none" {_S}/><path d="M24 3c2 3 3 4 3 5.5a3 3 0 0 1-6 0C21 7 22 6 24 3z" fill="{SUN}" {_S}/>'),
+    'gadgets': (f'<path d="M10 29v-5a14 14 0 0 1 28 0v5" fill="none" stroke="{INK}" stroke-width="3.5" stroke-linecap="round"/>'
+                f'<rect x="6" y="26" width="10" height="15" rx="4" fill="currentColor" {_S}/><rect x="32" y="26" width="10" height="15" rx="4" fill="currentColor" {_S}/>'),
+    'other': f'<path d="M9 17h30l-3 25H12z" fill="currentColor" {_S}/><path d="M17 22v-7a7 7 0 0 1 14 0v7" fill="none" {_S}/>',
+}
+
+
+def icons_svg():
+    sym = ''.join(f'<symbol id="ico-{k}" viewBox="0 0 48 48">{v}</symbol>' for k, v in ICONS.items())
+    return f'<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">{sym}</svg>'
+
+
+def picker_html():
+    short = {'cakes': 'Cakes', 'clothes': 'Clothes', 'beauty': 'Beauty', 'food': 'Food', 'handmade': 'Handmade', 'gadgets': 'Gadgets', 'other': 'Other'}
+    chips = ''.join(f'<label class="tchip"><input type="radio" name="trade" value="{k}" aria-label="{v["chip"]}"><span><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ico-{k}"/></svg>{short[k]}</span></label>'
+                    for k, v in TRADES.items())
+    return (f'<fieldset class="tpick" id="trade"><legend>What do you sell?</legend><div class="tchips">{chips}</div>'
+            f'<p class="t-joke" id="tJoke" aria-live="polite">Pick one and this page rewrites itself around your business.</p></fieldset>')
+
+
+def trades_json():
+    out = {}
+    for k, v in TRADES.items():
+        d = dict(v)
+        d.pop('chip')
+        d['label'] = v['chip']
+        out[k] = d
+    return json.dumps(out, ensure_ascii=False)
+
+
+# ------------------------------------------------------------------ small business bingo
+BINGO = [  # (text, the need it points at in the form)
+    ('Customers ask “price?” all day', 'Website'),
+    ('Your website still says © 2017', 'Website'),
+    ('Your cousin has the password', ''),
+    ('Google Maps can’t find you', 'Google and SEO'),
+    None,  # the free square
+    ('Orders arrive by DM at 1am', 'Online shop'),
+    ('You type your bank details by hand', 'Online shop'),
+    ('“Do you have a website?” “Sort of.”', 'Website'),
+    ('The link in your bio goes to a 404', 'Website'),
+]
+
+
+def bingo_html():
+    sq = ''
+    for i, b in enumerate(BINGO):
+        if b is None:
+            sq += (f'<li><div class="sq free" data-i="{i}"><span class="dab" aria-hidden="true"></span>'
+                   f'<span class="sq-t"><b>FREE</b> You’re running a business. That’s already a lot.</span></div></li>')
+        else:
+            t, need = b
+            sq += (f'<li><button type="button" class="sq" data-i="{i}" data-need="{need}" aria-pressed="false">'
+                   f'<span class="dab" aria-hidden="true"></span><span class="sq-t">{t}</span></button></li>')
+    react = owner(('smug', 'what', 'happy', 'nope'), cls='bg-owner')
+    return (f'<div class="bg-react"><div class="bg-stage">{react}</div>'
+            f'<p class="bg-say" id="bgSay" aria-live="polite">Go on. Be honest. Nobody’s watching.</p></div>', 
+            f'<div class="card"><p class="card-top" aria-hidden="true"><span>B</span><span>I</span><span>Z</span></p>'
+            f'<p class="card-note">Short for business. BINGO didn’t fit.</p>'
+            f'<ul class="sq-grid" aria-label="Bingo squares. Tap the ones that are true for you.">{sq}</ul>'
+            f'<p class="card-score"><span id="bgScore">0</span> of 8 ticked</p><p class="bg-burst" aria-hidden="true">BINGO!</p></div>')
+
+
+# ------------------------------------------------------------------ the "price?" tax calculator
+WALK_COLS = [SUN, SAND_D, TOMATO_L, GREEN, PAPER, SUN, SAND, TOMATO_L, GREEN_D, PAPER, SAND_D, SUN]
+
+
+def walker(i, c):
+    x = 222 + i * 70  # the still frame: four people strolling to next door
+    return (f'<g class="wk{" wk-x" if i > 3 else ""}" transform="translate({x} 0)">'
+            f'<g class="wq"><path d="M-24 146h48a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H6l-6 6-6-6h-18a6 6 0 0 1-6-6v-10a6 6 0 0 1 6-6z" fill="#fff" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/><text x="0" y="162" text-anchor="middle" class="wq-t">price?</text></g>'
+            f'<path class="lg lg1" d="M-5 201v11" stroke="{INK}" stroke-width="3.5" stroke-linecap="round"/><path class="lg lg2" d="M5 201v11" stroke="{INK}" stroke-width="3.5" stroke-linecap="round"/>'
+            f'<ellipse cx="0" cy="188" rx="14" ry="16" fill="{c}" stroke="{INK}" stroke-width="2.5"/>'
+            f'<circle cx="-5" cy="184" r="4" fill="#fff" stroke="{INK}" stroke-width="1.5"/><circle cx="5" cy="184" r="4" fill="#fff" stroke="{INK}" stroke-width="1.5"/>'
+            f'<circle cx="-4" cy="184" r="1.8" fill="{INK}"/><circle cx="6" cy="184" r="1.8" fill="{INK}"/></g>')
+
+
+def street_svg():
+    awn = ''.join(f'<path d="M{380 + j * 25} 66h25v18a12.5 12.5 0 0 1-25 0z" fill="{SUN if j % 2 == 0 else "#fff"}" stroke="{INK}" stroke-width="2.5"/>' for j in range(8))
+    walkers = ''.join(walker(i, c) for i, c in enumerate(WALK_COLS))
+    return (f'<svg class="street" viewBox="0 0 600 236" role="img" aria-label="Your shop on the left with a sign saying DM for price. People with “price?” bubbles walk past it to the shop next door, which shows its prices.">'
+            f'<rect x="0" y="212" width="600" height="24" fill="{SAND_D}"/><path d="M0 212h600" stroke="{INK}" stroke-width="3"/>'
+            # your shop
+            f'<rect x="20" y="42" width="200" height="170" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>'
+            f'<rect x="34" y="54" width="172" height="32" rx="4" fill="#fff" stroke="{INK}" stroke-width="2.5"/><text x="120" y="76" text-anchor="middle" class="st-sign" data-t="shop">Your Shop</text>'
+            f'<rect x="34" y="100" width="88" height="70" fill="#E9F0F2" stroke="{INK}" stroke-width="2.5"/>'
+            f'<g transform="rotate(-6 78 134)"><rect x="44" y="116" width="68" height="36" fill="#FFF7B0" stroke="{INK}" stroke-width="2"/><text x="78" y="131" text-anchor="middle" class="st-comic">PRICE?</text><text x="78" y="146" text-anchor="middle" class="st-comic">DM US!!</text></g>'
+            f'<rect x="140" y="110" width="56" height="102" fill="{SAND_D}" stroke="{INK}" stroke-width="2.5"/><circle cx="186" cy="164" r="3" fill="{INK}"/>'
+            f'<path d="M156 110l12-10 12 10" fill="none" stroke="{INK}" stroke-width="1.5"/><rect x="146" y="110" width="44" height="30" rx="3" fill="#fff" stroke="{INK}" stroke-width="2"/>'
+            f'<text x="168" y="123" text-anchor="middle" class="st-hand">back</text><text x="168" y="136" text-anchor="middle" class="st-hand">in 5</text>'
+            # next door
+            f'<rect x="380" y="42" width="200" height="170" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+            f'<rect x="380" y="42" width="200" height="24" fill="{INK}"/><text x="480" y="59" text-anchor="middle" class="st-nd">NEXT DOOR</text>{awn}'
+            f'<rect x="394" y="104" width="62" height="66" fill="#E9F0F2" stroke="{INK}" stroke-width="2.5"/>'
+            f'<g transform="rotate(4 425 132)"><rect x="402" y="118" width="46" height="26" rx="4" fill="{GREEN}" stroke="{INK}" stroke-width="2"/><text x="425" y="136" text-anchor="middle" class="st-tag">$24</text></g>'
+            f'<rect x="470" y="110" width="56" height="102" fill="{INK}" stroke="{INK}" stroke-width="2.5"/>'
+            f'<rect x="472" y="88" width="52" height="18" rx="4" fill="{SUN}" stroke="{INK}" stroke-width="2"/><text x="498" y="101" text-anchor="middle" class="st-open">OPEN</text>'
+            f'<g class="nd-sales"><rect x="530" y="6" width="66" height="30" rx="8" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+            f'<text x="563" y="19" text-anchor="middle" class="st-k">sales</text><text x="563" y="31" text-anchor="middle" class="st-n" id="ndSales">0</text></g>'
+            f'<g class="walkers">{walkers}</g></svg>')
+
+
+def tax_html():
+    rng = lambda i, label, mn, mx, val, step=1: (
+        f'<div class="rng"><div class="rng-top"><label for="{i}">{label}</label><output id="{i}o" for="{i}"></output></div>'
+        f'<input type="range" id="{i}" min="{mn}" max="{mx}" step="{step}" value="{val}"></div>')
+    return (f'<div class="tax-grid"><form class="tax-in" id="taxForm" aria-label="Your numbers">'
+            + rng('txQ', '“Price?” messages a day', 1, 100, 20)
+            + rng('txM', 'Minutes to answer each one', 1, 10, 2)
+            + rng('txP', 'How many give up before you reply', 0, 50, 20, 5)
+            + f'<div class="rng"><div class="rng-top"><label for="txA">Your average sale</label></div>'
+              f'<div class="tx-money"><span id="txCur">$</span><input id="txA" type="number" inputmode="decimal" min="1" step="1" value="25"></div></div>'
+              f'<p class="tx-fine">Your numbers. Our maths. Rough, but honest.</p></form>'
+            f'<div class="tax-out"><div class="tx-res">'
+            f'<div class="tx-tile"><p class="tx-k">Hours a month typing the same answer</p><p class="tx-big"><b id="txH">20</b></p><p class="tx-joke" id="txHJ">Two to five full working days. Typing the same number.</p></div>'
+            f'<div class="tx-tile"><p class="tx-k">People a month who gave up waiting</p><p class="tx-big"><b id="txG">120</b></p><p class="tx-joke" id="txGJ">They didn’t leave a review. They just left.</p></div>'
+            f'<div class="tx-tile hot"><p class="tx-k">If 1 in 10 of them would have bought</p><p class="tx-big"><b id="txL">$300</b></p><p class="tx-joke">a month, walking next door.</p></div></div>'
+            f'<div class="street-wrap">{street_svg()}<p class="street-cap" aria-hidden="true">Live footage of your customers. Roughly.</p></div>'
+            f'<p class="sr" id="txSr" aria-live="polite"></p>'
+            f'<div class="tax-cta"><a class="btn btn-y big" href="#quote" data-plan="main" data-alt="Keep them on my side">{ARROW}<span>Stop paying the “price?” tax</span></a></div>'
+            f'</div></div>')
+
+
+# ------------------------------------------------------------------ the receipt (only confirmed offers)
+RECEIPT = [('Your website', 'AGREED UPFRONT'), ('Logo', 'FREE'), ('Google and SEO set-up', 'FREE'), ('Help after launch', 'FREE'),
+           ('Pay in parts', 'YES'), ('Surprise invoices', '0'), ('“Small extras”', '0'), ('Cousins involved', '0')]
+
+
+def receipt_html():
+    li = ''.join(f'<li class="{"z" if v == "0" else "f" if v in ("FREE", "YES") else ""}"><span>{k}</span><i aria-hidden="true"></i><b>{v}</b></li>' for k, v in RECEIPT)
+    bars = ''.join(f'<rect x="{x}" y="0" width="{w}" height="40" fill="{INK}"/>' for x, w in
+                   ((0, 3), (5, 1), (8, 2), (12, 4), (18, 1), (21, 3), (26, 1), (29, 2), (33, 4), (39, 1), (42, 2), (46, 3), (51, 1), (54, 4), (60, 2),
+                    (64, 1), (67, 3), (72, 2), (76, 1), (79, 4), (85, 2), (89, 1), (92, 3), (97, 1), (100, 2), (104, 4), (110, 1), (113, 3), (118, 2)))
+    return (f'<div class="printer"><div class="slot" aria-hidden="true"></div><div class="paper-win"><div class="paper" id="receipt">'
+            f'<p class="rc-shop">CLICK &amp; GROW</p><p class="rc-meta">Order #0001 · Served by a real person</p>'
+            f'<ul class="rc-lines">{li}</ul>'
+            f'<p class="rc-total"><span>Total surprises</span><b>0.00</b></p>'
+            f'<p class="rc-thanks">Thank you for not asking your cousin.</p>'
+            f'<svg class="rc-bar" viewBox="0 0 120 40" aria-hidden="true">{bars}</svg>'
+            f'<p class="rc-stamp" aria-hidden="true">No surprises</p></div></div></div>')
+
+
 FACTS = ['No websites were harmed in the making of this page. Several were roasted.', 'This page has zero spinning globes. We checked twice.',
          'Our designer once fixed the spacing on a restaurant menu while eating there. Uninvited.', 'Comic Sans was considered for this footer, then politely declined.',
          'Somewhere, a visitor counter just hit 18. Congratulations to everyone involved.',
@@ -523,6 +726,8 @@ def build():
         'HERO_SCENE': hero_scene(), 'TICKER': ticker_html(), 'EVR': evr_html(), 'CHAT': chat_html(),
         'EXCUSES': excuses_html(), 'PLANS': plans_html(), 'AR': ar_html(), 'GANG': gang_html(), 'COMPARE': compare_html(), 'BAND': band_html(),
         'D_STAR': doodle('star', SUN), 'D_ARROW': doodle('arrow', PINK), 'D_SQUIG': doodle('squiggle', GREEN), 'D_BOLT': doodle('bolt', SUN), 'D_HEART': doodle('heart', PINK), 'D_SPIRAL': doodle('spiral', GREEN), 'STEPS': steps_html(),
+        'ICONS': icons_svg(), 'PICKER': picker_html(), 'TRADES': trades_json(), 'BINGO_REACT': bingo_html()[0], 'BINGO_CARD': bingo_html()[1],
+        'TAX': tax_html(), 'RECEIPT': receipt_html(), 'D_STAR2': doodle('star', PAPER), 'D_BOLT2': doodle('bolt', PINK), 'D_ARROW2': doodle('arrow', GREEN),
         'FAQ': faq_html(), 'FORM': form_html(), 'PRICES': json.dumps(PRICES, ensure_ascii=False), 'FACTS': json.dumps(FACTS, ensure_ascii=False),
     }
     for k, v in rep.items():
