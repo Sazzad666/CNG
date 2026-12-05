@@ -19,8 +19,10 @@ ROOT = HERE.parent.parent
 OUT = ROOT / 'concepts' / '14-what-is-this' / 'index.html'
 COPY = ROOT / 'index.html'
 
-GREEN, GREEN_D, SUN, INK, PAPER = '#006A4E', '#004D38', '#FFC72C', '#1C1A17', '#FFFBF2'
-PINK, SKY, SKIN, HAIR = '#EE4266', '#5AB8F0', '#C98B5E', '#2B211C'
+# palette: cream, tomato red, ink, sand (GREEN/SUN keep their old names but now hold the reds)
+GREEN, GREEN_D, SUN, INK, PAPER = '#C8361F', '#A82A16', '#E8452C', '#1B1B1B', '#FFF6EC'
+SAND, SAND_D, TOMATO_L = '#F3E3CF', '#D9C3A5', '#F6A493'
+PINK, SKY, SKIN, HAIR = '#E8452C', '#5AB8F0', '#C98B5E', '#2B211C'
 
 WA_NUMBER = '8801732508485'
 
@@ -39,8 +41,8 @@ WA_ICO = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 
           '.9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z" fill="currentColor"/></svg>')
 TICK = ('<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3" '
         'stroke-linecap="round" stroke-linejoin="round"/></svg>')
-LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#006A4E"/>'
-        '<g class="clk"><path d="M13.6 11.2h-4M14.3 7.4l-2.9-2.9M17.6 7.1V3.4" fill="none" stroke="#FFC72C" stroke-width="2.6" stroke-linecap="round"/></g>'
+LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#E8452C"/>'
+        '<g class="clk"><path d="M13.6 11.2h-4M14.3 7.4l-2.9-2.9M17.6 7.1V3.4" fill="none" stroke="#1B1B1B" stroke-width="2.6" stroke-linecap="round"/></g>'
         '<path class="cur" d="M17.6 11.4v23.9l5.7-5.5 4.1 8.6 4.2-2-4.1-8.5h7.9z" fill="#FFFBF2" stroke="#FFFBF2" stroke-width="1.2" stroke-linejoin="round"/></svg>')
 
 CURRENCIES = [('USD', '$'), ('GBP', '£'), ('AED', 'AED'), ('BDT', '৳')]
@@ -130,7 +132,7 @@ def hero_scene():
         ('newstar', 12, f'<path d="M500 82l9 18 20-3-14 15 10 18-20-6-12 17-3-21-20-7 18-10z" fill="{PINK}" stroke="{INK}" stroke-width="2.5"/><text x="503" y="116" text-anchor="middle" class="new">NEW!</text>'),
     ]
     cur = ''.join(f'<g class="cp" data-k="{k}"><g transform="rotate({r} 300 260)">{s}</g></g>' for k, r, s in cursed)
-    prods = [('#2F6FD6', 'The blue one', '$24'), (PINK, 'The red one', '$31'), (GREEN, 'The green one', '$18')]
+    prods = [(SUN, 'The red one', '$24'), (INK, 'The black one', '$31'), (SAND_D, 'The sand one', '$18')]
     cards = ''
     for i, (c, n, p) in enumerate(prods):
         x = 66 + i * 160
@@ -153,7 +155,7 @@ def hero_scene():
             f'<title id="sceneT">A messy website: rainbow WordArt saying welcome to my website, a scrolling “DM for price” banner, a broken image, an under construction sign, a loading spinner covered in cobwebs, a visitor counter at 17 and a CLICK HERE button. Press Fix it to swap it for a clean shop page with prices.</title>{rb}'
             f'<rect x="40" y="30" width="520" height="420" rx="14" fill="#fff" stroke="{INK}" stroke-width="3.5"/>'
             f'<path d="M40 74V44a14 14 0 0 1 14-14h492a14 14 0 0 1 14 14v30z" fill="#F1E8D2" stroke="{INK}" stroke-width="3.5"/>'
-            f'<circle cx="64" cy="52" r="6" fill="{PINK}"/><circle cx="84" cy="52" r="6" fill="{SUN}"/><circle cx="104" cy="52" r="6" fill="#3BCEAC"/>'
+            f'<circle cx="64" cy="52" r="6" fill="{PINK}"/><circle cx="84" cy="52" r="6" fill="{SUN}"/><circle cx="104" cy="52" r="6" fill="#1B1B1B"/>'
             f'<rect x="128" y="41" width="300" height="22" rx="11" fill="#fff" stroke="{INK}" stroke-width="2"/>'
             f'<text x="142" y="57" class="url"><tspan class="u-bad">www.myshop-best-2009.biz/home_new</tspan><tspan class="u-good" x="142">yourshop.com</tspan></text>'
             f'<g clip-path="url(#win)"><g class="cursed">{cur}</g><g class="fixed">{fixed}</g></g>'
@@ -236,10 +238,10 @@ def evr_html():
 
 # ------------------------------------------------------------------ 2am scroll scene
 def chat_html():
-    msgs = [(1, 'in', 'hi'), (1, 'in', 'price?'), (1, 'in', 'price??'), (1, 'in', 'hello is the blue one available'), (1, 'in', 'PRICE'),
+    msgs = [(1, 'in', 'hi'), (1, 'in', 'price?'), (1, 'in', 'price??'), (1, 'in', 'hello is the red one available'), (1, 'in', 'PRICE'),
             (2, 'in', 'nvm found it somewhere else'), (2, 'out', 'Hi! It’s $24 😊'), (2, 'seen', 'Seen 7:31 am')]
     m = ''.join(f'<li class="msg {d}" data-b="{b}">{t}</li>' for b, d, t in msgs)
-    caps = ['<b>2:03 am.</b> Someone finds your page. They want the blue one.',
+    caps = ['<b>2:03 am.</b> Someone finds your page. They want the red one.',
             '<b>2:04 am.</b> You’re asleep. They ask for the price four times.',
             '<b>7:30 am.</b> You reply. They bought it next door at 2:05.',
             '<b>Same night, new website.</b> They see the price, tap Order and pay. You find out at breakfast.']
@@ -251,8 +253,8 @@ def chat_html():
             f'<ol class="ch-caps">{c}</ol><div class="ch-bar" aria-hidden="true"><span></span></div></div>'
             f'<div class="chat-phone"><div class="phone" data-scene-token><div class="ph-top"><span id="chClock">2:03</span><span class="ph-isl"></span><span>●●●</span></div>'
             f'<div class="ph-screen"><div class="ph-chat"><p class="ph-name"><span class="av"></span>Customer · Messenger</p><ul class="msgs">{m}</ul></div>'
-            f'<div class="ph-shop" aria-hidden="true"><p class="ph-url">yourshop.com</p><div class="ph-prod"><span class="ph-img"></span><b>The blue one</b><span class="ph-price">$24</span>'
-            f'<span class="ph-order">Order now</span></div><p class="ph-toast"><b>New order</b> The blue one · Paid</p></div></div></div>'
+            f'<div class="ph-shop" aria-hidden="true"><p class="ph-url">yourshop.com</p><div class="ph-prod"><span class="ph-img"></span><b>The red one</b><span class="ph-price">$24</span>'
+            f'<span class="ph-order">Order now</span></div><p class="ph-toast"><b>New order</b> The red one · Paid</p></div></div></div>'
             f'<div class="bed">{sleeper}<span class="zz" aria-hidden="true">z<i>z</i><i>z</i></span><span class="ding" aria-hidden="true">Ding</span></div></div>'
             f'</div></div></div>'
             f'<div class="wrap chat-cta"><a class="btn btn-y" href="#quote" data-plan="main" data-alt="Open all night">{ARROW}<span>Build my shop</span></a>'
@@ -404,7 +406,7 @@ ACCESSORIES = {
                   f'<path d="M154 96l8-5M156 108h9M154 120l8 5" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'),
     'phone': (f'<rect x="120" y="86" width="28" height="48" rx="6" fill="{INK}"/><rect x="124" y="92" width="20" height="34" rx="3" fill="#fff"/>'
               f'<rect x="126" y="98" width="14" height="7" rx="3.5" fill="#3BD16F"/><rect x="128" y="109" width="12" height="7" rx="3.5" fill="#E9E6DD"/>'),
-    'cap': (f'<path d="M50 50c4-22 56-26 62-2z" fill="#2F6FD6" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M50 50c-14 0-24 4-24 8 10 2 22 0 30-4z" fill="#2F6FD6" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'),
+    'cap': (f'<path d="M50 50c4-22 56-26 62-2z" fill="{INK}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M50 50c-14 0-24 4-24 8 10 2 22 0 30-4z" fill="{INK}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'),
     'tie': (f'<path d="M80 104l-7 7 7 30 7-30z" fill="{PINK}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M74 100h12l-6 6z" fill="{PINK}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
             f'<path d="M58 66h44" stroke="{INK}" stroke-width="3"/>'),
     'cursor': (f'<path d="M80 40V18" stroke="{INK}" stroke-width="3"/><path d="M74 2v20l5-5 4 8 4-2-4-8h7z" fill="{SUN}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'),
@@ -429,7 +431,7 @@ def blob(color, body='round', acc=None, mouth='grin', label='', cls='blob'):
 def pigeon(cls='blob'):
     return (f'<svg class="{cls}" viewBox="0 0 170 170" role="img" aria-label="Biscuit, the office pigeon"><g class="bob">'
             f'<path d="M66 150l-4 8M98 150l4 8" stroke="#E07A2E" stroke-width="5" stroke-linecap="round"/>'
-            f'<path d="M30 118c0-36 26-58 54-58 14-24 46-22 52 2 2 10-2 18-8 24 10 14 10 50-14 64-26 14-84 8-84-32z" fill="#9AA3B5" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"/>'
+            f'<path d="M30 118c0-36 26-58 54-58 14-24 46-22 52 2 2 10-2 18-8 24 10 14 10 50-14 64-26 14-84 8-84-32z" fill="#B9AE9F" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"/>'
             f'<path d="M100 92q14-6 26 2" fill="none" stroke="#5BC0A0" stroke-width="6" stroke-linecap="round"/>'
             f'<path d="M46 118q20 18 50 6" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
             f'<path d="M134 64l18 6-18 5z" fill="#E0A030" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
@@ -438,15 +440,15 @@ def pigeon(cls='blob'):
 
 
 GANG = [
-    ('The Pixel Pushers', 'Design', blob('#FF9EC4', 'round', 'pencil', 'grin', 'A pink blob holding a giant pencil'),
+    ('The Pixel Pushers', 'Design', blob(SUN, 'round', 'pencil', 'grin', 'A red blob holding a giant pencil'),
      'Spend an hour moving one icon two pixels left. Then right. Then lunch.', 'Is it centred? It’s not centred.'),
-    ('The Code Goblins', 'Development', blob('#7FD6B5', 'square', 'laptop', 'smirk', 'A green blob typing on a laptop'),
+    ('The Code Goblins', 'Development', blob(SAND, 'square', 'laptop', 'smirk', 'A sand-coloured blob typing on a laptop'),
      'Speak mostly in error messages. Make your site fast anyway.', 'It works on my machine. And on yours.'),
-    ('The Google Whisperer', 'Search and SEO', blob('#FFD15C', 'tall', 'magnifier', 'o', 'A tall yellow blob with a magnifying glass'),
+    ('The Google Whisperer', 'Search and SEO', blob(TOMATO_L, 'tall', 'magnifier', 'o', 'A tall pale red blob with a magnifying glass'),
      'Talks to search engines in a low, soothing voice. They listen. Mostly.', 'Shh. Google is thinking.'),
-    ('The Ad Gremlin', 'Ads', blob('#FF8A65', 'round', 'megaphone', 'wobble', 'An orange blob shouting into a megaphone'),
+    ('The Ad Gremlin', 'Ads', blob(GREEN, 'round', 'megaphone', 'wobble', 'A deep red blob shouting into a megaphone'),
      'Turns small ad budgets into actual customers. Counts every penny twice.', 'SPEND LESS. SELL MORE. Sorry, too loud?'),
-    ('The Reply Squad', 'Support', blob('#8FB6E8', 'square', 'phone', 'grin', 'A blue blob holding a phone'),
+    ('The Reply Squad', 'Support', blob(PAPER, 'square', 'phone', 'grin', 'A cream blob holding a phone'),
      'Answers your WhatsApp while your cousin is still “looking into it”.', 'Typing… (for real this time)'),
     ('Biscuit', 'Head of morale', pigeon(), 'Office pigeon. Unpaid. Very loud. Attends every meeting uninvited.', 'Coo. (That means yes.)'),
 ]
@@ -472,8 +474,8 @@ CMP_ROWS = [
 
 
 def compare_html():
-    heads = [('Your cousin', blob('#9AD0F5', 'round', 'cap', 'smirk', 'The cousin: a blob in a backwards cap', 'cmp-blob')),
-             ('A random agency', blob('#D9D2C3', 'square', 'tie', 'flat', 'The agency: a beige blob in a tie', 'cmp-blob')),
+    heads = [('Your cousin', blob(TOMATO_L, 'round', 'cap', 'smirk', 'The cousin: a blob in a backwards cap', 'cmp-blob')),
+             ('A random agency', blob(SAND, 'square', 'tie', 'flat', 'The agency: a beige blob in a tie', 'cmp-blob')),
              ('Click & Grow', blob(GREEN, 'round', 'cursor', 'grin', 'Us: a green blob with a cursor antenna', 'cmp-blob'))]
     h = '<div class="cmp-row cmp-head" role="row"><span role="columnheader"><span class="sr">Compare</span></span>' + ''.join(
         f'<span role="columnheader" class="{"us" if i == 2 else ""}">{art}<b>{name}</b></span>' for i, (name, art) in enumerate(heads)) + '</div>'
